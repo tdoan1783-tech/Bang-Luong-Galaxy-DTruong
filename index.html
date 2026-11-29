@@ -529,6 +529,211 @@ html body :is(button,[role=button],a):focus-visible{outline:2px solid #fdb515;ou
 .dbl-in{-webkit-appearance:none;appearance:none;display:block;max-width:100%;min-height:46px;text-align:left}
 #todayHolidayBody,#retroHolidayBody{margin-top:10px}
 .dbl-chip.hon{color:#071a40;background:linear-gradient(90deg,#f58020,#fdb515);border-color:#fff}
+/* ===== CHUỖI ĐI LÀM ===== */
+.fl{display:block;transform-origin:50% 100%;animation:flFlick .8s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px var(--fg,#fdb515))}
+@keyframes flFlick{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(1.05,.96) skewX(-3deg)}100%{transform:scale(.96,1.07) skewX(3deg)}}
+.streak-chip{display:flex;width:fit-content;align-items:center;gap:4px;margin-top:4px;padding:3px 10px 3px 6px;border-radius:999px;background:rgba(7,26,64,.86);border:1.5px solid var(--fg,#8aa0c8);box-shadow:0 0 12px -2px var(--fg,transparent);color:#fff;-webkit-tap-highlight-color:transparent}
+.streak-chip b{font-size:15px;font-weight:900;line-height:1;font-family:ui-monospace,Menlo,monospace}
+.streak-chip small{font-size:10px;font-weight:800;color:#b4cdf2}
+.streak-chip .sc-fl{display:inline-flex}
+.streak-chip.t-cold .fl{animation:none;filter:grayscale(.3) drop-shadow(0 0 0 transparent);opacity:.7}
+.streak-chip.pending{border-style:dashed}
+.streak-chip:active{transform:scale(.95)}
+.sk-pop{position:fixed;inset:0;z-index:99991;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,12,34,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:skFade .25s ease-out}
+@keyframes skFade{from{opacity:0}to{opacity:1}}
+.sk-glow{position:absolute;left:50%;top:38%;width:130vmin;height:130vmin;margin:-65vmin 0 0 -65vmin;background:radial-gradient(circle,var(--fg) 0,transparent 58%);opacity:.38;pointer-events:none}
+.sk-burst{position:absolute;left:50%;top:34%;pointer-events:none}
+.sk-p{position:absolute;left:0;top:0;width:9px;height:14px;border-radius:2px;opacity:0;animation:skBurst 1.7s ease-out forwards}
+@keyframes skBurst{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(560deg);opacity:0}}
+.sk-card{position:relative;width:100%;max-width:340px;max-height:92vh;overflow:auto;text-align:center;padding:18px 18px 16px;border-radius:26px;color:#fff;background:linear-gradient(160deg,rgba(13,74,154,.96),rgba(7,26,64,.98));border:2px solid var(--fg);box-shadow:0 0 40px -6px var(--fg),0 16px 40px rgba(0,0,0,.5);animation:skPop .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes skPop{from{transform:scale(.4) translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sk-top{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--fg)}
+.sk-flame{position:relative;display:flex;justify-content:center;align-items:flex-end;height:170px;margin-top:6px}
+.sk-flame .fl{animation:skFlameIn .8s cubic-bezier(.2,1.5,.4,1) both,flFlick .8s ease-in-out .8s infinite alternate;filter:drop-shadow(0 0 22px var(--fg))}
+@keyframes skFlameIn{from{transform:scale(0) translateY(40px)}to{transform:scale(1) translateY(0)}}
+.sk-ring{position:absolute;left:50%;bottom:14px;width:90px;height:90px;margin-left:-45px;border-radius:50%;border:3px solid var(--fg);opacity:0;animation:skRing 1.8s ease-out .5s infinite}
+.sk-ring.r2{animation-delay:1.1s}
+@keyframes skRing{0%{transform:scale(.4);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+.sk-num{font-size:68px;font-weight:900;line-height:1;margin-top:2px;font-family:ui-monospace,Menlo,monospace;color:#fff;text-shadow:0 0 22px var(--fg);animation:skNum .7s .3s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes skNum{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.sk-unit{font-size:12px;font-weight:900;letter-spacing:.16em;color:#b4cdf2}
+.sk-name{margin-top:8px;font-size:20px;font-weight:900;color:var(--fg)}
+.sk-msg{margin-top:4px;font-size:13px;font-weight:700;color:#e6efff;line-height:1.4}
+.sk-ladder{display:flex;justify-content:space-between;gap:4px;margin:14px 0 8px}
+.sk-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:12px;background:rgba(255,255,255,.06);opacity:.6}
+.sk-step.on{opacity:1;background:rgba(255,255,255,.12)}
+.sk-step .fl{animation:none}
+.sk-step.on .fl{animation:flFlick .8s ease-in-out infinite alternate}
+.sk-step b{font-size:13px;font-weight:900}
+.sk-step small{font-size:8.5px;font-weight:800;color:#b4cdf2;white-space:nowrap}
+.sk-sub{font-size:12px;color:#cfe0ff;line-height:1.5}
+.sk-sub b{color:#fff}
+.sk-rule{margin-top:8px;font-size:10.5px;color:#9db7e3;line-height:1.5}
+.sk-btn{width:100%;margin-top:14px;padding:13px;border-radius:16px;font-size:15px;font-weight:900;color:#071a40;background:linear-gradient(90deg,#f58020,#fdb515);border:2px solid #fff}
+.sk-btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.fl,.sk-ring,.sk-p,.sk-num,.sk-flame .fl{animation:none}}
+/* ===== ÔN BÀI ===== */
+.fa-clipboard-check::before{content:'';display:inline-block;width:1.18em;height:1.18em;vertical-align:-.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='10' width='40' height='48' rx='6' fill='%230b2a63' stroke='%23fff' stroke-width='3'/%3E%3Crect x='24' y='5' width='16' height='10' rx='3' fill='%23fff'/%3E%3Cpath d='M20 26h24M20 36h16M20 46h12' stroke='%2300b7e6' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M38 44l6 6 11-13' fill='none' stroke='%23fdb515' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='32' stroke-dashoffset='32'%3E%3Canimate attributeName='stroke-dashoffset' values='32;0;0;32' keyTimes='0;.35;.8;1' dur='2.6s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E") center/contain no-repeat}
+@media (prefers-reduced-motion:reduce){.fa-clipboard-check::before{content:'📝';width:auto;height:auto;background:none;vertical-align:baseline}}
+.st-root{display:flex;flex-direction:column;background:radial-gradient(circle at 12% 6%,rgba(245,128,32,.25),transparent 38%),radial-gradient(circle at 92% 12%,rgba(0,183,230,.3),transparent 42%),linear-gradient(165deg,#034ea2 0%,#0a3a82 36%,#072a66 70%,#071a40 100%);color:#fff}
+.st-root.hidden{display:none}
+.st-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;background:rgba(7,26,64,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#f58020,#fdb515,#8dc63f,#00b7e6,#034ea2) 1}
+.st-hb{width:40px;height:40px;border-radius:50%;font-size:20px;font-weight:900;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.st-hb:active{transform:scale(.92)}
+.st-htitle{font-size:16px;font-weight:900}
+.st-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 28px);max-width:560px;width:100%;margin:0 auto}
+.st-hero{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:rgba(7,26,64,.6);border:1px solid rgba(253,181,21,.5)}
+.st-ring{flex:none;width:74px;height:74px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(#fdb515 calc(var(--p)*1%),rgba(255,255,255,.15) 0);position:relative}
+.st-ring::before{content:'';position:absolute;inset:7px;border-radius:50%;background:#0a2a66}
+.st-ring b,.st-ring small{position:relative;line-height:1.1}
+.st-ring b{font-size:16px;font-weight:900}.st-ring small{font-size:10px;color:#b4cdf2;font-weight:800}
+.st-hero-t{font-size:16px;font-weight:900;color:#fdb515}
+.st-hero-s{font-size:12px;color:#dbe8ff;margin-top:3px;line-height:1.4}
+.st-sec{margin:18px 2px 8px;font-size:13px;font-weight:900;letter-spacing:.04em;color:#fdb515}
+.st-sec.sm{font-size:12px;color:#b4cdf2;margin-top:12px}
+.st-actions{display:grid;gap:8px}
+.st-big{width:100%;padding:13px 14px;border-radius:16px;font-size:15px;font-weight:900;color:#071a40;background:linear-gradient(90deg,#f58020,#fdb515);border:2px solid #fff;text-align:center;-webkit-tap-highlight-color:transparent;margin-top:8px}
+.st-actions .st-big{margin-top:0}
+.st-big small{display:block;margin-top:2px;font-size:11px;font-weight:800;opacity:.8}
+.st-big.alt{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+.st-big.off{opacity:.45}
+.st-big:active{transform:scale(.98)}
+.st-lvrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st-lvrow button{padding:10px 4px;border-radius:14px;font-size:13px;font-weight:900;color:#fff;background:rgba(7,26,64,.6);border:2px solid var(--c);text-align:center}
+.st-lvrow small{display:block;font-size:10px;color:#b4cdf2;font-weight:700;margin-top:2px}
+.st-list{display:grid;gap:8px}
+.st-cd{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;text-align:left;background:rgba(7,26,64,.55);border:1px solid rgba(255,255,255,.18)}
+.st-cd b{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#071a40;background:linear-gradient(135deg,#f58020,#fdb515)}
+.st-cd span{flex:1;font-size:13px;font-weight:800;line-height:1.35}
+.st-cd small{display:block;font-size:10.5px;color:#b4cdf2;font-weight:700}
+.st-cd i{font-style:normal;font-size:20px;color:#fdb515}
+.st-card{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;text-align:left;background:var(--g);border:2px solid rgba(255,255,255,.55);box-shadow:0 6px 16px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent}
+.st-card:active{transform:scale(.98)}
+.st-cem{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(255,255,255,.28)}
+.st-ctx{flex:1;min-width:0;display:flex;flex-direction:column;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.st-ctx b{font-size:13.5px;font-weight:900;line-height:1.3}.st-ctx small{font-size:11px;font-weight:700;opacity:.92}
+.st-chk{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;background:rgba(0,0,0,.25)}
+.st-chk.on{background:#fff;color:#1E8E4B}
+.st-lhead{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;border:2px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.3);text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.st-lem{flex:none;font-size:44px;line-height:1;animation:wrapFloat 3s ease-in-out infinite}
+.st-lno{font-size:11px;font-weight:900;letter-spacing:.14em;opacity:.9}
+.st-lhead h2{font-size:18px;font-weight:900;line-height:1.25}
+.st-intro{margin:12px 2px;font-size:13.5px;line-height:1.5;color:#e6efff;font-weight:600}
+.st-center{margin:6px auto 12px;padding:12px 16px;text-align:center;border-radius:999px;border:3px solid;font-size:13px;font-weight:900;letter-spacing:.04em;background:rgba(7,26,64,.7)}
+.st-blocks{display:grid;gap:10px;position:relative}
+.st-blk{padding:12px 12px 12px 14px;border-radius:16px;background:rgba(7,26,64,.62);border:1px solid rgba(255,255,255,.14);border-left:5px solid var(--c);animation:wrapUp .5s both}
+.st-bh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.st-bh b{font-size:13.5px;font-weight:900;line-height:1.3;flex:1}
+.st-be{font-size:24px;line-height:1}
+.st-n{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#071a40;border:2px solid #fff}
+.st-blk p{font-size:13px;line-height:1.5;color:#dbe8ff;font-weight:600}
+.st-blk ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:#dbe8ff;font-weight:600}
+.st-blk li{margin:2px 0}
+.st-say{display:inline-block;margin:0 0 6px;padding:5px 12px;border-radius:14px 14px 14px 2px;background:#fff;color:#071a40;font-size:12.5px;font-weight:900}
+.st-tag{display:inline-block;margin:0 0 6px;padding:3px 10px;border-radius:8px;background:#fdb515;color:#071a40;font-size:11px;font-weight:900}
+.st-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.st-chips span{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900;color:#071a40;background:linear-gradient(90deg,#f58020,#fdb515)}
+.st-lfoot{margin-top:14px}
+.st-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.st-nav button{padding:11px;border-radius:14px;font-size:13px;font-weight:900;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.st-nav button.off{opacity:.35}
+.st-qtop{display:flex;justify-content:space-between;font-size:13px;font-weight:900;color:#b4cdf2}
+.st-qbar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:6px 0 12px}
+.st-qbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f58020,#fdb515,#8dc63f);transition:width .4s}
+.st-qcard{padding:14px;border-radius:18px;background:rgba(7,26,64,.7);border:1px solid rgba(253,181,21,.5)}
+.st-qcard h3{font-size:15.5px;font-weight:800;line-height:1.45}
+.st-qbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.st-qb{padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:900;color:#fff}
+.st-qb.ty{background:rgba(255,255,255,.16);color:#ffe9a8}
+.st-opts{display:grid;gap:8px;margin-top:12px}
+.st-opt{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:14px;text-align:left;font-size:13.5px;font-weight:700;line-height:1.4;color:#fff;background:rgba(7,26,64,.6);border:2px solid rgba(255,255,255,.2);-webkit-tap-highlight-color:transparent}
+.st-opt i{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:900;color:#071a40;background:#dbe8ff}
+.st-opt.sel{border-color:#fdb515;background:rgba(253,181,21,.18)}
+.st-opt.sel i{background:#fdb515}
+.st-opt.good{border-color:#8dc63f;background:rgba(141,198,63,.28)}
+.st-opt.good i{background:#8dc63f}
+.st-opt.bad{border-color:#f0506e;background:rgba(240,80,110,.28)}
+.st-opt.bad i{background:#f0506e;color:#fff}
+.st-opt.miss{border:2px dashed #fdb515;background:rgba(253,181,21,.12)}
+.st-opt.dim{opacity:.5}
+.st-tfs{display:grid;gap:10px;margin-top:12px}
+.st-tf{padding:12px;border-radius:14px;background:rgba(7,26,64,.6);border:2px solid rgba(255,255,255,.2)}
+.st-tf p{font-size:13.5px;font-weight:700;line-height:1.45}
+.st-tfb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.st-tfb button{padding:10px;border-radius:12px;font-size:14px;font-weight:900;color:#fff;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25)}
+.st-tfb button.on{color:#071a40;background:linear-gradient(90deg,#f58020,#fdb515);border-color:#fff}
+.st-tf.good{border-color:#8dc63f;background:rgba(141,198,63,.2)}
+.st-tf.bad{border-color:#f0506e;background:rgba(240,80,110,.2)}
+.st-tfr{margin-top:8px;font-size:12.5px;font-weight:800;color:#ffe9a8;line-height:1.45}
+.st-tfr span{font-weight:600;color:#dbe8ff}
+.st-fb{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.5}
+.st-fb b{font-size:15px;font-weight:900}.st-fb p{margin-top:4px;color:#e6efff;font-weight:600}
+.st-fb.ok{background:rgba(141,198,63,.22);border:1px solid #8dc63f}
+.st-fb.no{background:rgba(240,80,110,.2);border:1px solid #f0506e}
+.st-res{text-align:center;padding:18px 10px;border-radius:22px;background:rgba(7,26,64,.65);border:2px solid #fdb515}
+.st-stars{font-size:42px;display:flex;justify-content:center;gap:6px}
+.st-stars span{filter:grayscale(1) opacity(.35)}
+.st-stars span.on{filter:none;animation:wrapPop .6s cubic-bezier(.2,1.5,.4,1) both}
+.st-score{font-size:60px;font-weight:900;font-family:ui-monospace,Menlo,monospace;color:#fdb515;line-height:1.1}
+.st-score small{font-size:26px;color:#b4cdf2}
+.st-pct{font-size:14px;font-weight:900;color:#fff}
+.st-res p{margin-top:8px;font-size:14px;font-weight:700;color:#e6efff}
+.st-wrong{margin-bottom:8px;padding:12px;border-radius:14px;background:rgba(7,26,64,.6);border:1px solid rgba(240,80,110,.5)}
+.st-wrong b{font-size:13px;line-height:1.4}
+.st-wrong div:not(.st-wl){margin-top:6px;font-size:12.5px;color:#cdeeb0;font-weight:700;line-height:1.45}
+.st-wl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.st-wl button{padding:6px 10px;border-radius:10px;font-size:11.5px;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.st-root,.st-root *{box-sizing:border-box}
+.st-root button{font-family:inherit;color:#fff}
+.st-root .st-big:not(.alt){color:#071a40}
+.st-root .st-cd,.st-root .st-card,.st-root .st-lvrow button{color:#fff}
+.st-root .st-chips span,.st-root .st-n{color:#071a40}
+/* ===== TÍNH LƯƠNG THEO KHOẢNG NGÀY ===== */
+.past-btn.range{background:linear-gradient(90deg,#00b7e6,#8dc63f)}
+.rg-dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.rg-dates>div{min-width:0}
+.rg-hero{padding:14px;border-radius:18px;text-align:center;color:#071a40;background:linear-gradient(135deg,#fdb515,#f58020);border:2px solid #fff}
+.rg-hl{font-size:11.5px;font-weight:900;letter-spacing:.04em;opacity:.85}
+.rg-big{margin-top:4px;font-size:26px;font-weight:900;font-family:ui-monospace,Menlo,monospace;word-break:break-word}
+.rg-sub{margin-top:4px;font-size:12px;font-weight:800}
+.rg-note{margin-top:8px;font-size:12px;font-weight:700;color:#b4cdf2;text-align:center}
+.rg-note.hol{color:#ffe9a8}
+.rg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rg-tile{padding:10px;border-radius:14px;background:rgba(3,14,40,.5);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:2px}
+.rg-tile span{font-size:10.5px;font-weight:800;color:#7fd6f2}
+.rg-tile b{font-size:14px;font-weight:900;color:#fff;font-family:ui-monospace,Menlo,monospace;word-break:break-word}
+.rg-tile small{font-size:10px;color:#b4cdf2;font-weight:700}
+.rg-sec{margin:14px 0 6px;font-size:12px;font-weight:900;color:#fdb515}
+.rg-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;margin-bottom:6px;border-radius:12px;background:rgba(3,14,40,.45);border:1px solid rgba(255,255,255,.1);font-size:13px;color:#e6efff}
+.rg-row b{color:#fff;font-weight:900}
+.rg-row small{display:block;font-size:10.5px;color:#b4cdf2;font-weight:700;line-height:1.35}
+.rg-money{flex:none;font-family:ui-monospace,Menlo,monospace;color:#fdb515!important}
+.rg-foot{margin-top:10px;font-size:10.5px;color:#9db7e3;line-height:1.5}
+.rg-copy{width:100%;margin-top:10px;padding:12px;border-radius:14px;font-size:14px;font-weight:900;color:#071a40;background:linear-gradient(90deg,#f58020,#fdb515)}
+.rg-copy:active{transform:scale(.98)}
+/* ===== BỘ CHỌN GIỜ NHANH ===== */
+input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;user-select:none;text-align:center}
+.tp-back{position:fixed;inset:0;z-index:99996;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,12,34,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:skFade .2s ease-out}
+.tp-card{width:100%;max-width:460px;box-sizing:border-box;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px);border-radius:24px 24px 0 0;color:#fff;background:linear-gradient(160deg,#0d4a9a,#072a66);border:1px solid rgba(253,181,21,.55);border-bottom:0;box-shadow:0 -10px 40px rgba(0,0,0,.5);animation:tpUp .25s cubic-bezier(.2,1,.3,1);max-height:92vh;overflow-y:auto}
+@keyframes tpUp{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.tp-card button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.tp-title{text-align:center;font-size:13px;font-weight:900;letter-spacing:.06em;color:#fdb515;text-transform:uppercase}
+.tp-now{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 10px}
+.tp-now b{min-width:120px;text-align:center;font-size:44px;font-weight:900;line-height:1;font-family:ui-monospace,Menlo,monospace;color:#fff;text-shadow:0 0 18px rgba(253,181,21,.6)}
+.tp-now button{padding:10px 12px;border-radius:14px;font-size:13px;font-weight:900;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.tp-now button:active{transform:scale(.94)}
+.tp-lb{margin:10px 2px 6px;font-size:11px;font-weight:800;color:#b4cdf2}
+.tp-hours{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tp-hours button,.tp-mins button,.tp-more button{padding:11px 0;border-radius:12px;font-size:15px;font-weight:900;color:#fff;background:rgba(3,14,40,.6);border:1.5px solid rgba(255,255,255,.2)}
+.tp-hours button.on,.tp-mins button.on,.tp-more button.on{color:#071a40;background:linear-gradient(135deg,#f58020,#fdb515);border-color:#fff}
+.tp-hours button:active,.tp-mins button:active,.tp-more button:active{transform:scale(.94)}
+.tp-mins{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+.tp-mins button{font-size:18px;padding:13px 0}
+.tp-mins button.alt{font-size:13px}
+.tp-more{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.tp-more button{font-size:13px;padding:9px 0}
+.tp-done{width:100%;margin-top:14px;padding:14px;border-radius:16px;font-size:16px;font-weight:900;color:#071a40;background:linear-gradient(90deg,#f58020,#fdb515);border:2px solid #fff}
+.tp-done:active{transform:scale(.98)}
 </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white pb-12">
@@ -710,6 +915,7 @@ html body :is(button,[role=button],a):focus-visible{outline:2px solid #fdb515;ou
               class="text-[11px] font-black text-slate-900 opacity-90 block mt-0.5 whitespace-nowrap">
             --/--/---- • --:--:--
         </span>
+        <button id="streakChip" type="button" onclick="streakInfo()" class="streak-chip" aria-label="Chuỗi đi làm"></button>
         <button id="updateBtn" onclick="manualUpdate()" class="mt-1 px-2.5 py-1 rounded-lg text-[11px] font-black bg-slate-950/80 hover:bg-slate-950 text-amber-300 border border-amber-400/40 shadow-md active:scale-95 transition">🔄 <span id="updateBtnTx">Cập nhật</span> <span id="updVer" class="opacity-70"></span></button>
     </div>
 
@@ -720,6 +926,13 @@ html body :is(button,[role=button],a):focus-visible{outline:2px solid #fdb515;ou
     class="p-2.5 bg-slate-950/80 hover:bg-slate-950 text-amber-300 hover:text-white rounded-2xl transition border border-amber-400/40 shadow-md flex items-center justify-center"
     title="Máy Game">
     <i class="fa-solid fa-gamepad text-lg"></i>
+</button>
+<!-- NÚT ÔN BÀI -->
+<button
+    onclick="openStudy()"
+    class="p-2.5 bg-slate-950/80 hover:bg-slate-950 text-amber-300 hover:text-white rounded-2xl transition border border-amber-400/40 shadow-md flex items-center justify-center"
+    title="Ôn bài">
+    <i class="fa-solid fa-clipboard-check text-lg"></i>
 </button>
     <!-- NÚT HƯỚNG DẪN -->
     <button
@@ -850,11 +1063,11 @@ html body :is(button,[role=button],a):focus-visible{outline:2px solid #fdb515;ou
     <div class="grid grid-cols-2 gap-4">
         <div>
             <label class="block text-[11px] font-bold text-slate-400 mb-1">Giờ bắt đầu:</label>
-            <input type="time" id="todayStartTime" onchange="calculateAndDisplayToday()" class="w-full min-w-0 box-border bg-slate-950 border border-slate-700 rounded-xl px-2 py-3 text-white font-mono text-base focus:outline-none focus:border-orange-500">
+            <input type="text" readonly inputmode="none" data-tp="1" placeholder="--:--" id="todayStartTime" onchange="calculateAndDisplayToday()" class="w-full min-w-0 box-border bg-slate-950 border border-slate-700 rounded-xl px-2 py-3 text-white font-mono text-base focus:outline-none focus:border-orange-500">
         </div>
         <div>
             <label class="block text-[11px] font-bold text-slate-400 mb-1">Giờ kết thúc:</label>
-            <input type="time" id="todayEndTime" onchange="calculateAndDisplayToday()" class="w-full min-w-0 box-border bg-slate-950 border border-slate-700 rounded-xl px-2 py-3 text-white font-mono text-base focus:outline-none focus:border-orange-500">
+            <input type="text" readonly inputmode="none" data-tp="1" placeholder="--:--" id="todayEndTime" onchange="calculateAndDisplayToday()" class="w-full min-w-0 box-border bg-slate-950 border border-slate-700 rounded-xl px-2 py-3 text-white font-mono text-base focus:outline-none focus:border-orange-500">
         </div>
     </div>
 </div>
@@ -1233,6 +1446,7 @@ html body :is(button,[role=button],a):focus-visible{outline:2px solid #fdb515;ou
         <div id="pastNote" class="past-note"></div>
         <div class="grid grid-cols-2 gap-2">
             <button onclick="openPastMonths()" class="past-btn">📚 Bổ sung lương</button>
+        <button onclick="openRangeCalc()" class="past-btn range">📅 Tính lương theo khoảng ngày</button>
             
         </div>
 
@@ -1483,6 +1697,28 @@ html body :is(button,[role=button],a):focus-visible{outline:2px solid #fdb515;ou
         </div>
     </div>
 
+    <!-- 📅 TÍNH LƯƠNG THEO KHOẢNG NGÀY -->
+    <div id="rangeModal" class="fixed inset-0 z-[55] bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-galaxy-card border border-orange-500/50 rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-3 relative">
+            <button onclick="closeRangeCalc()" class="absolute top-3 right-3 text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <h3 class="text-base font-extrabold text-white pr-8">📅 Tính lương theo khoảng ngày</h3>
+            <p class="text-xs text-slate-300">Chọn từ ngày nào đến ngày nào, không cần cùng tuần hay cùng tháng.</p>
+            <div class="rg-dates">
+                <div><div class="dbl-lb">Từ ngày</div><input id="rgFrom" type="date" onchange="rgCompute()" class="dbl-in"></div>
+                <div><div class="dbl-lb">Đến ngày</div><input id="rgTo" type="date" onchange="rgCompute()" class="dbl-in"></div>
+            </div>
+            <div class="dbl-chips">
+                <button type="button" class="dbl-chip" onclick="rgPreset('week')">Tuần này</button>
+                <button type="button" class="dbl-chip" onclick="rgPreset('lastweek')">Tuần trước</button>
+                <button type="button" class="dbl-chip" onclick="rgPreset('period')">Kỳ lương này</button>
+                <button type="button" class="dbl-chip" onclick="rgPreset('month')">Tháng này</button>
+                <button type="button" class="dbl-chip" onclick="rgPreset('7')">7 ngày gần nhất</button>
+                <button type="button" class="dbl-chip" onclick="rgPreset('30')">30 ngày gần nhất</button>
+            </div>
+            <div id="rgResult"></div>
+        </div>
+    </div>
+
     <div id="retroEditModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-galaxy-card border border-orange-500/50 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5 relative">
             <button onclick="closeRetroEditModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1">
@@ -1511,11 +1747,11 @@ html body :is(button,[role=button],a):focus-visible{outline:2px solid #fdb515;ou
             <div id="retroTimeInputsArea" class="grid grid-cols-2 gap-3">
                 <div>
                     <label class="block text-[11px] font-bold text-slate-400 mb-1">Giờ bắt đầu:</label>
-                    <input type="time" id="retroStartTime" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-orange-500">
+                    <input type="text" readonly inputmode="none" data-tp="1" placeholder="--:--" id="retroStartTime" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-orange-500">
                 </div>
                 <div>
                     <label class="block text-[11px] font-bold text-slate-400 mb-1">Giờ kết thúc:</label>
-                    <input type="time" id="retroEndTime" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-orange-500">
+                    <input type="text" readonly inputmode="none" data-tp="1" placeholder="--:--" id="retroEndTime" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-orange-500">
                 </div>
             </div>
 
@@ -1597,7 +1833,7 @@ html body :is(button,[role=button],a):focus-visible{outline:2px solid #fdb515;ou
 <div class="text-[10px] font-black tracking-widest text-orange-400 uppercase">01 • HÔM NAY</div>
 <h3 class="text-xl font-black text-white mt-1">Chấm công trong 4 bước</h3>
 <p class="text-xs text-slate-300 mt-1">Vào tab <b>Hôm Nay</b>, làm lần lượt theo số:</p>
-<div class="tg-phone"><div class="tg-row"><span class="tg-n">1</span><div class="tg-b go">CÓ (ĐI LÀM)</div><div class="tg-b off">KHÔNG (OFF ⚪)</div></div><div class="tg-row"><span class="tg-n">2</span><div class="tg-b ">CO<br>Concession</div><div class="tg-b ">US<br>Usher</div><div class="tg-b ">LB<br>Lobby</div></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-b ">09:00 → 14:00</div><div class="tg-b ">14:00 → 18:00</div><div class="tg-b ">18:00 → 23:00</div></div><div class="tg-row"><span class="tg-n">4</span><div class="tg-b ok">XÁC NHẬN CHẤM CÔNG</div></div><div class="tg-tap p2" style="left:26%;top:34px"><i class="tg-rip"></i><span class="tg-fing">👆</span></div></div><ol class="tg-steps"><li><b>1</b><span>Bấm <em>CÓ (ĐI LÀM)</em>. Hôm nay nghỉ thì bấm KHÔNG (OFF)</span></li><li><b>2</b><span>Chọn ca của bạn: <em>CO</em>, <em>US</em> hoặc <em>LB</em></span></li><li><b>3</b><span>Bấm một khung giờ có sẵn, hoặc tự nhập giờ bắt đầu và kết thúc</span></li><li><b>4</b><span>Bấm <em>XÁC NHẬN CHẤM CÔNG</em> để lưu</span></li></ol><div class="tg-tip">Bấm NGÀY TRƯỚC hoặc NGÀY SAU để chấm cho ngày khác.<br>✌️ Làm nhiều ca trong một ngày (tối đa 5 ca)? Bấm <b>➕ Làm đúp / nhiều ca</b>, rồi <b>➕ Thêm ca</b>. Ví dụ CO 09:00–14:00 + US 18:00–22:30.</div>
+<div class="tg-phone"><div class="tg-row"><span class="tg-n">1</span><div class="tg-b go">CÓ (ĐI LÀM)</div><div class="tg-b off">KHÔNG (OFF ⚪)</div></div><div class="tg-row"><span class="tg-n">2</span><div class="tg-b ">CO<br>Concession</div><div class="tg-b ">US<br>Usher</div><div class="tg-b ">LB<br>Lobby</div></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-b ">09:00 → 14:00</div><div class="tg-b ">14:00 → 18:00</div><div class="tg-b ">18:00 → 23:00</div></div><div class="tg-row"><span class="tg-n">4</span><div class="tg-b ok">XÁC NHẬN CHẤM CÔNG</div></div><div class="tg-tap p2" style="left:26%;top:34px"><i class="tg-rip"></i><span class="tg-fing">👆</span></div></div><ol class="tg-steps"><li><b>1</b><span>Bấm <em>CÓ (ĐI LÀM)</em>. Hôm nay nghỉ thì bấm KHÔNG (OFF)</span></li><li><b>2</b><span>Chọn ca của bạn: <em>CO</em>, <em>US</em> hoặc <em>LB</em></span></li><li><b>3</b><span>Bấm một khung giờ có sẵn, hoặc tự nhập giờ bắt đầu và kết thúc</span></li><li><b>4</b><span>Bấm <em>XÁC NHẬN CHẤM CÔNG</em> để lưu</span></li></ol><div class="tg-tip">Bấm NGÀY TRƯỚC hoặc NGÀY SAU để chấm cho ngày khác.<br>✌️ Làm nhiều ca trong một ngày (tối đa 5 ca)? Bấm <b>➕ Làm đúp / nhiều ca</b>, rồi <b>➕ Thêm ca</b>. Ví dụ CO 09:00–14:00 + US 18:00–22:30.<br>🔥 Đi làm liên tục: mỗi ngày +1 chuỗi. Mốc 3 ngày lửa vàng, 5 lửa xanh dương, 7 lửa tím, 9 lửa hồng, 10 lửa xanh lá. Nghỉ một ngày là chuỗi về 0. Chạm ngọn lửa ở đầu trang để xem.</div>
 </div>
 
 
@@ -1682,7 +1918,15 @@ html body :is(button,[role=button],a):focus-visible{outline:2px solid #fdb515;ou
 
 
 <div class="howto-slide p-5 text-center">
-<div class="text-[10px] font-black tracking-widest text-orange-400 uppercase">12 • CÀI ĐẶT & SAO LƯU</div>
+<div class="text-[10px] font-black tracking-widest text-orange-400 uppercase">12 • ÔN BÀI</div>
+<h3 class="text-xl font-black text-white mt-1">Ôn bài nghiệp vụ khách hàng 📝</h3>
+<p class="text-xs text-slate-300 mt-1">Bài học từ ảnh quy trình Galaxy Cinema và bộ đề chính thức 21 câu:</p>
+<div class="tg-phone"><div class="tg-row" style="height:46px"><span class="tg-n">1</span><div class="tg-b" style="flex:1">🎮</div><div class="tg-b go" style="flex:1">📝</div><div class="tg-b" style="flex:1">📖</div><div class="tg-b" style="flex:1">⚙️</div></div><div class="tg-row"><span class="tg-n">2</span><div class="tg-b ">📚 Bài 1…10</div></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-b ok">📝 Thi thử toàn bộ</div></div><div class="tg-tap" style="left:35%;top:30px"><i class="tg-rip"></i><span class="tg-fing">👆</span></div></div><ol class="tg-steps"><li><b>1</b><span>Bấm nút <em>📝</em> ở đầu trang, ngay cạnh nút game</span></li><li><b>2</b><span>Đọc từng bài (10 bài) rồi bấm <em>Đánh dấu đã học xong</em></span></li><li><b>3</b><span>Làm bộ đề: <em>chọn 1 đáp án</em>, <em>chọn nhiều đáp án</em> hoặc <em>Đúng / Sai</em>. Lọc theo chuyên đề hoặc độ khó được</span></li><li><b>4</b><span>Câu sai được lưu lại, bấm <em>Ôn lại câu sai</em> để làm lại</span></li></ol><div class="tg-tip">Mỗi ngày ôn 10 câu là nhớ rất lâu 💪 Điểm cao nhất của từng phần được lưu lại.</div>
+</div>
+
+
+<div class="howto-slide p-5 text-center">
+<div class="text-[10px] font-black tracking-widest text-orange-400 uppercase">13 • CÀI ĐẶT & SAO LƯU</div>
 <h3 class="text-xl font-black text-white mt-1">Giữ an toàn dữ liệu ⚙️</h3>
 <p class="text-xs text-slate-300 mt-1">Dữ liệu chỉ nằm trên điện thoại này, hãy sao lưu thường xuyên:</p>
 <div class="tg-phone"><div class="tg-row"><div class="tg-b go" style="flex:3;justify-content:flex-start;padding-left:10px">GALAXY CINEMA</div><div class="tg-b " style="flex:.6;font-size:16px">🎮</div><div class="tg-b " style="flex:.6;font-size:16px">📖</div><div class="tg-b " style="flex:.6;font-size:16px">⚙️</div></div><div class="tg-row"><span class="tg-n">2</span><div class="tg-b go">TẢI BACKUP (JSON)</div></div><div class="tg-tap p9" style="left:94%;top:34px"><i class="tg-rip"></i><span class="tg-fing">👆</span></div></div><ol class="tg-steps"><li><b>1</b><span>Bấm biểu tượng <em>⚙️</em> ở góc trên bên phải</span></li><li><b>2</b><span>Bấm <em>TẢI BACKUP (JSON)</em>, file sẽ lưu vào máy</span></li><li><b>3</b><span>Đổi điện thoại hoặc lỡ mất dữ liệu: vào ⚙️ và chọn file backup ở mục khôi phục</span></li></ol><div class="tg-tip">⚠️ Xóa dữ liệu Safari hoặc đổi máy sẽ mất dữ liệu. Nên sao lưu mỗi tuần.<br>💾 File sao lưu gồm cả danh sách đồng nghiệp và lương bổ sung.<br>📖 Muốn xem lại hướng dẫn: bấm biểu tượng <b>cuốn sách</b> ở góc trên phải.</div>
@@ -4166,8 +4410,8 @@ function dblRender(w) {
         }).join('');
         return '<div class="dbl-item"><div class="dbl-ih"><b>Ca thứ ' + (i + 2) + '</b><button type="button" class="dbl-x" onclick="dblRemove(\'' + w + '\',' + i + ')">✕ Xóa ca này</button></div>' +
             '<div class="dbl-shifts">' + shifts + '</div>' +
-            '<div class="dbl-grid"><div><div class="dbl-lb">Giờ bắt đầu</div><input type="time" id="' + w + 'S_' + i + '" value="' + x.start + '" onchange="dblTime(\'' + w + '\',' + i + ')" class="dbl-in"></div>' +
-            '<div><div class="dbl-lb">Giờ kết thúc</div><input type="time" id="' + w + 'E_' + i + '" value="' + x.end + '" onchange="dblTime(\'' + w + '\',' + i + ')" class="dbl-in"></div></div>' +
+            '<div class="dbl-grid"><div><div class="dbl-lb">Giờ bắt đầu</div><input type="text" readonly inputmode="none" data-tp="1" placeholder="--:--" id="' + w + 'S_' + i + '" value="' + x.start + '" onchange="dblTime(\'' + w + '\',' + i + ')" class="dbl-in"></div>' +
+            '<div><div class="dbl-lb">Giờ kết thúc</div><input type="text" readonly inputmode="none" data-tp="1" placeholder="--:--" id="' + w + 'E_' + i + '" value="' + x.end + '" onchange="dblTime(\'' + w + '\',' + i + ')" class="dbl-in"></div></div>' +
             '<div class="dbl-chips">' + chips + '</div><div id="' + w + 'Sum_' + i + '" class="dbl-sum"></div></div>';
     }).join('');
     d.list.forEach(function (_, i) { dblItemSum(w, i); });
@@ -4228,6 +4472,958 @@ function dblLoad(w, rec) {
     dblRender(w);
 }
 
+
+// ==========================================
+// 🔥 CHUỖI ĐI LÀM (streak) kiểu TikTok: mốc 3, 5, 7, 9, 10 ngày liên tiếp, nghỉ một ngày là về 0
+// ==========================================
+const STREAK_KEY = 'galaxy_cinema_streak_v1';
+const STREAK_MILESTONES = [3, 5, 7, 9, 10];
+const STREAK_TIERS = [
+    { min: 10, id: 'green', name: 'Lửa xanh lá', a: '#1E8E4B', b: '#8DC63F', m: '#B6F06A', c: '#F0FFD6', msg: 'Mốc cao nhất! Bạn đúng là huyền thoại phòng vé!' },
+    { min: 9, id: 'pink', name: 'Lửa hồng', a: '#D81B75', b: '#FF6FB1', m: '#FF9CCB', c: '#FFE3F0', msg: 'Chỉ còn 1 ngày nữa là tới mốc cao nhất rồi!' },
+    { min: 7, id: 'purple', name: 'Lửa tím', a: '#5B2BD1', b: '#A66BFF', m: '#C79BFF', c: '#F3E8FF', msg: 'Một tuần liền không nghỉ, quá bền bỉ!' },
+    { min: 5, id: 'blue', name: 'Lửa xanh dương', a: '#034EA2', b: '#00B7E6', m: '#4FD8FF', c: '#E6FAFF', msg: 'Chuỗi đang nóng lên rồi, giữ lửa nhé!' },
+    { min: 3, id: 'gold', name: 'Lửa vàng', a: '#F58020', b: '#FDB515', m: '#FFD23F', c: '#FFF3B0', msg: 'Lửa đã bùng cháy! Khởi đầu quá tốt!' }
+];
+const STREAK_EMBER = { id: 'ember', name: 'Tia lửa', a: '#9D3A0A', b: '#F58020', m: '#FB923C', c: '#FDE68A' };
+const STREAK_COLD = { id: 'cold', name: 'Chưa có chuỗi', a: '#47557A', b: '#8AA0C8', m: '#A9BBDA', c: '#DCE6F7' };
+let streakUid = 0;
+
+function streakTier(n) {
+    for (let i = 0; i < STREAK_TIERS.length; i++) if (n >= STREAK_TIERS[i].min) return STREAK_TIERS[i];
+    return n >= 1 ? STREAK_EMBER : STREAK_COLD;
+}
+
+function streakWorked(rec) {
+    return !!(rec && rec.shift && rec.shift !== 'OFF');
+}
+
+// Chuỗi hiện tại tính đến hôm nay. Hôm nay chưa chấm công thì chuỗi vẫn giữ (tính đến hôm qua);
+// hôm nay là OFF hoặc hôm qua không đi làm (và hôm nay chưa đi) thì về 0.
+function streakCompute(now) {
+    const today = new Date(now || new Date());
+    today.setHours(0, 0, 0, 0);
+    const db = attendanceDB || {};
+    const todayRec = db[formatDateISO(today)];
+    const todayDone = streakWorked(todayRec);
+    let d = new Date(today);
+    if (!todayDone) {
+        if (todayRec && todayRec.shift === 'OFF') return { S: 0, todayDone: false, start: '', best: streakBest(today) };
+        d.setDate(d.getDate() - 1);
+    }
+    let S = 0, start = '';
+    while (streakWorked(db[formatDateISO(d)])) {
+        S++;
+        start = formatDateISO(d);
+        d.setDate(d.getDate() - 1);
+    }
+    return { S: S, todayDone: todayDone, start: start, best: Math.max(S, streakBest(today)) };
+}
+
+function streakBest(today) {
+    const db = attendanceDB || {};
+    const keys = Object.keys(db).filter(function (k) { return streakWorked(db[k]) && new Date(k + 'T00:00:00') <= today; }).sort();
+    let best = 0, run = 0, prev = null;
+    keys.forEach(function (k) {
+        const d = new Date(k + 'T00:00:00');
+        run = prev && Math.round((d - prev) / 86400000) === 1 ? run + 1 : 1;
+        if (run > best) best = run;
+        prev = d;
+    });
+    return best;
+}
+
+function streakStore() {
+    try {
+        const o = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}');
+        return o && typeof o === 'object' && o.cel ? o : { cel: {} };
+    } catch (e) { return { cel: {} }; }
+}
+
+function streakSave(o) {
+    const keys = Object.keys(o.cel).sort();
+    while (keys.length > 24) delete o.cel[keys.shift()];
+    try { localStorage.setItem(STREAK_KEY, JSON.stringify(o)); } catch (e) {}
+}
+
+function flameSvg(tier, size) {
+    const id = 'fl' + (++streakUid);
+    return '<svg class="fl" style="width:' + size + 'px;height:' + Math.round(size * 1.25) + 'px;--fg:' + tier.b + '" viewBox="0 0 64 80" aria-hidden="true"><defs>' +
+        '<linearGradient id="' + id + 'o" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="' + tier.a + '"/><stop offset="1" stop-color="' + tier.b + '"/></linearGradient>' +
+        '<linearGradient id="' + id + 'm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="' + tier.b + '"/><stop offset="1" stop-color="' + tier.m + '"/></linearGradient></defs>' +
+        '<path d="M32 2C36 16 52 26 52 46C52 64 42 76 32 76C22 76 12 64 12 46C12 34 20 28 22 18C26 22 28 26 28 32C32 24 34 12 32 2Z" fill="url(#' + id + 'o)"/>' +
+        '<path d="M32 30C35 40 44 46 44 56C44 66 38 74 32 74C26 74 20 66 20 56C20 48 26 44 28 38C30 42 31 44 32 46C34 40 33 34 32 30Z" fill="url(#' + id + 'm)"/>' +
+        '<path d="M32 52C34 58 38 61 38 66C38 71 35 74 32 74C29 74 26 71 26 66C26 61 30 58 32 52Z" fill="' + tier.c + '"/></svg>';
+}
+
+function renderStreakChip() {
+    const el = document.getElementById('streakChip');
+    if (!el) return;
+    const r = streakCompute();
+    const tier = streakTier(r.S);
+    el.className = 'streak-chip t-' + tier.id + (r.S > 0 && !r.todayDone ? ' pending' : '');
+    el.style.setProperty('--fg', tier.b);
+    el.innerHTML = '<span class="sc-fl">' + flameSvg(tier, 18) + '</span><b>' + r.S + '</b><small>ngày</small>';
+    el.setAttribute('aria-label', 'Chuỗi đi làm ' + r.S + ' ngày');
+}
+
+function streakLadder(S) {
+    return '<div class="sk-ladder">' + STREAK_MILESTONES.map(function (m) {
+        const t = streakTier(m), got = S >= m;
+        return '<div class="sk-step' + (got ? ' on' : '') + '">' + flameSvg(got ? t : STREAK_COLD, 30) + '<b>' + m + '</b><small>' + t.name.replace('Lửa ', '') + '</small></div>';
+    }).join('') + '</div>';
+}
+
+function streakBurst(color) {
+    const cols = [color.a, color.b, color.m, '#ffffff'];
+    let h = '';
+    for (let i = 0; i < 26; i++) {
+        const ang = Math.random() * Math.PI * 2, dist = 110 + Math.random() * 150;
+        h += '<i class="sk-p" style="background:' + cols[i % cols.length] + ';--dx:' + Math.round(Math.cos(ang) * dist) + 'px;--dy:' + Math.round(Math.sin(ang) * dist) + 'px;animation-delay:' + (0.15 + Math.random() * 0.5).toFixed(2) + 's"></i>';
+    }
+    return h;
+}
+
+// mode: 'celebrate' (vừa đạt mốc, hiện bung ra màn hình) hoặc 'info' (bấm vào chip)
+function streakShow(mode, milestone) {
+    const old = document.getElementById('streakPop');
+    if (old) old.remove();
+    const r = streakCompute();
+    const S = r.S;
+    const tier = streakTier(mode === 'celebrate' && milestone ? milestone : S);
+    const next = STREAK_MILESTONES.filter(function (m) { return m > S; })[0];
+    const box = document.createElement('div');
+    box.id = 'streakPop';
+    box.className = 'sk-pop t-' + tier.id;
+    box.style.setProperty('--fg', tier.b);
+    const isCel = mode === 'celebrate';
+    box.innerHTML = '<div class="sk-glow"></div>' + (isCel ? '<div class="sk-burst">' + streakBurst(tier) + '</div>' : '') +
+        '<div class="sk-card">' +
+        (isCel ? '<div class="sk-top">🎉 MỐC MỚI!</div>' : '<div class="sk-top">🔥 CHUỖI ĐI LÀM</div>') +
+        '<div class="sk-flame"><div class="sk-ring"></div><div class="sk-ring r2"></div>' + flameSvg(tier, 150) + '</div>' +
+        '<div class="sk-num">' + S + '</div><div class="sk-unit">NGÀY LIÊN TIẾP</div>' +
+        '<div class="sk-name">' + tier.name + (tier.msg ? '' : '') + '</div>' +
+        '<div class="sk-msg">' + (isCel ? tier.msg : (S === 0 ? 'Đi làm hôm nay để bắt đầu chuỗi mới nhé!' : (r.todayDone ? 'Hôm nay bạn đã giữ lửa rồi 💪' : 'Hôm nay chưa chấm công. Chấm công để giữ lửa nhé!'))) + '</div>' +
+        streakLadder(S) +
+        '<div class="sk-sub">' + (next ? 'Mốc kế tiếp: <b>' + next + ' ngày</b> (còn ' + (next - S) + ' ngày)' : 'Bạn đã đạt mốc cao nhất! Cứ giữ lửa nhé 🔥') + '<br>Kỷ lục của bạn: <b>' + r.best + ' ngày</b></div>' +
+        (isCel ? '' : '<div class="sk-rule">Mỗi ngày đi làm +1. Nghỉ (OFF) hoặc bỏ lỡ một ngày là chuỗi về 0. Hôm nay chưa chấm công thì chuỗi vẫn giữ đến hết ngày.</div>') +
+        '<button type="button" class="sk-btn" onclick="document.getElementById(\'streakPop\').remove()">' + (isCel ? 'Tiếp tục 💪' : 'Đóng') + '</button></div>';
+    box.addEventListener('click', function (e) { if (e.target === box) box.remove(); });
+    document.body.appendChild(box);
+    if (isCel) {
+        try {
+            if (typeof WRS !== 'undefined' && WRS.on) {
+                WRS.unlock();
+                WRS.ready(function () {
+                    const t = WRS.newBus() + 0.02;
+                    [1046, 1318, 1568, 2093].forEach(function (f, i) { WRS.bell(f, t + i * 0.11, 0.12); });
+                    WRS.thud(t, 0.22);
+                });
+            }
+        } catch (e) {}
+    }
+}
+
+function streakInfo() {
+    streakShow('info');
+}
+
+// Kiểm tra vừa đạt mốc mới chưa (mỗi mốc trong mỗi chuỗi chỉ bung một lần)
+function streakCheck(tries) {
+    const r = streakCompute();
+    if (!r.S || !r.start) return;
+    const store = streakStore();
+    const done = store.cel[r.start] || [];
+    const reached = STREAK_MILESTONES.filter(function (m) { return r.S >= m; });
+    const fresh = reached.filter(function (m) { return done.indexOf(m) < 0; });
+    if (!fresh.length) return;
+    const busy = document.querySelector('.fixed.inset-0:not(.hidden):not(#gameScreen):not(#streakPop)');
+    if (busy) {
+        if ((tries || 0) < 20) setTimeout(function () { streakCheck((tries || 0) + 1); }, 3000);
+        return;
+    }
+    store.cel[r.start] = reached;
+    streakSave(store);
+    streakShow('celebrate', fresh[fresh.length - 1]);
+}
+
+function streakAfterChange() {
+    renderStreakChip();
+    streakCheck(0);
+}
+
+window.addEventListener('load', function () {
+    renderStreakChip();
+    setTimeout(function () { renderStreakChip(); streakCheck(0); }, 1800);
+});
+
+// ==========================================
+// 📝 ÔN BÀI NGHIỆP VỤ KHÁCH HÀNG: 9 bài học + câu hỏi ôn tập
+// ==========================================
+const STUDY_KEY = 'galaxy_cinema_study_v1';
+const ST = { view: 'home', lesson: 0, quiz: null };
+
+const STUDY_LESSONS = [
+    { id: 'l1', e: '🗺️', t: 'Quy trình dịch vụ 6 điểm trạm', g: ['#f58020', '#fdb515'],
+      intro: 'Hành trình trải nghiệm khách hàng trọn vẹn qua 6 điểm trạm dịch vụ tại Galaxy Cinema.',
+      blocks: [
+        { n: 1, e: '😊', h: 'CHÀO ĐÓN', d: 'Nụ cười và lời chào thân thiện ngay khi khách hàng bước vào rạp.' },
+        { n: 2, e: '🍿', h: 'TƯ VẤN', d: 'Hỗ trợ mua vé và bắp nước nhanh chóng, rõ ràng và phù hợp với nhu cầu của khách.' },
+        { n: 3, e: '🛋️', h: 'SẢNH CHỜ', d: 'Duy trì không gian thư giãn, thoải mái để khách tận hưởng không khí rạp phim.' },
+        { n: 4, e: '🚪', h: 'VÀO PHÒNG CHIẾU', d: 'Hướng dẫn chu đáo và kịp thời giúp khách dễ dàng tìm đúng phòng và đúng ghế ngồi.' },
+        { n: 5, e: '🎬', h: 'THƯỞNG THỨC PHIM', d: 'Đảm bảo sự yên tĩnh, thoải mái và sẵn sàng hỗ trợ trong suốt thời lượng bộ phim.' },
+        { n: 6, e: '👋', h: 'KẾT THÚC PHIM', d: 'Tạo ấn tượng đẹp lúc khách rời rạp để thúc đẩy mong muốn quay lại lần sau.' }
+      ] },
+    { id: 'l2', e: '🙇', t: 'Tiêu chuẩn chào đón & quy tắc 5C', g: ['#5B2BD1', '#A66BFF'],
+      intro: 'Điểm trạm chào đón gắn với quy tắc 5C: thực hiện 5 hành vi chuẩn mực tại mọi điểm tương tác.',
+      center: 'ĐIỂM TRẠM CHÀO ĐÓN / QUY TẮC 5C',
+      blocks: [
+        { e: '🙇', h: 'TÁC PHONG CHUẨN MỰC', say: 'GALAXY XIN CHÀO', d: 'Tay phải đặt lên ngực trái, cúi đầu nhẹ 60 độ, mỉm cười tươi và dõng dạc nói.' },
+        { e: '🎟️', h: 'HƯỚNG DẪN CHỦ ĐỘNG', tag: 'QUẦY VÉ', d: 'Lịch sự mời khách vào khu vực mua vé và tiếp cận hỗ trợ ngay khi khách có biểu hiện phân vân.' },
+        { e: '🖐️', h: 'QUY TẮC 5C', chips: ['C - Chủ động', 'C - Chào', 'C - Chúc', 'C - Cười', 'C - Cảm ơn'], d: 'Thực hiện 5 hành vi chuẩn mực tại mọi điểm tương tác.' }
+      ] },
+    { id: 'l3', e: '👔', t: 'Quy chuẩn trang phục & diện mạo', g: ['#034EA2', '#00B7E6'],
+      intro: 'Nắm nhanh các tiêu chuẩn diện mạo và thái độ chuyên nghiệp của nhân viên Galaxy Cinema khi phục vụ khách hàng.',
+      center: 'HÌNH ẢNH NHÂN VIÊN GALAXY CINEMA',
+      blocks: [
+        { e: '👔', h: 'TRANG PHỤC: Đồng phục đúng quy định', list: ['Áo phẳng phiu, đeo bảng tên ngực trái', 'Quần/váy đúng mẫu', 'Đi giày bít mũi sạch sẽ'] },
+        { e: '💇', h: 'DIỆN MẠO: Đầu tóc và móng tay gọn gàng', list: ['Tóc buộc hoặc cắt tỉa gọn gàng không che mặt, giữ màu tự nhiên', 'Móng tay ngắn sạch'] },
+        { e: '💄', h: 'DIỆN MẠO: Tươi tắn, trang điểm nhẹ', list: ['Nhân viên nữ trang điểm nhẹ nhàng', 'Phụ kiện cá nhân sử dụng tối giản và lịch sự'] },
+        { e: '😄', h: 'THÁI ĐỘ: Phục vụ bằng cảm xúc', list: ['Giữ gương mặt tươi tắn', 'Nụ cười tự nhiên', 'Ánh mắt thân thiện với khách hàng'] }
+      ] },
+    { id: 'l4', e: '🍿', t: 'Quy trình 6 bước tư vấn tại quầy', g: ['#c8102e', '#f58020'],
+      intro: 'Tư vấn tại quầy theo 6 bước chuẩn, từ lời chào tiêu chuẩn đến lúc kết thúc giao dịch.',
+      center: 'TƯ VẤN TẠI QUẦY',
+      blocks: [
+        { n: 1, e: '🙇', h: 'LỜI CHÀO TIÊU CHUẨN', say: 'Galaxy xin chào!', d: 'Đặt tay phải lên ngực trái, cúi nhẹ 60 độ, nụ cười thân thiện.' },
+        { n: 2, e: '❓', h: 'TÌM HIỂU NHU CẦU', d: 'Hỏi câu hỏi mở để xác định phim, suất chiếu, số lượng vé, lưu ý độ tuổi.' },
+        { n: 3, e: '📱', h: 'HỎI THÔNG TIN THÀNH VIÊN', d: 'Kiểm tra số điện thoại/app để tích điểm ưu đãi hoặc hướng dẫn đăng ký mới.' },
+        { n: 4, e: '💳', h: 'THỰC HIỆN GIAO DỊCH', d: 'Xác nhận thông tin suất chiếu, hỗ trợ chọn vị trí ghế, kiểm tra kỹ số tiền trước thanh toán.' },
+        { n: 5, e: '🥤', h: 'CROSS-SELL VÀ UP-SELL', d: 'Giới thiệu combo bắp nước theo phễu bán hàng, gợi ý đổi vị bắp hoặc tăng cỡ nước.' },
+        { n: 6, e: '🎁', h: 'KẾT THÚC GIAO DỊCH', d: 'Tóm tắt lại đơn hàng, giao vé, hướng dẫn phòng chiếu, gửi lời chúc xem phim vui vẻ.' }
+      ] },
+    { id: 'l5', e: '📈', t: 'Bí quyết Cross-sell & Up-sell', g: ['#1E8E4B', '#8DC63F'],
+      intro: 'Tăng doanh thu F&B và nâng cao trải nghiệm khách hàng.',
+      blocks: [
+        { e: '🎟️', h: 'CROSS-SELL: Gợi ý sản phẩm đi kèm', d: 'Sau khi mua vé: Đề xuất combo bắp nước phù hợp.' },
+        { e: '⬆️', h: 'UP-SELL: Nâng cấp trải nghiệm sản phẩm', d: 'Đã chọn combo: Gợi ý đổi vị bắp hoặc nâng cấp loại nước.' },
+        { e: '🐷', h: 'TƯ VẤN TẬP TRUNG VÀO LỢI ÍCH', d: 'Nhấn mạnh: Giá tiết kiệm và sự tiện lợi.' },
+        { e: '📊', h: 'TỐI ƯU DOANH THU VÀ TRẢI NGHIỆM', d: 'Khách hàng quyết định bằng cảm xúc khi được phục vụ tốt nhất.' }
+      ] },
+    { id: 'l6', e: '🛋️', t: 'Quy chuẩn phục vụ tại sảnh chờ', g: ['#00B7E6', '#034EA2'],
+      intro: 'Dịch vụ tốt là khi nhân viên chủ động tiếp cận hỗ trợ trước khi khách hàng phải tìm mình.',
+      center: 'NGUYÊN TẮC CHỦ ĐỘNG TRONG DỊCH VỤ',
+      blocks: [
+        { e: '🧭', h: 'Hỗ trợ khách cần giúp đỡ hoặc tìm đường', d: 'Chủ động chào hỏi và hướng dẫn ngay khi thấy khách bối rối, nhìn xung quanh hoặc tiến về quầy.' },
+        { e: '⏰', h: 'Tương tác với khách đang chờ suất chiếu', d: 'Thông báo thời gian còn lại trước giờ soát vé và gợi ý trải nghiệm thêm tiện ích tại rạp.' },
+        { e: '🎧', h: 'Tôn trọng không gian riêng của khách', d: 'Giữ khoảng cách và quan sát từ xa khi khách đang sử dụng điện thoại hoặc nghỉ ngơi.' },
+        { e: '🥤', h: 'Upselling đúng thời điểm và đối tượng', d: 'Gợi ý nhẹ nhàng các sản phẩm F&B và dịch vụ khi khách có tâm trạng thoải mái, vui vẻ.' }
+      ] },
+    { id: 'l7', e: '🥂', t: 'Quy trình 3 bước phục vụ tại VIP Lounge', g: ['#8E2DE2', '#FF6FB1'],
+      intro: 'Nắm vững 3 bước chuẩn hóa để mang lại trải nghiệm VIP đẳng cấp và trọn vẹn tại Galaxy Cinema.',
+      blocks: [
+        { n: 1, e: '🚪', h: 'CHÀO ĐÓN KHÁCH HÀNG CHỦ ĐỘNG', list: ['Chủ động mở cửa, mỉm cười chào theo chuẩn Galaxy Cinema', 'Kiểm tra vé và xác nhận thông tin', 'Mời khách vào không gian chờ'] },
+        { n: 2, e: '🥂', h: 'CHĂM SÓC TINH TẾ TẠI LOUNGE', list: ['Trấn an thời gian chiếu', 'Mời Welcome Drink', 'Tư vấn F&B linh hoạt theo nhu cầu', 'Quan sát và hỗ trợ kịp thời'] },
+        { n: 3, e: '🎬', h: 'HƯỚNG DẪN VÀO KHÁN PHÒNG', list: ['Nhắc giờ chiếu', 'Hỗ trợ mang F&B vào rạp', 'Dẫn khách tới ghế ngồi', 'Chúc xem phim vui vẻ'] }
+      ] },
+    { id: 'l8', e: '🛡️', t: 'Quy trình 3B xử lý khiếu nại', g: ['#f58020', '#c8102e'],
+      intro: 'Đại diện Galaxy Cinema lắng nghe và giải tỏa bức xúc.',
+      blocks: [
+        { n: 1, e: '👂', h: 'BÌNH TĨNH LẮNG NGHE', d: 'Lắng nghe trọn vẹn phản hồi của khách hàng, không ngắt lời, không tranh cãi hay đổ lỗi.' },
+        { n: 2, e: '🙏', h: 'BÀY TỎ THÁI ĐỘ CẦU THỊ', d: 'Thể hiện sự tôn trọng bằng cách xin lỗi, cảm ơn và chủ động đề xuất hướng giải pháp phù hợp.' },
+        { n: 3, e: '📋', h: 'BÁO CÁO ĐÚNG VÀ ĐỦ', d: 'Kịp thời chuyển thông tin đầy đủ, chính xác lên cấp quản lý đối với các trường hợp vượt thẩm quyền.' }
+      ] },
+    { id: 'l9', e: '🎟️', t: 'Quy trình 4 bước tại điểm trạm soát vé', g: ['#034EA2', '#8DC63F'],
+      intro: 'Quy trình soát vé và vào phòng chiếu gồm 4 bước.',
+      center: 'QUY TRÌNH SOÁT VÉ & VÀO PHÒNG CHIẾU',
+      blocks: [
+        { n: 1, e: '👋', h: 'LỜI CHÀO CHỦ ĐỘNG', d: 'Thông báo mời khách xếp hàng và chào thân thiện để tạo ấn tượng đón tiếp tốt nhất.' },
+        { n: 2, e: '🔍', h: 'KIỂM TRA XÁC NHẬN VÉ', d: 'Xác nhận đúng phim, suất chiếu, rạp chiếu, độ tuổi và các quy định đi kèm.' },
+        { n: 3, e: '🤔', h: 'XỬ LÝ TÌNH HUỐNG PHÁT SINH', d: 'Lịch sự, khéo léo giải thích khi khách nhầm giờ, mang đồ ăn ngoài hoặc chưa đủ tuổi.' },
+        { n: 4, e: '🎭', h: 'HƯỚNG DẪN VÀO KHÁN PHÒNG', d: 'Chỉ hướng lối đi, hỗ trợ khách tìm đúng vị trí ghế ngồi nhanh chóng và thuận tiện.' }
+      ] }
+];
+
+// l = mã bài, q = câu hỏi, o = các đáp án (o[0] luôn là đáp án đúng, sẽ được xáo trộn khi ôn), x = giải thích
+const STUDY_Q = [
+    { l: 'l1', q: 'Điểm trạm đầu tiên trong hành trình 6 điểm trạm là gì?', o: ['Chào đón', 'Tư vấn', 'Sảnh chờ', 'Vào phòng chiếu'], x: 'Điểm trạm 1 là CHÀO ĐÓN: nụ cười và lời chào thân thiện ngay khi khách bước vào rạp.' },
+    { l: 'l1', q: 'Ở điểm trạm SẢNH CHỜ, nhân viên cần duy trì điều gì?', o: ['Không gian thư giãn, thoải mái để khách tận hưởng không khí rạp phim', 'Không gian yên tĩnh tuyệt đối, không tiếp xúc với khách', 'Việc bán thêm combo cho mọi khách', 'Việc hướng dẫn khách rời rạp thật nhanh'], x: 'Điểm trạm 3 SẢNH CHỜ: duy trì không gian thư giãn, thoải mái.' },
+    { l: 'l1', q: 'Điểm trạm nào nhằm tạo ấn tượng đẹp để khách muốn quay lại lần sau?', o: ['Kết thúc phim', 'Chào đón', 'Tư vấn', 'Thưởng thức phim'], x: 'Điểm trạm 6 KẾT THÚC PHIM: tạo ấn tượng đẹp lúc khách rời rạp.' },
+    { l: 'l1', q: 'Ở điểm trạm THƯỞNG THỨC PHIM, nhân viên cần đảm bảo điều gì?', o: ['Sự yên tĩnh, thoải mái và sẵn sàng hỗ trợ trong suốt thời lượng phim', 'Khách tự lo hoàn toàn, nhân viên không xuất hiện', 'Bán thêm bắp nước trong lúc phim chiếu', 'Thông báo khách rời phòng khi phim sắp hết'], x: 'Điểm trạm 5: đảm bảo yên tĩnh, thoải mái, sẵn sàng hỗ trợ.' },
+    { l: 'l1', q: 'Điểm trạm TƯ VẤN hỗ trợ khách việc gì?', o: ['Mua vé và bắp nước nhanh chóng, rõ ràng, phù hợp nhu cầu', 'Tìm đúng phòng chiếu và đúng ghế ngồi', 'Chụp ảnh lưu niệm cho khách', 'Đổi trả vé đã mua'], x: 'Điểm trạm 2 TƯ VẤN: hỗ trợ mua vé và bắp nước.' },
+
+    { l: 'l2', q: 'Tác phong chào đón chuẩn: tay phải đặt ở đâu?', o: ['Lên ngực trái', 'Lên ngực phải', 'Sau lưng', 'Trước bụng'], x: 'Tay phải đặt lên ngực trái, cúi đầu nhẹ 60 độ, mỉm cười tươi và dõng dạc nói.' },
+    { l: 'l2', q: 'Khi chào, cúi đầu nhẹ khoảng bao nhiêu độ?', o: ['60 độ', '30 độ', '45 độ', '90 độ'], x: 'Cúi đầu nhẹ 60 độ.' },
+    { l: 'l2', q: 'Câu chào chuẩn của nhân viên Galaxy Cinema là gì?', o: ['“Galaxy xin chào!”', '“Xin chào quý khách!”', '“Chào bạn nhé!”', '“Galaxy kính chào!”'], x: 'Câu chào chuẩn là “Galaxy xin chào!”.' },
+    { l: 'l2', q: 'Quy tắc 5C gồm những chữ C nào?', o: ['Chủ động, Chào, Chúc, Cười, Cảm ơn', 'Chủ động, Chào, Chờ, Cười, Cảm ơn', 'Chào, Cười, Cảm ơn, Chốt đơn, Chúc', 'Chủ động, Chào, Chúc, Cười, Cầu mong'], x: '5C: C - Chủ động, C - Chào, C - Chúc, C - Cười, C - Cảm ơn.' },
+    { l: 'l2', q: 'Khi khách có biểu hiện phân vân ở khu vực quầy vé, nhân viên nên làm gì?', o: ['Lịch sự mời khách vào khu vực mua vé và tiếp cận hỗ trợ ngay', 'Chờ khách tự hỏi mới hỗ trợ', 'Đứng yên quan sát từ xa', 'Nhắc khách xếp hàng đúng chỗ'], x: 'Hướng dẫn chủ động: tiếp cận hỗ trợ ngay khi khách phân vân.' },
+
+    { l: 'l3', q: 'Bảng tên được đeo ở vị trí nào?', o: ['Ngực trái', 'Ngực phải', 'Thắt lưng', 'Cổ tay'], x: 'Áo phẳng phiu, đeo bảng tên ngực trái.' },
+    { l: 'l3', q: 'Loại giày nào đúng quy chuẩn?', o: ['Giày bít mũi sạch sẽ', 'Dép sandal quai hậu', 'Giày thể thao màu sáng', 'Dép lê'], x: 'Đi giày bít mũi sạch sẽ.' },
+    { l: 'l3', q: 'Tóc đúng quy chuẩn là như thế nào?', o: ['Buộc hoặc cắt tỉa gọn gàng, không che mặt, giữ màu tự nhiên', 'Xõa tự do che một bên mặt', 'Nhuộm màu nổi bật cho cá tính', 'Tùy ý miễn sạch sẽ'], x: 'Tóc buộc hoặc cắt tỉa gọn gàng không che mặt, giữ màu tự nhiên.' },
+    { l: 'l3', q: 'Móng tay đúng quy chuẩn là như thế nào?', o: ['Ngắn và sạch', 'Để dài và sơn màu', 'Dán móng trang trí', 'Tùy ý miễn gọn'], x: 'Móng tay ngắn sạch.' },
+    { l: 'l3', q: '“Phục vụ bằng cảm xúc” gồm những điều nào?', o: ['Gương mặt tươi tắn, nụ cười tự nhiên, ánh mắt thân thiện', 'Nghiêm túc, ít nói, tập trung công việc', 'Chỉ cười khi khách mua nhiều', 'Giữ khoảng cách, tránh nhìn vào mắt khách'], x: 'Thái độ: giữ gương mặt tươi tắn, nụ cười tự nhiên và ánh mắt thân thiện.' },
+
+    { l: 'l4', q: 'Bước 1 của quy trình tư vấn tại quầy là gì?', o: ['Lời chào tiêu chuẩn', 'Tìm hiểu nhu cầu', 'Hỏi thông tin thành viên', 'Thực hiện giao dịch'], x: 'Bước 1: Lời chào tiêu chuẩn “Galaxy xin chào!”.' },
+    { l: 'l4', q: 'Ở bước “Tìm hiểu nhu cầu”, nên dùng loại câu hỏi nào?', o: ['Câu hỏi mở', 'Câu hỏi đóng chỉ trả lời có hoặc không', 'Không cần hỏi, tự đoán', 'Hỏi thật nhanh cho xong'], x: 'Hỏi câu hỏi mở để xác định phim, suất chiếu, số lượng vé, lưu ý độ tuổi.' },
+    { l: 'l4', q: 'Bước 3 “Hỏi thông tin thành viên” nhằm mục đích gì?', o: ['Tích điểm ưu đãi hoặc hướng dẫn đăng ký mới', 'Kiểm tra độ tuổi của khách', 'Giới thiệu combo bắp nước', 'Gửi lời chúc xem phim'], x: 'Kiểm tra số điện thoại/app để tích điểm ưu đãi hoặc hướng dẫn đăng ký mới.' },
+    { l: 'l4', q: 'Trước khi thanh toán ở bước 4, cần làm gì?', o: ['Kiểm tra kỹ số tiền', 'Chỉ cần nhận tiền nhanh', 'Giới thiệu thêm phim khác', 'Mời khách đăng ký thẻ'], x: 'Bước 4: xác nhận thông tin suất chiếu, hỗ trợ chọn ghế, kiểm tra kỹ số tiền trước thanh toán.' },
+    { l: 'l4', q: 'Bước 5 của quy trình là gì?', o: ['Cross-sell và Up-sell', 'Kết thúc giao dịch', 'Thực hiện giao dịch', 'Lời chào tiêu chuẩn'], x: 'Bước 5: giới thiệu combo bắp nước theo phễu bán hàng, gợi ý đổi vị bắp hoặc tăng cỡ nước.' },
+    { l: 'l4', q: 'Bước cuối cùng (bước 6) gồm việc nào?', o: ['Tóm tắt đơn hàng, giao vé, hướng dẫn phòng chiếu, chúc xem phim vui vẻ', 'Hỏi thông tin thành viên', 'Tìm hiểu nhu cầu của khách', 'Gợi ý đổi vị bắp'], x: 'Bước 6: kết thúc giao dịch.' },
+
+    { l: 'l5', q: 'Cross-sell là gì?', o: ['Gợi ý sản phẩm đi kèm', 'Nâng cấp sản phẩm khách đã chọn', 'Giảm giá cho khách thân thiết', 'Đổi trả sản phẩm'], x: 'Cross-Sell: gợi ý sản phẩm đi kèm.' },
+    { l: 'l5', q: 'Up-sell là gì?', o: ['Nâng cấp trải nghiệm sản phẩm', 'Gợi ý sản phẩm đi kèm', 'Giảm giá khi mua nhiều', 'Tặng quà khi khách rời rạp'], x: 'Up-Sell: nâng cấp trải nghiệm sản phẩm.' },
+    { l: 'l5', q: 'Khi nào dùng Cross-sell?', o: ['Sau khi khách mua vé, đề xuất combo bắp nước phù hợp', 'Khi khách đã chọn combo, gợi ý đổi vị bắp', 'Khi khách đang xem phim', 'Khi khách phàn nàn'], x: 'Cross-sell: sau khi mua vé, đề xuất combo bắp nước phù hợp.' },
+    { l: 'l5', q: 'Khi nào dùng Up-sell?', o: ['Khi khách đã chọn combo, gợi ý đổi vị bắp hoặc nâng cấp loại nước', 'Trước khi khách mua vé', 'Khi khách rời rạp', 'Khi khách xếp hàng soát vé'], x: 'Up-sell: đã chọn combo thì gợi ý đổi vị bắp hoặc nâng cấp loại nước.' },
+    { l: 'l5', q: 'Khi tư vấn, nên nhấn mạnh điều gì?', o: ['Giá tiết kiệm và sự tiện lợi', 'Thương hiệu sản phẩm nổi tiếng', 'Số lượng sản phẩm còn lại', 'Chương trình khuyến mãi của rạp khác'], x: 'Tư vấn tập trung vào lợi ích: giá tiết kiệm và sự tiện lợi.' },
+    { l: 'l5', q: 'Khách hàng quyết định mua dựa vào điều gì?', o: ['Cảm xúc khi được phục vụ tốt nhất', 'Chỉ dựa vào giá', 'Số lượng khách phía sau', 'Quảng cáo trên màn hình'], x: 'Khách hàng quyết định bằng cảm xúc khi được phục vụ tốt nhất.' },
+
+    { l: 'l6', q: 'Nguyên tắc chủ động trong dịch vụ nghĩa là gì?', o: ['Chủ động tiếp cận hỗ trợ trước khi khách phải tìm mình', 'Chờ khách gọi mới hỗ trợ', 'Chỉ hỗ trợ khách VIP', 'Hỗ trợ khi quản lý yêu cầu'], x: 'Dịch vụ tốt là khi nhân viên chủ động tiếp cận hỗ trợ trước khi khách phải tìm mình.' },
+    { l: 'l6', q: 'Thấy khách bối rối, nhìn xung quanh hoặc tiến về quầy thì làm gì?', o: ['Chủ động chào hỏi và hướng dẫn ngay', 'Chờ khách đến gần mới nói', 'Báo cho đồng nghiệp ở quầy', 'Tiếp tục công việc đang làm'], x: 'Chủ động chào hỏi và hướng dẫn ngay khi thấy khách bối rối.' },
+    { l: 'l6', q: 'Khách đang dùng điện thoại hoặc nghỉ ngơi ở sảnh chờ thì nên làm gì?', o: ['Giữ khoảng cách và quan sát từ xa', 'Đến gần giới thiệu combo ngay', 'Mời khách ra khỏi sảnh chờ', 'Nhắc khách cất điện thoại'], x: 'Tôn trọng không gian riêng của khách: giữ khoảng cách và quan sát từ xa.' },
+    { l: 'l6', q: 'Với khách đang chờ suất chiếu, nhân viên nên làm gì?', o: ['Thông báo thời gian còn lại trước giờ soát vé và gợi ý tiện ích tại rạp', 'Không làm phiền khách', 'Yêu cầu khách vào phòng chiếu sớm', 'Hướng dẫn khách đổi suất chiếu'], x: 'Tương tác với khách đang chờ: thông báo thời gian còn lại và gợi ý tiện ích.' },
+    { l: 'l6', q: 'Upselling nên thực hiện khi nào?', o: ['Đúng thời điểm và đối tượng, khi khách thoải mái, vui vẻ', 'Với mọi khách, mọi lúc', 'Chỉ khi khách yêu cầu', 'Khi khách đang vội'], x: 'Gợi ý nhẹ nhàng các sản phẩm F&B và dịch vụ khi khách có tâm trạng thoải mái, vui vẻ.' },
+
+    { l: 'l7', q: 'Quy trình phục vụ tại VIP Lounge gồm mấy bước?', o: ['3 bước', '2 bước', '4 bước', '6 bước'], x: 'Quy trình 3 bước phục vụ khách hàng tại VIP Lounge.' },
+    { l: 'l7', q: 'Việc nào thuộc Bước 1: Chào đón khách hàng chủ động?', o: ['Kiểm tra vé và xác nhận thông tin', 'Mời Welcome Drink', 'Nhắc giờ chiếu', 'Dẫn khách tới ghế ngồi'], x: 'Bước 1: chủ động mở cửa, mỉm cười chào, kiểm tra vé, mời khách vào không gian chờ.' },
+    { l: 'l7', q: 'Việc nào thuộc Bước 2: Chăm sóc tinh tế tại Lounge?', o: ['Mời Welcome Drink', 'Chủ động mở cửa', 'Nhắc giờ chiếu', 'Chúc xem phim vui vẻ'], x: 'Bước 2: trấn an thời gian chiếu, mời Welcome Drink, tư vấn F&B linh hoạt, quan sát và hỗ trợ kịp thời.' },
+    { l: 'l7', q: 'Việc nào thuộc Bước 3: Hướng dẫn vào khán phòng?', o: ['Hỗ trợ mang F&B vào rạp', 'Trấn an thời gian chiếu', 'Kiểm tra vé', 'Tư vấn F&B linh hoạt'], x: 'Bước 3: nhắc giờ chiếu, hỗ trợ mang F&B vào rạp, dẫn khách tới ghế, chúc xem phim vui vẻ.' },
+    { l: 'l7', q: 'Câu nào là việc của Bước 3?', o: ['Chúc xem phim vui vẻ', 'Mời khách vào không gian chờ', 'Quan sát và hỗ trợ kịp thời', 'Chào theo chuẩn Galaxy Cinema'], x: 'Chúc xem phim vui vẻ là việc cuối của Bước 3.' },
+
+    { l: 'l8', q: 'Bước 1 khi xử lý khiếu nại là gì?', o: ['Bình tĩnh lắng nghe', 'Bày tỏ thái độ cầu thị', 'Báo cáo đúng và đủ', 'Giải thích lỗi của khách'], x: 'Bước 1: bình tĩnh lắng nghe.' },
+    { l: 'l8', q: 'Khi khách phản hồi, nhân viên KHÔNG được làm gì?', o: ['Ngắt lời, tranh cãi hay đổ lỗi', 'Lắng nghe trọn vẹn', 'Xin lỗi và cảm ơn', 'Đề xuất giải pháp'], x: 'Không ngắt lời, không tranh cãi hay đổ lỗi.' },
+    { l: 'l8', q: 'Bước 2 “Bày tỏ thái độ cầu thị” gồm những gì?', o: ['Xin lỗi, cảm ơn và chủ động đề xuất hướng giải pháp phù hợp', 'Giải thích vì sao khách sai', 'Chuyển khách sang người khác', 'Im lặng để khách bình tĩnh'], x: 'Thể hiện tôn trọng bằng cách xin lỗi, cảm ơn và đề xuất giải pháp.' },
+    { l: 'l8', q: 'Với trường hợp vượt thẩm quyền, cần làm gì?', o: ['Kịp thời chuyển thông tin đầy đủ, chính xác lên cấp quản lý', 'Tự quyết định để khách hài lòng', 'Từ chối giải quyết', 'Hẹn khách quay lại hôm sau'], x: 'Bước 3: báo cáo đúng và đủ lên cấp quản lý.' },
+    { l: 'l8', q: 'Bước 3 của quy trình 3B là gì?', o: ['Báo cáo đúng và đủ', 'Bình tĩnh lắng nghe', 'Bày tỏ thái độ cầu thị', 'Đền bù cho khách'], x: 'Bước 3: báo cáo đúng và đủ.' },
+
+    { l: 'l9', q: 'Bước 1 tại điểm trạm soát vé là gì?', o: ['Lời chào chủ động', 'Kiểm tra xác nhận vé', 'Xử lý tình huống phát sinh', 'Hướng dẫn vào khán phòng'], x: 'Bước 1: thông báo mời khách xếp hàng và chào thân thiện.' },
+    { l: 'l9', q: 'Khi kiểm tra vé cần xác nhận những gì?', o: ['Phim, suất chiếu, rạp chiếu, độ tuổi và các quy định đi kèm', 'Chỉ cần đúng tên phim', 'Chỉ cần đúng giờ chiếu', 'Chỉ cần đúng số ghế'], x: 'Bước 2: xác nhận đúng phim, suất chiếu, rạp chiếu, độ tuổi và quy định đi kèm.' },
+    { l: 'l9', q: 'Khách nhầm giờ, mang đồ ăn ngoài hoặc chưa đủ tuổi thuộc bước nào?', o: ['Xử lý tình huống phát sinh', 'Lời chào chủ động', 'Kiểm tra xác nhận vé', 'Hướng dẫn vào khán phòng'], x: 'Bước 3: lịch sự, khéo léo giải thích khi có tình huống phát sinh.' },
+    { l: 'l9', q: 'Bước 4 tại điểm trạm soát vé là gì?', o: ['Hướng dẫn vào khán phòng', 'Kiểm tra vé', 'Mời khách xếp hàng', 'Giải thích quy định'], x: 'Bước 4: chỉ hướng lối đi, hỗ trợ khách tìm đúng ghế ngồi.' },
+    { l: 'l9', q: 'Khi xử lý tình huống phát sinh, nhân viên cần như thế nào?', o: ['Lịch sự, khéo léo giải thích', 'Nghiêm khắc từ chối ngay', 'Bỏ qua cho khách vào', 'Báo bảo vệ ngay lập tức'], x: 'Lịch sự, khéo léo giải thích cho khách.' }
+];
+
+
+STUDY_LESSONS.push({ id: 'l10', e: '🧠', t: 'Kiến thức bổ sung từ bộ đề chính thức', g: ['#034EA2', '#FDB515'],
+    intro: 'Các ý quan trọng trong bộ đề đào tạo tiêu chuẩn dịch vụ: đọc kỹ phần này để làm tốt bộ đề.',
+    blocks: [
+        { e: '🧠', h: 'Dịch vụ (Service) là gì?', d: 'Là tất cả hành động, hoạt động do một bên thực hiện nhằm tạo ra giá trị hoặc trải nghiệm cho bên còn lại (trực tiếp hoặc gián tiếp).' },
+        { e: '🧭', h: 'Thứ tự 6 điểm trạm', d: 'Welcome ➔ Check-in ➔ Lobby/VIP Lounge ➔ Enter the Room ➔ Enjoy ➔ Ending.' },
+        { e: '🎓', h: 'Lộ trình đào tạo', list: ['Bước 1: Online Training (nắm kiến thức lý thuyết)', 'Bước 2: Coaching, Mentoring & OJT (hướng dẫn thực tế tại rạp cùng Quản lý)', 'Khóa tiêu chuẩn dịch vụ gồm 4 nội dung: WHAT, WHY, HOW và Discussion'] },
+        { e: '🏆', h: 'Lợi ích khi thực hiện đúng tiêu chuẩn tại 6 điểm trạm', list: ['Nâng cao hiệu quả kinh doanh và chất lượng dịch vụ', 'Tăng sự hài lòng, tỷ lệ khách quay lại và đánh giá tích cực', 'Xây dựng văn hóa Galaxy đồng bộ, dễ mở rộng hệ thống', 'Tạo thói quen ưu tiên chọn Galaxy khi có nhu cầu xem phim'] },
+        { e: '🏷️', h: 'Bảng tên', list: ['Đeo bên ngực trái, ngang tầm logo trên áo đồng phục', 'Đeo trong toàn bộ thời gian làm việc', 'Không dùng bảng tên mờ hoặc bảng tên của người khác'] },
+        { e: '💇', h: 'Diện mạo chi tiết', list: ['Tóc nam cắt tỉa gọn gàng, không dài quá cổ áo', 'Tóc nữ buộc gọn, không che khuôn mặt; màu tóc tự nhiên', 'Da mặt sạch, tươi tắn; nữ trang điểm nhẹ nhàng', 'Móng tay cắt gọn sạch sẽ, không sơn màu nổi bật', 'Đội nón đồng phục theo quy định tại rạp có nón hoặc vào ngày Happy Day hàng tuần'] },
+        { e: '🗣️', h: 'Câu nói chuẩn khi chào đón', list: ['Lời chào: “Galaxy xin chào”', 'Mời mua vé: “Em mời anh chị vào khu vực mua vé ạ”', 'Khi khách phân vân: “Em hỗ trợ được gì cho anh chị ạ?”'] },
+        { e: '🖐️', h: 'Quy tắc 5C', list: ['Chủ động: không đợi khách hỏi', 'Cười: nụ cười thật lòng', 'Chào: lời chào thân thiện', 'Cảm ơn: trân trọng khách', 'Chúc: lời chúc ấm áp', 'Thực hiện tại mọi điểm gặp gỡ và tương tác với khách trong rạp'] },
+        { e: '🎯', h: 'Tiêu chuẩn 3Đ khi tư vấn tại quầy', list: ['Đúng nhu cầu: lắng nghe, thấu hiểu, không nói không với khách mà tìm giải pháp tốt nhất', 'Đúng quy trình: thực hiện đầy đủ các bước, không bỏ sót', 'Đúng sản phẩm: nắm rõ phim, combo F&B và khuyến mãi để tư vấn chính xác'] },
+        { e: '🍿', h: 'Phễu combo, Cross-selling và Up-selling', list: ['Phễu combo: bắt đầu từ Combo Movie hoặc Combo Season (ưu đãi theo phim/thời điểm), sau đó linh hoạt theo số lượng khách và suất chiếu', 'Cross-selling: gợi ý thêm sản phẩm đi kèm (bắp nước/snack) sau khi khách mua vé', 'Up-selling: gợi ý nâng cấp sản phẩm khách đã chọn (ví dụ bắp ngọt sang caramel/phô mai, nước ngọt sang Milo/trà)', 'Bán hàng dựa trên lợi ích (Value-based): nói về lợi ích như tiết kiệm 40.000đ so với mua lẻ, không chèo kéo'] },
+        { e: '👀', h: '5 tín hiệu nhu cầu của khách tại sảnh chờ (Lobby)', list: ['Khách cần giúp đỡ', 'Khách tìm thông tin/đường', 'Khách chờ đến giờ rạp', 'Khách muốn không gian riêng', 'Nhóm khách có tâm trạng thoải mái'] },
+        { e: '🥂', h: 'VIP Lounge: 3 bước', list: ['Bước 1 Chào đón: đứng tại cửa, chủ động mở cửa, chào “Galaxy xin chào”, xin kiểm tra vé', 'Bước 2 Chăm sóc tại Lounge: thông báo suất chiếu, mời Welcome Drink, giới thiệu menu F&B (Wines, Cocktail, Snacks), lùi lại cho khách chọn và quan sát hỗ trợ', 'Bước 3 Vào khán phòng: thông báo giờ chiếu, hỗ trợ mang đồ ăn vào rạp, hướng dẫn ghế và chúc xem phim vui vẻ'] },
+        { e: '🛡️', h: 'Xử lý khiếu nại 3B', list: ['Bình tĩnh lắng nghe', 'Bày tỏ thái độ cầu thị (dạ, cảm ơn, xin lỗi)', 'Báo cáo đúng và đủ cho cấp quản lý', 'Không tranh cãi để chứng minh rạp đúng, khách sai', '“Khách hàng có thể sai, nhưng cảm xúc khó chịu của họ luôn đúng”: khách còn phàn nàn nghĩa là họ đang cho rạp cơ hội hoàn thiện'] },
+        { e: '🎟️', h: 'Soát vé (Enter the Room): 4 bước', list: ['Lời chào: mời xếp hàng và chào “Galaxy xin chào”', 'Kiểm tra vé: đúng phim, đúng suất, đúng độ tuổi, đúng phòng, kính 3D', 'Xử lý tình huống: chưa đến giờ, đồ ăn ngoài, độ tuổi T18', 'Hướng dẫn tại khán phòng: chỉ hướng, kiểm tra vé tại cửa phòng, hỗ trợ tìm ghế', 'Phim T18: giải thích quy định bắt buộc của Cục Điện ảnh (chỉ dành cho người từ 18 tuổi trở lên), xin lỗi từ chối phục vụ trẻ em đi cùng', 'Khách đến muộn khi phim đã chiếu: chủ động dẫn khách vào tận ghế để không ảnh hưởng khách khác'] },
+        { e: '👋', h: 'Ending: kết thúc và rời rạp', list: ['Lời chào tiêu chuẩn: “Galaxy xin cảm ơn, chúc anh chị một buổi tối thật vui”', 'Có thể mời khách quét mã QR để đánh giá chất lượng dịch vụ', 'Có thể phát Brochure giới thiệu các phim Hot sắp chiếu'] }
+    ] });
+
+const STUDY_CD = ['Tổng quan triết lý & 6 điểm trạm dịch vụ', 'Diện mạo, trang phục & phục vụ bằng cảm xúc', 'Điểm trạm 1: Welcome & quy tắc 5C', 'Điểm trạm 2: Check-in & 6 bước tại quầy', 'Cross-selling, Up-selling & phễu combo', 'Điểm trạm 3: Lobby, VIP Lounge & khiếu nại 3B', 'Điểm trạm 4, 5, 6: Enter the Room, Enjoy & Ending'];
+const STUDY_CD_LESSON = { 1: [0, 9], 2: [2, 9], 3: [1, 9], 4: [3, 9], 5: [4, 9], 6: [5, 6, 7, 9], 7: [8, 9] };
+const STUDY_LV = { e: { t: 'Dễ', c: '#8DC63F', em: '🟢' }, m: { t: 'Trung bình', c: '#FDB515', em: '🟡' }, h: { t: 'Khó', c: '#F58020', em: '🔴' } };
+
+// Bộ đề chính thức: single = chọn 1 đáp án, multi = chọn nhiều đáp án, tf = Đúng/Sai (a = chỉ số đáp án đúng trong o)
+const STUDY_OFFICIAL = [
+    { id: 'g1', cd: 1, lv: 'e', type: 'single', q: 'Theo tiêu chuẩn Galaxy Cinema, khái niệm “Dịch vụ” (Service) được định nghĩa như thế nào?',
+      o: ['Là việc bán vé xem phim và nước ngọt cho khách hàng tại quầy.', 'Là tất cả hành động, hoạt động do một bên thực hiện nhằm tạo ra giá trị hoặc trải nghiệm cho bên còn lại (trực tiếp hoặc gián tiếp).', 'Là các hoạt động truyền thông và quảng cáo phim tại rạp.', 'Là việc giải quyết khiếu nại của khách hàng khi có sự cố phát sinh.'], a: [1],
+      x: 'Dịch vụ là tất cả hành động, hoạt động do một bên thực hiện nhằm tạo ra giá trị hoặc trải nghiệm cho bên còn lại, diễn ra trực tiếp hoặc gián tiếp.' },
+    { id: 'g2', cd: 1, lv: 'm', type: 'multi', hint: 'Chọn tất cả các đáp án đúng', q: 'Việc thực hiện đúng và đồng bộ tiêu chuẩn dịch vụ tại 6 điểm trạm mang lại những lợi ích cốt lõi nào cho Rạp (Galaxy Cinema)?',
+      o: ['Nâng cao hiệu quả kinh doanh lẫn chất lượng dịch vụ.', 'Tăng sự hài lòng, tỷ lệ khách hàng quay lại thường xuyên và nhận nhiều đánh giá tích cực.', 'Xây dựng văn hóa Galaxy đồng bộ và giúp hệ thống dễ dàng mở rộng.', 'Tạo cho khách hàng thói quen ưu tiên lựa chọn Galaxy khi có nhu cầu xem phim.'], a: [0, 1, 2, 3],
+      x: 'Cả bốn ý đều đúng: hiệu quả kinh doanh, sự hài lòng và quay lại, văn hóa Galaxy đồng bộ dễ mở rộng, thói quen ưu tiên chọn Galaxy.' },
+    { id: 'g3', cd: 1, lv: 'h', type: 'tf', q: 'Đánh giá Đúng hoặc Sai các nhận định về cấu trúc đào tạo và lộ trình phát triển năng lực của nhân viên GS:',
+      s: [{ t: 'Lộ trình đào tạo gồm 2 bước: Bước 1 là Online Training (nắm kiến thức lý thuyết) và Bước 2 là Coaching, Mentoring & OJT (hướng dẫn thực tế tại rạp cùng Quản lý).', a: true },
+          { t: 'Khóa đào tạo tiêu chuẩn dịch vụ khách hàng gồm 4 nội dung: WHAT (6 điểm trạm là gì), WHY (Lợi ích), HOW (Thực hiện cụ thể) và Discussion (Thảo luận tình huống thực tế).', a: true },
+          { t: 'Hành trình 6 điểm trạm xếp theo thứ tự: Welcome ➔ Lobby ➔ Check-in ➔ Enter the room ➔ Enjoy ➔ Ending.', a: false, n: 'Thứ tự chuẩn là: Welcome ➔ Check-in ➔ Lobby/VIP Lounge ➔ Enter the Room ➔ Enjoy ➔ Ending.' }], x: '' },
+
+    { id: 'g4', cd: 2, lv: 'e', type: 'tf', q: 'Bảng tên nhân viên Galaxy Cinema phải được đeo bên ngực phải, có thể dùng bảng tên mờ hoặc đeo nhờ bảng tên của đồng nghiệp trong ca làm việc khẩn cấp.',
+      s: [{ t: 'Nhận định trên là:', a: false, n: 'Bảng tên đúng mẫu phải đeo bên ngực trái, ngang tầm logo trên áo đồng phục, đeo trong toàn bộ thời gian làm việc và không được dùng bảng tên mờ hoặc bảng tên của người khác.' }], x: '' },
+    { id: 'g5', cd: 2, lv: 'm', type: 'single', q: 'Quy định về mái tóc và diện mạo cá nhân đối với nhân viên khi phục vụ tại rạp là gì?',
+      o: ['Nam có thể để tóc dài qua cổ áo; nữ nhuộm tóc màu nổi bật để tạo ấn tượng.', 'Nam tóc cắt tỉa gọn gàng không dài quá cổ áo; nữ tóc buộc gọn không che khuôn mặt; màu tóc tự nhiên và móng tay cắt ngắn sạch sẽ không sơn màu quá nổi bật.', 'Nhân viên nữ bắt buộc phải trang điểm đậm theo phong cách dạ tiệc.', 'Nhân viên nam và nữ tùy ý lựa chọn kiểu tóc và màu sơn móng tay theo sở thích.'], a: [1],
+      x: 'Tóc nam không dài quá cổ áo, tóc nữ buộc gọn không che mặt, màu tóc tự nhiên, da mặt sạch tươi tắn, nữ trang điểm nhẹ nhàng, móng tay cắt gọn sạch sẽ không sơn màu nổi bật.' },
+    { id: 'g6', cd: 2, lv: 'h', type: 'multi', hint: 'Chọn tất cả các đáp án đúng', q: 'Những yêu cầu nào dưới đây thuộc tiêu chuẩn trang phục và diện mạo hoàn chỉnh dành cho nhân viên Galaxy Cinema?',
+      o: ['Áo đồng phục đúng size, sạch sẽ và phẳng phiu.', 'Quần tây hoặc chân váy đồng phục đúng mẫu, không rách, không bạc màu.', 'Giày bít mũi sạch sẽ, phù hợp với tính chất di chuyển nhiều.', 'Đội nón đồng phục theo quy định tại rạp có nón hoặc vào ngày Happy Day hàng tuần.', 'Giữ gương mặt tươi tắn, nụ cười tự nhiên và ánh mắt thân thiện đúng tinh thần phục vụ bằng cảm xúc.'], a: [0, 1, 2, 3, 4],
+      x: 'Tất cả các yếu tố trên đều cấu thành quy chuẩn trang phục, diện mạo và thái độ phục vụ chuyên nghiệp tại Galaxy Cinema.' },
+
+    { id: 'g7', cd: 3, lv: 'e', type: 'single', q: 'Lời chào tiêu chuẩn và câu nói chủ động đề nghị hỗ trợ khi khách hàng đang phân vân tại sảnh rạp là gì?',
+      o: ['Lời chào: “Xin chào quý khách”; Đề nghị: “Anh chị mua vé phim gì?”.', 'Lời chào: “Galaxy xin chào”; Đề nghị: “Em hỗ trợ được gì cho anh chị ạ?”.', 'Lời chào: “Chủ nhật vui vẻ”; Đề nghị: “Anh chị đứng chờ ai vậy ạ?”.', 'Lời chào: “Galaxy Cinema chào bạn”; Đề nghị: “Vui lòng xếp hàng mua vé”.'], a: [1],
+      x: 'Lời chào tiêu chuẩn là “Galaxy xin chào”, lời mời mua vé là “Em mời anh chị vào khu vực mua vé ạ”, và câu hỏi hỗ trợ khi khách phân vân là “Em hỗ trợ được gì cho anh chị ạ?”.' },
+    { id: 'g8', cd: 3, lv: 'm', type: 'multi', hint: 'Chọn 5 đáp án đúng', q: 'Bộ quy tắc 5C kim chỉ nam trong chào đón khách hàng tại Galaxy Cinema bao gồm những từ nào?',
+      o: ['Chủ động', 'Cười', 'Chào', 'Cảm ơn', 'Chúc', 'Chiếu'], a: [0, 1, 2, 3, 4],
+      x: '5C gồm: Chủ động (không đợi khách hỏi), Cười (nụ cười thật lòng), Chào (lời chào thân thiện), Cảm ơn (trân trọng khách) và Chúc (lời chúc ấm áp).' },
+    { id: 'g9', cd: 3, lv: 'h', type: 'tf', q: 'Đánh giá Đúng hoặc Sai các nhận định về ngôn ngữ cơ thể và quy tắc áp dụng 5C:',
+      s: [{ t: 'Khi thực hiện lời chào chuẩn, nhân viên giữ gương mặt tươi cười, đầu cúi nhẹ khoảng 60 độ, miệng nói rõ “Galaxy xin chào” và tay phải đặt lên ngực trái.', a: true },
+          { t: 'Bộ quy tắc 5C chỉ cần áp dụng duy nhất tại điểm trạm Welcome chào đón ban đầu, không cần thực hiện ở các điểm trạm khác.', a: false, n: 'Tiêu chuẩn 5C phải được thực hiện tại mọi điểm gặp gỡ và tương tác với khách hàng trong rạp.' },
+          { t: '“Chủ động, không đợi khách hỏi” là bước đầu tiên để chạm đến sự hài lòng của khách hàng.', a: true }], x: '' },
+
+    { id: 'g10', cd: 4, lv: 'e', type: 'single', q: 'Thứ tự chính xác của Quy trình 6 bước tư vấn khách hàng tại quầy là gì?',
+      o: ['1. Lời chào ➔ 2. Thực hiện giao dịch ➔ 3. Hỏi thông tin thành viên ➔ 4. Tìm hiểu nhu cầu ➔ 5. Cross-sell/Up-sell ➔ 6. Kết thúc.', '1. Lời chào ➔ 2. Tìm hiểu nhu cầu ➔ 3. Xác nhận thông tin thành viên ➔ 4. Thực hiện giao dịch ➔ 5. Cross-sell hoặc Up-sell ➔ 6. Kết thúc giao dịch.', '1. Tìm hiểu nhu cầu ➔ 2. Lời chào ➔ 3. Thực hiện giao dịch ➔ 4. Cross-sell ➔ 5. Hỏi thành viên ➔ 6. Kết thúc.', '1. Lời chào ➔ 2. Cross-sell/Up-sell ➔ 3. Tìm hiểu nhu cầu ➔ 4. Hỏi thành viên ➔ 5. Giao dịch ➔ 6. Kết thúc.'], a: [1],
+      x: 'Quy trình chuẩn: B1 Lời chào ➔ B2 Tìm hiểu nhu cầu ➔ B3 Xác nhận thông tin thành viên ➔ B4 Thực hiện giao dịch ➔ B5 Cross-sell/Up-sell ➔ B6 Kết thúc giao dịch.' },
+    { id: 'g11', cd: 4, lv: 'm', type: 'multi', hint: 'Chọn tất cả các đáp án đúng', q: 'Tiêu chuẩn hành vi 3Đ khi tư vấn tại quầy bao gồm những yêu cầu cụ thể nào?',
+      o: ['Đúng nhu cầu: lắng nghe, thấu hiểu mong muốn của khách; trong mọi tình huống không nói không với khách hàng mà luôn cố gắng tìm giải pháp hỗ trợ tốt nhất.', 'Đúng quy trình: hiểu rõ và thực hiện đầy đủ các bước trong quy trình tư vấn, không bỏ sót bước, không thực hiện sai quy định.', 'Đúng sản phẩm: nắm rõ thông tin về phim, combo F&B và các chương trình khuyến mãi để tư vấn chính xác.', 'Đúng giá tiền: ép khách hàng mua gói sản phẩm đắt nhất tại quầy.'], a: [0, 1, 2],
+      x: 'Tiêu chuẩn 3Đ là Đúng nhu cầu, Đúng quy trình và Đúng sản phẩm.' },
+    { id: 'g12', cd: 4, lv: 'h', type: 'tf', q: 'Đánh giá Đúng hoặc Sai các thao tác nghiệp vụ tại quầy trong kịch bản dưới đây:',
+      s: [{ t: 'Ở Bước 2 (Tìm hiểu nhu cầu), nhân viên mỉm cười đặt câu hỏi mở “Dạ em hỗ trợ được gì cho anh chị ạ?”, xác nhận lại thông tin vé/phim và không ngắt lời khách.', a: true },
+          { t: 'Ở Bước 3 (Hỏi thông tin thành viên), nếu khách chưa là thành viên, nhân viên lập tức bỏ qua để thực hiện giao dịch cho nhanh.', a: false, n: 'Nhân viên cần chủ động giới thiệu ngắn gọn lợi ích chương trình thành viên và mời khách đăng ký nhanh bằng số điện thoại.' },
+          { t: 'Ở Bước 6 (Kết thúc giao dịch), nhân viên chốt lại giao dịch, xuất vé, hướng dẫn khu vực nhận bắp nước, chào cảm ơn và chúc “Galaxy Cinema chúc anh chị có trải nghiệm xem phim thật vui ạ”.', a: true }], x: '' },
+
+    { id: 'g13', cd: 5, lv: 'e', type: 'tf', q: 'Khái niệm Up-selling tại quầy F&B được hiểu là việc gợi ý bán thêm combo bắp nước đi kèm sau khi khách vừa hoàn tất mua vé xem phim.',
+      s: [{ t: 'Nhận định trên là:', a: false, n: 'Gợi ý thêm sản phẩm đi kèm (bắp nước/snack) sau khi mua vé là Cross-selling. Up-selling là gợi ý nâng cấp sản phẩm khách đã chọn sang loại cao cấp/ngon hơn (như đổi vị bắp ngọt sang caramel/phô mai, đổi nước ngọt sang Milo/trà).' }], x: '' },
+    { id: 'g14', cd: 5, lv: 'm', type: 'single', q: 'Theo nguyên tắc Phễu combo bán hàng, thứ tự ưu tiên tư vấn các sản phẩm F&B được thực hiện như thế nào?',
+      o: ['Tư vấn từ sản phẩm nước lẻ ➔ bắp lẻ ➔ combo giá thấp ➔ combo ưu đãi.', 'Bắt đầu giới thiệu từ Combo Movie hoặc Combo Season (combo có ưu đãi theo phim/thời điểm), sau đó mới linh hoạt điều chỉnh theo số lượng khách và suất chiếu.', 'Tư vấn ngẫu nhiên bất kỳ sản phẩm nào nhân viên nhớ tên.', 'Bắt đầu giới thiệu từ các loại rượu vang đắt tiền nhất tại quầy thường.'], a: [1],
+      x: 'Tiêu chuẩn tư vấn theo phễu combo bắt đầu từ các Combo Movie hoặc Combo Season có ưu đãi, sau đó linh hoạt điều chỉnh theo nhu cầu và số lượng khách.' },
+    { id: 'g15', cd: 5, lv: 'h', type: 'multi', hint: 'Chọn tất cả các đáp án đúng', q: 'Khi thực hiện Cross-selling và Up-selling, tại sao nhân viên nên áp dụng phương pháp “Bán hàng dựa trên chia sẻ lợi ích khách hàng” (Value-based Selling)?',
+      o: ['Giúp lời mời tự nhiên, thân thiện và không gây cảm giác chèo kéo, ép buộc.', 'Khách hàng cảm thấy mình đang được phục vụ và hướng tới trải nghiệm tốt hơn thay vì chi thêm tiền.', 'Khách hàng nhận biết rõ số tiền tiết kiệm được khi mua combo (ví dụ: tiết kiệm 40.000đ so với mua lẻ).', 'Giúp chốt đơn dựa trên cảm xúc hài lòng và logic của phương án tốt nhất.'], a: [0, 1, 2, 3],
+      x: 'Nói về lợi ích giúp khách thấy mình đang chọn giải pháp tốt hơn, tiết kiệm chi phí và quyết định mua đến từ cảm xúc hài lòng.' },
+
+    { id: 'g16', cd: 6, lv: 'e', type: 'single', q: '5 tín hiệu nhu cầu của khách hàng tại sảnh chờ (Lobby) mà nhân viên cần chú ý quan sát bao gồm những gì?',
+      o: ['Khách cần giúp đỡ; Khách tìm thông tin/đường; Khách chờ đến giờ rạp; Khách muốn không gian riêng; Nhóm khách có tâm trạng thoải mái.', 'Khách mua vé; Khách mua bắp; Khách vào phòng chiếu; Khách đi vệ sinh; Khách rời rạp.', 'Khách xem trailer; Khách nghe nhạc; Khách ăn tối; Khách ngủ; Khách đọc sách.', 'Khách phàn nàn; Khách khen ngợi; Khách trả vé; Khách đổi vé; Khách tích điểm.'], a: [0],
+      x: '5 tín hiệu tại sảnh chờ: khách cần giúp đỡ, khách tìm thông tin/đường, khách chờ giờ rạp, khách muốn không gian riêng, và nhóm khách có tâm trạng thoải mái.' },
+    { id: 'g17', cd: 6, lv: 'm', type: 'multi', hint: 'Chọn 3 đáp án đúng', q: 'Quy trình 3 bước đón tiếp và chăm sóc khách hàng tại khu vực VIP Lounge bao gồm những nội dung nào?',
+      o: ['Bước 1, Chào đón khách hàng: đứng tại cửa chủ động mở cửa, chào “Galaxy xin chào”, xin kiểm tra vé và dẫn khách vào Lounge.', 'Bước 2, Chăm sóc khách hàng tại Lounge: thông báo suất chiếu, mời Welcome Drink, giới thiệu menu F&B (Wines, Cocktail, Snacks), lùi lại cho khách chọn và quan sát hỗ trợ.', 'Bước 3, Hướng dẫn khách vào khán phòng: thông báo giờ chiếu, hỗ trợ mang đồ ăn vào rạp, hướng dẫn ghế và chúc xem phim vui vẻ.', 'Bước 4: yêu cầu khách thanh toán phụ phí dọn dẹp phòng chờ.'], a: [0, 1, 2],
+      x: 'Quy trình VIP Lounge gồm 3 bước: Chào đón ➔ Chăm sóc tại Lounge ➔ Hướng dẫn vào khán phòng.' },
+    { id: 'g18', cd: 6, lv: 'h', type: 'tf', q: 'Đánh giá Đúng hoặc Sai các nhận định về phương pháp 3B và quy trình xử lý khiếu nại khách hàng:',
+      s: [{ t: 'Kỹ năng 3B trong tiếp nhận khiếu nại gồm: Bình tĩnh lắng nghe ➔ Bày tỏ thái độ cầu thị (dùng từ dạ, cảm ơn, xin lỗi) ➔ Báo cáo đúng và đủ cho cấp quản lý.', a: true },
+          { t: 'Khi khách hàng phàn nàn, nhân viên phải tranh cãi đến cùng để chứng minh rạp đúng và khách hàng sai.', a: false, n: 'Nhân viên cần bình tĩnh lắng nghe, không ngắt lời, không tranh cãi và thể hiện thái độ cầu thị.' },
+          { t: 'Ý nghĩa cốt lõi của xử lý khiếu nại: “Khách hàng có thể sai, nhưng cảm xúc khó chịu của họ luôn đúng; khách còn lên tiếng phàn nàn nghĩa là họ đang cho rạp cơ hội để hoàn thiện”.', a: true }], x: '' },
+
+    { id: 'g19', cd: 7, lv: 'e', type: 'single', q: 'Lời chào và lời chúc tiễn khách tiêu chuẩn của nhân viên tại điểm trạm Ending (Kết thúc & Rời rạp) là gì?',
+      o: ['“Cảm ơn đã xem phim, hẹn gặp lại”.', '“Galaxy xin cảm ơn, chúc anh chị một buổi tối thật vui”.', '“Xin chào và tạm biệt quý khách”.', '“Chúc anh chị di chuyển an toàn về nhà”.'], a: [1],
+      x: 'Lời chào kết thúc tiêu chuẩn tại điểm trạm Ending là “Galaxy xin cảm ơn, chúc anh chị một buổi tối thật vui”.' },
+    { id: 'g20', cd: 7, lv: 'm', type: 'multi', hint: 'Chọn 4 đáp án đúng', q: '4 bước chuẩn tại điểm trạm soát vé (Enter the Room) bao gồm những bước nào?',
+      o: ['Bước 1: Thực hiện lời chào (thông báo mời xếp hàng và chào “Galaxy xin chào”).', 'Bước 2: Kiểm tra vé (xác nhận đúng phim, đúng suất, đúng độ tuổi, đúng phòng, kính 3D).', 'Bước 3: Xử lý tình huống khách hàng (chưa đến giờ, đồ ăn ngoài, độ tuổi T18).', 'Bước 4: Hướng dẫn khách tại khán phòng (chỉ hướng rạp, kiểm tra vé tại cửa phòng, hỗ trợ tìm ghế).', 'Bước 5: Ép buộc khách mua thêm đồ ăn trước khi cho vào rạp.'], a: [0, 1, 2, 3],
+      x: '4 bước soát vé gồm: Lời chào ➔ Kiểm tra vé ➔ Xử lý tình huống ➔ Hướng dẫn tại khán phòng.' },
+    { id: 'g21', cd: 7, lv: 'h', type: 'tf', q: 'Đánh giá Đúng hoặc Sai các kịch bản xử lý tại điểm trạm Enter the Room và Ending:',
+      s: [{ t: 'Khi phát hiện phim phân loại T18, nhân viên cần lịch sự giải thích quy định bắt buộc của Cục Điện ảnh (chỉ dành cho người từ 18 tuổi trở lên) và xin lỗi từ chối phục vụ trẻ em đi cùng.', a: true },
+          { t: 'Đối với khách đến muộn khi phim đã bắt đầu chiếu, nhân viên chỉ cần đứng tại cửa chỉ tay vào phòng để khách tự tìm ghế trong bóng tối.', a: false, n: 'Với khách đến muộn, nhân viên phải chủ động dẫn khách vào tận ghế ngồi để tránh ảnh hưởng đến những khách khác đang xem phim.' },
+          { t: 'Tại điểm trạm Ending, nhân viên có thể mời khách quét mã QR Code để đánh giá chất lượng dịch vụ và phát Brochure giới thiệu các bộ phim Hot sắp chiếu.', a: true }], x: '' }
+];
+
+function stStore() {
+    try {
+        const o = JSON.parse(localStorage.getItem(STUDY_KEY) || '{}');
+        return { done: o.done || {}, wrong: o.wrong || {}, best: o.best || {}, runs: o.runs || 0 };
+    } catch (e) { return { done: {}, wrong: {}, best: {}, runs: 0 }; }
+}
+
+function stSave(s) {
+    try { localStorage.setItem(STUDY_KEY, JSON.stringify(s)); } catch (e) {}
+}
+
+function stQuestions() {
+    const cnt = {};
+    return STUDY_Q.map(function (q) {
+        cnt[q.l] = (cnt[q.l] || 0) + 1;
+        return Object.assign({ id: q.l + '-' + cnt[q.l] }, q);
+    });
+}
+
+// Gộp bộ đề chính thức và câu hỏi theo từng bài thành cùng một định dạng
+function stAll() {
+    const off = STUDY_OFFICIAL.map(function (q) { return Object.assign({ bank: 'o' }, q); });
+    const les = stQuestions().map(function (q) { return { bank: 'l', id: q.id, l: q.l, type: 'single', q: q.q, o: q.o, a: [0], x: q.x }; });
+    return off.concat(les);
+}
+
+function stShuffle(a) {
+    const r = a.slice();
+    for (let i = r.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+}
+
+function openStudy() {
+    ST.view = 'home';
+    document.getElementById('studyScreen').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    stRender();
+}
+
+function closeStudy() {
+    document.getElementById('studyScreen').classList.add('hidden');
+    document.body.style.overflow = '';
+}
+
+function stGo(view, lesson) {
+    ST.view = view;
+    if (lesson !== undefined) ST.lesson = lesson;
+    stRender();
+    const b = document.getElementById('studyBody');
+    if (b) b.scrollTop = 0;
+}
+
+function stGrad(g) {
+    return 'linear-gradient(135deg,' + g[0] + ',' + g[1] + ')';
+}
+
+function stBestTxt(s, key) {
+    const b = s.best[key];
+    return b && typeof b === 'object' ? ' · cao nhất ' + b.p + '%' : '';
+}
+
+function stHome() {
+    const s = stStore();
+    const all = stAll();
+    const doneN = STUDY_LESSONS.filter(function (L) { return s.done[L.id]; }).length;
+    const wrongN = all.filter(function (q) { return s.wrong[q.id] > 0; }).length;
+    const pct = Math.round(doneN / STUDY_LESSONS.length * 100);
+    const off = all.filter(function (q) { return q.bank === 'o'; });
+    let h = '<div class="st-hero"><div class="st-ring" style="--p:' + pct + '"><b>' + doneN + '/' + STUDY_LESSONS.length + '</b><small>bài</small></div>' +
+        '<div class="st-hero-tx"><div class="st-hero-t">Ôn bài nghiệp vụ Galaxy Cinema</div><div class="st-hero-s">Đọc bài, rồi làm bộ đề để nhớ lâu. Bạn đã học xong ' + doneN + ' trên ' + STUDY_LESSONS.length + ' bài.</div></div></div>';
+    h += '<div class="st-sec">📋 Ôn tập bộ đề chính thức (' + off.length + ' câu)</div><div class="st-actions">' +
+        '<button class="st-big" onclick="stStartQuiz({bank:\'o\',key:\'exam\'})">📝 Thi thử toàn bộ<small>' + off.length + ' câu, thứ tự ngẫu nhiên' + stBestTxt(s, 'exam') + '</small></button>' +
+        '<button class="st-big" onclick="stStartQuiz({bank:\'o\',n:10,key:\'quick\'})">🎯 Ôn nhanh 10 câu<small>Ngẫu nhiên' + stBestTxt(s, 'quick') + '</small></button>' +
+        '<button class="st-big alt' + (wrongN ? '' : ' off') + '" ' + (wrongN ? 'onclick="stStartQuiz({wrong:true,n:10,key:\'wrong\'})"' : '') + '>🔁 Ôn lại câu sai<small>' + (wrongN ? wrongN + ' câu cần ôn' : 'Chưa có câu sai') + '</small></button></div>';
+    h += '<div class="st-sec sm">Ôn theo độ khó</div><div class="st-lvrow">' + ['e', 'm', 'h'].map(function (k) {
+        const L = STUDY_LV[k], n = off.filter(function (q) { return q.lv === k; }).length;
+        return '<button style="--c:' + L.c + '" onclick="stStartQuiz({bank:\'o\',lv:\'' + k + '\',key:\'lv' + k + '\'})">' + L.em + ' ' + L.t + '<small>' + n + ' câu' + stBestTxt(s, 'lv' + k) + '</small></button>';
+    }).join('') + '</div>';
+    h += '<div class="st-sec sm">Ôn theo chuyên đề</div><div class="st-list">' + STUDY_CD.map(function (t, i) {
+        const n = off.filter(function (q) { return q.cd === i + 1; }).length;
+        return '<button class="st-cd" onclick="stStartQuiz({bank:\'o\',cd:' + (i + 1) + ',key:\'cd' + (i + 1) + '\'})"><b>' + (i + 1) + '</b><span>' + escapeHtml(t) + '<small>' + n + ' câu' + stBestTxt(s, 'cd' + (i + 1)) + '</small></span><i>›</i></button>';
+    }).join('') + '</div>';
+    h += '<div class="st-sec">📚 Các bài học</div><div class="st-list">' + STUDY_LESSONS.map(function (L, i) {
+        const nq = all.filter(function (q) { return q.bank === 'l' && q.l === L.id; }).length;
+        return '<button class="st-card" onclick="stGo(\'lesson\',' + i + ')" style="--g:' + stGrad(L.g) + '"><span class="st-cem">' + L.e + '</span>' +
+            '<span class="st-ctx"><b>Bài ' + (i + 1) + '. ' + escapeHtml(L.t) + '</b><small>' + (nq ? nq + ' câu hỏi' + stBestTxt(s, 'l:' + L.id) : 'Đọc để làm tốt bộ đề') + '</small></span>' +
+            '<span class="st-chk' + (s.done[L.id] ? ' on' : '') + '">' + (s.done[L.id] ? '✓' : '›') + '</span></button>';
+    }).join('') + '</div>';
+    return h;
+}
+
+function stLesson() {
+    const L = STUDY_LESSONS[ST.lesson];
+    const s = stStore();
+    let h = '<div class="st-lhead" style="background:' + stGrad(L.g) + '"><div class="st-lem">' + L.e + '</div><div><div class="st-lno">BÀI ' + (ST.lesson + 1) + '</div><h2>' + escapeHtml(L.t) + '</h2></div></div>';
+    h += '<p class="st-intro">' + escapeHtml(L.intro) + '</p>';
+    if (L.center) h += '<div class="st-center" style="border-color:' + L.g[1] + '">' + escapeHtml(L.center) + '</div>';
+    h += '<div class="st-blocks">' + L.blocks.map(function (b, i) {
+        let x = '<div class="st-blk" style="--c:' + L.g[1] + ';animation-delay:' + (Math.min(i, 8) * 0.07).toFixed(2) + 's">';
+        x += '<div class="st-bh">' + (b.n ? '<span class="st-n" style="background:' + stGrad(L.g) + '">' + b.n + '</span>' : '') + '<span class="st-be">' + b.e + '</span><b>' + escapeHtml(b.h) + '</b></div>';
+        if (b.say) x += '<div class="st-say">“' + escapeHtml(b.say) + '”</div>';
+        if (b.tag) x += '<div class="st-tag">' + escapeHtml(b.tag) + '</div>';
+        if (b.chips) x += '<div class="st-chips">' + b.chips.map(function (c) { return '<span>' + escapeHtml(c) + '</span>'; }).join('') + '</div>';
+        if (b.d) x += '<p>' + escapeHtml(b.d) + '</p>';
+        if (b.list) x += '<ul>' + b.list.map(function (it) { return '<li>' + escapeHtml(it) + '</li>'; }).join('') + '</ul>';
+        return x + '</div>';
+    }).join('') + '</div>';
+    const quizBtn = L.id === 'l10'
+        ? '<button class="st-big" onclick="stStartQuiz({bank:\'o\',key:\'exam\'})">📝 Làm bộ đề chính thức</button>'
+        : '<button class="st-big" onclick="stStartQuiz({bank:\'l\',lesson:\'' + L.id + '\',n:10,key:\'l:' + L.id + '\'})">🎯 Làm bài kiểm tra bài này</button>';
+    h += '<div class="st-lfoot"><button class="st-big' + (s.done[L.id] ? ' alt' : '') + '" onclick="stToggleDone(\'' + L.id + '\')">' + (s.done[L.id] ? '✓ Đã học xong (bấm để bỏ)' : '✅ Đánh dấu đã học xong') + '</button>' + quizBtn +
+        '<div class="st-nav"><button ' + (ST.lesson > 0 ? 'onclick="stGo(\'lesson\',' + (ST.lesson - 1) + ')"' : 'class="off"') + '>‹ Bài trước</button><button ' + (ST.lesson < STUDY_LESSONS.length - 1 ? 'onclick="stGo(\'lesson\',' + (ST.lesson + 1) + ')"' : 'class="off"') + '>Bài sau ›</button></div></div>';
+    return h;
+}
+
+function stToggleDone(id) {
+    const s = stStore();
+    if (s.done[id]) delete s.done[id]; else s.done[id] = true;
+    stSave(s);
+    stRender();
+}
+
+function stPrepare(q) {
+    const r = { id: q.id, type: q.type, bank: q.bank, q: q.q, x: q.x || '', l: q.l, cd: q.cd, lv: q.lv, hint: q.hint || '', checked: false, ok: null };
+    if (q.type === 'tf') {
+        r.s = q.s.map(function (s) { return { t: s.t, a: s.a, n: s.n || '', pick: null }; });
+    } else {
+        r.o = stShuffle(q.o.map(function (t, i) { return { t: t, ok: q.a.indexOf(i) >= 0 }; }));
+        r.sel = [];
+    }
+    return r;
+}
+
+function stStartQuiz(opts) {
+    const s = stStore();
+    let pool = stAll();
+    if (opts.bank) pool = pool.filter(function (q) { return q.bank === opts.bank; });
+    if (opts.lesson) pool = pool.filter(function (q) { return q.l === opts.lesson; });
+    if (opts.cd) pool = pool.filter(function (q) { return q.cd === opts.cd; });
+    if (opts.lv) pool = pool.filter(function (q) { return q.lv === opts.lv; });
+    if (opts.wrong) pool = pool.filter(function (q) { return s.wrong[q.id] > 0; });
+    pool = stShuffle(pool);
+    if (opts.n) pool = pool.slice(0, opts.n);
+    if (!pool.length) return;
+    ST.quiz = { opts: opts, key: opts.key || 'mix', i: 0, score: 0, qs: pool.map(stPrepare), wrongList: [] };
+    stGo('quiz');
+}
+
+function stCur() {
+    return ST.quiz.qs[ST.quiz.i];
+}
+
+function stCommit(ok) {
+    const Q = ST.quiz, q = stCur();
+    q.checked = true;
+    q.ok = ok;
+    const s = stStore();
+    if (ok) { Q.score++; delete s.wrong[q.id]; } else { s.wrong[q.id] = (s.wrong[q.id] || 0) + 1; Q.wrongList.push(q); }
+    stSave(s);
+    try {
+        if (typeof WRS !== 'undefined' && WRS.on) {
+            WRS.unlock();
+            WRS.ready(function () {
+                const t = WRS.newBus() + 0.01;
+                if (ok) { WRS.bell(1318, t, 0.12); WRS.bell(1760, t + 0.1, 0.12); } else { WRS.thud(t, 0.2); }
+            });
+        }
+    } catch (e) {}
+    stRender();
+}
+
+function stPick(k) {
+    const q = stCur();
+    if (q.checked || q.type !== 'single') return;
+    q.sel = [k];
+    stCommit(q.o[k].ok);
+}
+
+function stToggle(k) {
+    const q = stCur();
+    if (q.checked || q.type !== 'multi') return;
+    const at = q.sel.indexOf(k);
+    if (at >= 0) q.sel.splice(at, 1); else q.sel.push(k);
+    stRender();
+}
+
+function stTfPick(i, v) {
+    const q = stCur();
+    if (q.checked || q.type !== 'tf') return;
+    q.s[i].pick = v;
+    stRender();
+}
+
+function stCheck() {
+    const q = stCur();
+    if (q.checked) return;
+    let ok;
+    if (q.type === 'multi') {
+        if (!q.sel.length) return;
+        ok = q.o.every(function (o, k) { return (q.sel.indexOf(k) >= 0) === o.ok; });
+    } else if (q.type === 'tf') {
+        if (q.s.some(function (s) { return s.pick === null; })) return;
+        ok = q.s.every(function (s) { return s.pick === s.a; });
+    } else return;
+    stCommit(ok);
+}
+
+function stTypeLabel(q) {
+    if (q.type === 'multi') return 'Chọn nhiều đáp án' + (q.hint ? ' · ' + q.hint : '');
+    if (q.type === 'tf') return 'Đúng / Sai';
+    return 'Chọn 1 đáp án';
+}
+
+function stQuiz() {
+    const Q = ST.quiz, q = stCur();
+    const lv = q.lv ? STUDY_LV[q.lv] : null;
+    const L = q.bank === 'l' ? STUDY_LESSONS.filter(function (x) { return x.id === q.l; })[0] : null;
+    const badge = q.bank === 'o'
+        ? '<span class="st-qb" style="background:#034EA2">Chuyên đề ' + q.cd + '</span><span class="st-qb" style="background:' + lv.c + ';color:#071a40">' + lv.em + ' ' + lv.t + '</span>'
+        : '<span class="st-qb" style="background:' + stGrad(L.g) + '">' + L.e + ' Bài ' + (STUDY_LESSONS.indexOf(L) + 1) + '</span>';
+    let h = '<div class="st-qtop"><span>Câu ' + (Q.i + 1) + '/' + Q.qs.length + '</span><span>⭐ ' + Q.score + '</span></div>' +
+        '<div class="st-qbar"><i style="width:' + Math.round(Q.i / Q.qs.length * 100) + '%"></i></div>' +
+        '<div class="st-qcard"><div class="st-qbs">' + badge + '<span class="st-qb ty">' + escapeHtml(stTypeLabel(q)) + '</span></div><h3>' + escapeHtml(q.q) + '</h3></div>';
+    if (q.type === 'single') {
+        h += '<div class="st-opts">' + q.o.map(function (o, k) {
+            let cls = 'st-opt';
+            if (q.checked) { if (o.ok) cls += ' good'; else if (q.sel[0] === k) cls += ' bad'; else cls += ' dim'; }
+            return '<button class="' + cls + '" ' + (q.checked ? '' : 'onclick="stPick(' + k + ')"') + '><i>' + String.fromCharCode(65 + k) + '</i><span>' + escapeHtml(o.t) + '</span></button>';
+        }).join('') + '</div>';
+    } else if (q.type === 'multi') {
+        h += '<div class="st-opts">' + q.o.map(function (o, k) {
+            const on = q.sel.indexOf(k) >= 0;
+            let cls = 'st-opt multi' + (on ? ' sel' : '');
+            if (q.checked) { if (on && o.ok) cls += ' good'; else if (on && !o.ok) cls += ' bad'; else if (!on && o.ok) cls += ' miss'; else cls += ' dim'; }
+            return '<button class="' + cls + '" ' + (q.checked ? '' : 'onclick="stToggle(' + k + ')"') + '><i>' + (on ? '✔' : String.fromCharCode(65 + k)) + '</i><span>' + escapeHtml(o.t) + '</span></button>';
+        }).join('') + '</div>';
+        if (!q.checked) h += '<button class="st-big' + (q.sel.length ? '' : ' off') + '" ' + (q.sel.length ? 'onclick="stCheck()"' : '') + '>✔ Kiểm tra đáp án' + (q.sel.length ? ' (' + q.sel.length + ' đã chọn)' : '') + '</button>';
+    } else {
+        h += '<div class="st-tfs">' + q.s.map(function (s, i) {
+            let cls = 'st-tf';
+            if (q.checked) cls += s.pick === s.a ? ' good' : ' bad';
+            const b = function (v, label) {
+                return '<button class="' + (s.pick === v ? 'on' : '') + '" ' + (q.checked ? '' : 'onclick="stTfPick(' + i + ',' + v + ')"') + '>' + label + '</button>';
+            };
+            return '<div class="' + cls + '"><p>' + (q.s.length > 1 ? '<b>' + (i + 1) + '.</b> ' : '') + escapeHtml(s.t) + '</p><div class="st-tfb">' + b(true, 'Đúng') + b(false, 'Sai') + '</div>' +
+                (q.checked ? '<div class="st-tfr">' + (s.pick === s.a ? '✔ Chính xác' : '✘ Đáp án đúng: ' + (s.a ? 'ĐÚNG' : 'SAI')) + (s.n ? '<br><span>' + escapeHtml(s.n) + '</span>' : '') + '</div>' : '') + '</div>';
+        }).join('') + '</div>';
+        if (!q.checked) {
+            const ready = !q.s.some(function (s) { return s.pick === null; });
+            h += '<button class="st-big' + (ready ? '' : ' off') + '" ' + (ready ? 'onclick="stCheck()"' : '') + '>✔ Kiểm tra đáp án</button>';
+        }
+    }
+    if (q.checked) {
+        h += '<div class="st-fb ' + (q.ok ? 'ok' : 'no') + '"><b>' + (q.ok ? '🎉 Chính xác!' : '😅 Chưa đúng rồi') + '</b>' + (q.x ? '<p>' + escapeHtml(q.x) + '</p>' : '') + '</div>' +
+            '<button class="st-big" onclick="stNext()">' + (Q.i + 1 >= Q.qs.length ? 'Xem kết quả 🏁' : 'Câu tiếp theo ›') + '</button>';
+    }
+    return h;
+}
+
+function stNext() {
+    const Q = ST.quiz;
+    if (Q.i + 1 >= Q.qs.length) { stFinish(); return; }
+    Q.i++;
+    stRender();
+    document.getElementById('studyBody').scrollTop = 0;
+}
+
+function stFinish() {
+    const Q = ST.quiz, s = stStore();
+    s.runs = (s.runs || 0) + 1;
+    const n = Q.qs.length, p = Math.round(Q.score / n * 100);
+    if (Q.key !== 'wrong') {
+        const old = s.best[Q.key];
+        if (!old || typeof old !== 'object' || p > old.p) s.best[Q.key] = { p: p, s: Q.score, n: n };
+    }
+    stSave(s);
+    ST.view = 'result';
+    stRender();
+    document.getElementById('studyBody').scrollTop = 0;
+}
+
+function stCorrectTxt(q) {
+    if (q.type === 'tf') return q.s.map(function (s, i) { return (q.s.length > 1 ? (i + 1) + '. ' : '') + (s.a ? 'ĐÚNG' : 'SAI'); }).join(' · ');
+    return q.o.filter(function (o) { return o.ok; }).map(function (o) { return o.t; }).join(' • ');
+}
+
+function stResult() {
+    const Q = ST.quiz, n = Q.qs.length, pct = Math.round(Q.score / n * 100);
+    const stars = pct >= 90 ? 3 : (pct >= 70 ? 2 : (pct >= 40 ? 1 : 0));
+    const msg = pct >= 90 ? 'Xuất sắc! Bạn nắm bài rất chắc 🏆' : (pct >= 70 ? 'Tốt lắm! Ôn thêm vài câu là hoàn hảo 💪' : (pct >= 40 ? 'Khá ổn! Đọc lại bài rồi thử lại nhé 📖' : 'Đừng nản, đọc lại bài và thử lại nhé 🌱'));
+    let h = '<div class="st-res"><div class="st-stars">' + [0, 1, 2].map(function (i) { return '<span class="' + (i < stars ? 'on' : '') + '" style="animation-delay:' + (i * 0.25) + 's">⭐</span>'; }).join('') + '</div>' +
+        '<div class="st-score">' + Q.score + '<small>/' + n + '</small></div><div class="st-pct">' + pct + '% câu đúng</div><p>' + msg + '</p></div>';
+    if (Q.wrongList.length) {
+        h += '<div class="st-sec">❌ Các câu cần ôn lại</div>' + Q.wrongList.map(function (q) {
+            let links = '';
+            if (q.bank === 'l') {
+                const idx = STUDY_LESSONS.map(function (L) { return L.id; }).indexOf(q.l);
+                links = '<button onclick="stGo(\'lesson\',' + idx + ')">📖 Xem lại Bài ' + (idx + 1) + '</button>';
+            } else {
+                links = (STUDY_CD_LESSON[q.cd] || []).map(function (idx) { return '<button onclick="stGo(\'lesson\',' + idx + ')">📖 Bài ' + (idx + 1) + '</button>'; }).join('');
+            }
+            return '<div class="st-wrong"><b>' + escapeHtml(q.q) + '</b><div>✔ ' + escapeHtml(stCorrectTxt(q)) + '</div><div class="st-wl">' + links + '</div></div>';
+        }).join('');
+    }
+    h += '<div class="st-lfoot"><button class="st-big" onclick="stStartQuiz(ST.quiz.opts)">🔄 Làm lại</button><button class="st-big alt" onclick="stGo(\'home\')">🏠 Về trang Ôn bài</button></div>';
+    return h;
+}
+
+function stRender() {
+    const body = document.getElementById('studyBody'), title = document.getElementById('studyTitle'), back = document.getElementById('studyBack');
+    if (!body) return;
+    if (ST.view === 'home') { title.textContent = '📝 Ôn bài'; back.style.visibility = 'hidden'; body.innerHTML = stHome(); }
+    else if (ST.view === 'lesson') { title.textContent = '📖 Bài ' + (ST.lesson + 1); back.style.visibility = 'visible'; body.innerHTML = stLesson(); }
+    else if (ST.view === 'quiz') { title.textContent = '🎯 Ôn tập'; back.style.visibility = 'visible'; body.innerHTML = stQuiz(); }
+    else { title.textContent = '🏁 Kết quả'; back.style.visibility = 'visible'; body.innerHTML = stResult(); }
+}
+
+function stBack() {
+    if (ST.view === 'quiz' || ST.view === 'result') { ST.view = 'home'; stRender(); return; }
+    stGo('home');
+}
+
+// ==========================================
+// 📅 TÍNH LƯƠNG THEO KHOẢNG NGÀY TÙY CHỌN (từ ngày A đến ngày B, không cần cùng tuần)
+// ==========================================
+function rgParse(v) {
+    const p = String(v || '').split('-');
+    return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null;
+}
+
+function rgSet(a, b) {
+    document.getElementById('rgFrom').value = formatDateISO(a);
+    document.getElementById('rgTo').value = formatDateISO(b);
+}
+
+function openRangeCalc() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const per = getPayrollPeriodRange(today);
+    rgSet(per.startDate, today);
+    document.getElementById('rangeModal').classList.remove('hidden');
+    rgCompute();
+}
+
+function closeRangeCalc() {
+    document.getElementById('rangeModal').classList.add('hidden');
+}
+
+function rgPreset(k) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let a = new Date(today), b = new Date(today);
+    if (k === 'week') { const w = getWorkWeekRange(today); a = w.startFriday; b = w.endThursday; }
+    else if (k === 'lastweek') { const w = getWorkWeekRange(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 7)); a = w.startFriday; b = w.endThursday; }
+    else if (k === 'period') { const p = getPayrollPeriodRange(today); a = p.startDate; b = p.endDate; }
+    else if (k === 'month') { a = new Date(today.getFullYear(), today.getMonth(), 1); b = new Date(today.getFullYear(), today.getMonth() + 1, 0); }
+    else if (k === '7') { a = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6); }
+    else if (k === '30') { a = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 29); }
+    rgSet(a, b);
+    rgCompute();
+}
+
+let rgLast = null;
+
+function rgCompute() {
+    const out = document.getElementById('rgResult');
+    let a = rgParse(document.getElementById('rgFrom').value), b = rgParse(document.getElementById('rgTo').value);
+    rgLast = null;
+    if (!a || !b) { out.innerHTML = '<div class="lk-card">Hãy chọn đủ hai ngày: từ ngày và đến ngày.</div>'; return; }
+    let swapped = false;
+    if (a > b) { const t = a; a = b; b = t; swapped = true; }
+    const nDays = Math.round((b - a) / 86400000) + 1;
+    if (nDays > 400) { out.innerHTML = '<div class="lk-card">Khoảng này dài quá (' + nDays + ' ngày). Hãy chọn tối đa 400 ngày nhé.</div>'; return; }
+    let total = 0, hours = 0, ot = 0, worked = 0, off = 0, none = 0, shifts = 0, hol = 0;
+    const rows = [], weeks = {};
+    for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
+        const ds = formatDateISO(d), rec = attendanceDB[ds];
+        if (rec && rec.shift !== 'OFF') {
+            const c = calculateRecord(rec);
+            worked++; total += c.totalPay; hours += c.totalHours; ot += c.otHours || 0; shifts += recSegments(rec).length;
+            if (rec.holiday) hol++;
+            rows.push({ d: new Date(d), txt: recTimeText(rec), shift: recShiftCode(rec), pay: c.totalPay, hol: rec.holiday ? (rec.holidayName || 'Lễ') : '' });
+            const w = getWorkWeekRange(d), key = formatDateISO(w.startFriday);
+            const wk = weeks[key] || (weeks[key] = { s: new Date(Math.max(a, w.startFriday)), e: new Date(Math.min(b, w.endThursday)), days: 0, hours: 0, pay: 0 });
+            wk.days++; wk.hours += c.totalHours; wk.pay += c.totalPay;
+        } else if (rec) off++; else none++;
+    }
+    rgLast = { a: a, b: b, nDays: nDays, total: total, hours: hours, ot: ot, worked: worked, off: off, none: none, shifts: shifts, hol: hol, rows: rows };
+    const dm = function (d) { return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); };
+    const dmy = function (d) { return dm(d) + '/' + d.getFullYear(); };
+    let h = '<div class="rg-hero"><div class="rg-hl">Tổng lương từ ' + dmy(a) + ' đến ' + dmy(b) + '</div><div class="rg-big">' + formatVND(Math.round(total)) + '</div>' +
+        '<div class="rg-sub">' + nDays + ' ngày trong khoảng · ' + worked + ' ngày đi làm</div></div>';
+    if (swapped) h += '<div class="rg-note">↔ Mình đã đổi chỗ hai ngày cho đúng thứ tự.</div>';
+    h += '<div class="rg-grid">' +
+        '<div class="rg-tile"><span>⏱️ Tổng giờ làm</span><b>' + (Math.round(hours * 10) / 10) + ' giờ</b><small>trong đó OT ' + (Math.round(ot * 10) / 10) + ' giờ</small></div>' +
+        '<div class="rg-tile"><span>🎬 Số ca</span><b>' + shifts + ' ca</b><small>' + worked + ' ngày đi làm</small></div>' +
+        '<div class="rg-tile"><span>📈 Trung bình/ngày làm</span><b>' + (worked ? formatVND(Math.round(total / worked)) : '-') + '</b><small>tính theo ngày đi làm</small></div>' +
+        '<div class="rg-tile"><span>😴 Ngày nghỉ</span><b>' + off + ' OFF</b><small>' + none + ' ngày chưa ghi</small></div></div>';
+    if (hol) h += '<div class="rg-note hol">🎉 Có ' + hol + ' ngày lễ, đã tính theo hệ số ngày lễ.</div>';
+    const wl = Object.keys(weeks).sort();
+    if (wl.length > 1) {
+        h += '<div class="rg-sec">📆 Theo từng tuần (Thứ 6 đến Thứ 5)</div>' + wl.map(function (k) {
+            const w = weeks[k];
+            return '<div class="rg-row"><div><b>' + dm(w.s) + ' – ' + dm(w.e) + '</b><small>' + w.days + ' ngày · ' + (Math.round(w.hours * 10) / 10) + ' giờ</small></div><b class="rg-money">' + formatVND(Math.round(w.pay)) + '</b></div>';
+        }).join('');
+    }
+    if (rows.length) {
+        const DOW = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+        h += '<div class="rg-sec">🗓️ Chi tiết từng ngày</div>' + rows.map(function (r) {
+            return '<div class="rg-row"><div><b>' + DOW[r.d.getDay()] + ' ' + dm(r.d) + '</b><small>' + escapeHtml(r.shift) + ' · ' + escapeHtml(r.txt) + (r.hol ? ' · 🎉 ' + escapeHtml(r.hol) : '') + '</small></div><b class="rg-money">' + formatVND(Math.round(r.pay)) + '</b></div>';
+        }).join('');
+    } else {
+        h += '<div class="lk-card" style="margin-top:10px">Khoảng này chưa có ngày đi làm nào được chấm công.</div>';
+    }
+    h += '<p class="rg-foot">Chỉ tính lương theo ca đã chấm công từng ngày. Chưa gồm lương khác và lương bổ sung theo tháng.</p>' +
+        '<button class="rg-copy" onclick="rgCopy()">📋 Sao chép kết quả</button>';
+    out.innerHTML = h;
+}
+
+function rgCopy() {
+    if (!rgLast) return;
+    const r = rgLast;
+    const f = function (d) { return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); };
+    const txt = 'Lương từ ' + f(r.a) + ' đến ' + f(r.b) + ': ' + formatVND(Math.round(r.total)) + '\n' + r.worked + ' ngày đi làm, ' + r.shifts + ' ca, ' + (Math.round(r.hours * 10) / 10) + ' giờ (OT ' + (Math.round(r.ot * 10) / 10) + ' giờ)' + (r.hol ? ', ' + r.hol + ' ngày lễ' : '') + '.';
+    const done = function () { remToast('📋 Đã sao chép kết quả.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(function () { prompt('Sao chép nội dung:', txt); });
+    else prompt('Sao chép nội dung:', txt);
+}
+
+// ==========================================
+// 🕒 BỘ CHỌN GIỜ NHANH: chạm giờ, chọn :00 hoặc :30, không cần vuốt từng phút
+// ==========================================
+const TP = { el: null, h: 18, m: 0, more: false };
+
+function tpParse(v) {
+    const p = String(v || '').split(':');
+    let h = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    if (isNaN(h)) h = 18;
+    if (isNaN(m)) m = 0;
+    return { h: Math.min(23, Math.max(0, h)), m: Math.min(59, Math.max(0, m)) };
+}
+
+function tpFmt(h, m) {
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+}
+
+function tpLabel(el) {
+    const id = el.id || '';
+    if (/Start|S_/.test(id)) return 'Giờ bắt đầu';
+    if (/End|E_/.test(id)) return 'Giờ kết thúc';
+    return 'Chọn giờ';
+}
+
+function tpOpen(el) {
+    TP.el = el;
+    const p = tpParse(el.value);
+    TP.h = p.h; TP.m = p.m;
+    TP.more = p.m !== 0 && p.m !== 30;
+    try { el.blur(); } catch (e) {}
+    tpRender();
+}
+
+function tpApply() {
+    if (!TP.el) return;
+    TP.el.value = tpFmt(TP.h, TP.m);
+    TP.el.dispatchEvent(new Event('input', { bubbles: true }));
+    TP.el.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+function tpRender() {
+    let box = document.getElementById('tpSheet');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'tpSheet';
+        box.className = 'tp-back';
+        box.addEventListener('click', function (e) { if (e.target === box) tpClose(); });
+        document.body.appendChild(box);
+    }
+    let hours = '';
+    for (let h = 0; h < 24; h++) hours += '<button type="button" class="' + (h === TP.h ? 'on' : '') + '" onclick="tpHour(' + h + ')">' + String(h).padStart(2, '0') + '</button>';
+    let more = '';
+    if (TP.more) {
+        for (let m = 5; m < 60; m += 5) if (m !== 30) more += '<button type="button" class="' + (m === TP.m ? 'on' : '') + '" onclick="tpMin(' + m + ')">:' + String(m).padStart(2, '0') + '</button>';
+    }
+    box.innerHTML = '<div class="tp-card"><div class="tp-title">' + tpLabel(TP.el) + '</div>' +
+        '<div class="tp-now"><button type="button" onclick="tpStep(-30)">− 30p</button><b>' + tpFmt(TP.h, TP.m) + '</b><button type="button" onclick="tpStep(30)">+ 30p</button></div>' +
+        '<div class="tp-lb">Chọn giờ</div><div class="tp-hours">' + hours + '</div>' +
+        '<div class="tp-lb">Chọn phút</div><div class="tp-mins"><button type="button" class="' + (TP.m === 0 ? 'on' : '') + '" onclick="tpMin(0)">:00</button>' +
+        '<button type="button" class="' + (TP.m === 30 ? 'on' : '') + '" onclick="tpMin(30)">:30</button>' +
+        '<button type="button" class="alt' + (TP.more ? ' on' : '') + '" onclick="tpMore()">' + (TP.more ? 'Ẩn phút lẻ' : 'Phút lẻ ⋯') + '</button></div>' +
+        (TP.more ? '<div class="tp-more">' + more + '</div>' : '') +
+        '<button type="button" class="tp-done" onclick="tpClose()">✔ Xong</button></div>';
+}
+
+function tpHour(h) { TP.h = h; tpApply(); tpRender(); }
+function tpMin(m) { TP.m = m; tpApply(); tpRender(); }
+function tpMore() { TP.more = !TP.more; tpRender(); }
+
+function tpStep(d) {
+    const mins = (TP.h * 60 + TP.m + d + 1440) % 1440;
+    TP.h = Math.floor(mins / 60);
+    TP.m = mins % 60;
+    TP.more = TP.m !== 0 && TP.m !== 30;
+    tpApply();
+    tpRender();
+}
+
+function tpClose() {
+    const box = document.getElementById('tpSheet');
+    if (box) box.remove();
+    TP.el = null;
+}
+
+document.addEventListener('click', function (e) {
+    const el = e.target && e.target.closest ? e.target.closest('input[data-tp]') : null;
+    if (el) { e.preventDefault(); tpOpen(el); }
+});
 
 function escapeHtml(text) {
 
@@ -4333,6 +5529,7 @@ function calculatePayrollGalaxyTotal(startDate, endDate) {
 
 
 function saveDataToStorage() {
+    setTimeout(function () { streakAfterChange(); }, 60);
     try {
         localStorage.setItem(
             SETTINGS_KEY,
@@ -4420,7 +5617,7 @@ function submitWelcomeName() {
 const HOWTO_SEEN_KEY = 'galaxy_cinema_howto_seen_v1';
 
 let howToCurrentSlide = 0;
-const HOWTO_TOTAL_SLIDES = 13;
+const HOWTO_TOTAL_SLIDES = 14;
 
 function openHowToUse() {
     const modal = document.getElementById('howToUseModal');
@@ -5731,7 +6928,17 @@ function submitWelcomeName() {
     }
 }
     </script>
-    <!-- 🎞️ WRAPPED OVERLAY -->
+    <!-- 📝 ÔN BÀI NGHIỆP VỤ -->
+<div id="studyScreen" class="hidden fixed inset-0 st-root" style="z-index:99995" role="dialog" aria-label="Ôn bài nghiệp vụ">
+    <div class="st-head">
+        <button id="studyBack" class="st-hb" onclick="stBack()" aria-label="Quay lại">‹</button>
+        <div id="studyTitle" class="st-htitle">📝 Ôn bài</div>
+        <button class="st-hb" onclick="closeStudy()" aria-label="Đóng">✕</button>
+    </div>
+    <div id="studyBody" class="st-body"></div>
+</div>
+
+<!-- 🎞️ WRAPPED OVERLAY -->
 <div id="wrappedOverlay" class="hidden fixed inset-0 wrap-root" style="z-index:99998" role="dialog" aria-label="Wrapped kỳ lương">
     <div id="wrapProg" class="wrap-prog"></div>
     <button class="wrap-close" onclick="closeWrapped()" aria-label="Đóng">✕</button>
@@ -6179,8 +7386,20 @@ function closeGameScreen(){
    Mỗi lần cập nhật app: (1) đổi APP_VERSION, (2) thêm 1 mục LÊN ĐẦU danh sách CHANGELOG.
    Lần đầu mở app sau khi cập nhật sẽ tự hiện popup liệt kê các mục mới.
    ========================================================== */
-var APP_VERSION = '1.7';
+var APP_VERSION = '2.1';
 var CHANGELOG = [
+    { v: '2.1', date: '15/11/2026', items: [
+        '🕒 Chọn giờ chấm công nhanh hơn: chạm vào ô giờ, bấm giờ rồi chọn :00 hoặc :30, có nút +30 phút và -30 phút, không cần vuốt từng phút. Giờ lẻ (05, 10, 15...) vẫn chọn được ở mục "Phút lẻ".'
+    ] },
+    { v: '2.0', date: '15/11/2026', items: [
+        '📅 Tính lương theo khoảng ngày: chọn từ ngày A đến ngày B bất kỳ (không cần cùng tuần hay cùng tháng), xem tổng lương, giờ làm, số ca, lương từng tuần và từng ngày. Nút nằm trong tab Kỳ Lương.'
+    ] },
+    { v: '1.9', date: '15/11/2026', items: [
+        '📝 Mục Ôn bài mới (nút cạnh nút game): 10 bài nghiệp vụ khách hàng từ ảnh quy trình Galaxy Cinema, kèm bộ đề chính thức 21 câu có chọn 1 đáp án, chọn nhiều đáp án và Đúng/Sai. Lọc theo chuyên đề hoặc độ khó, câu sai được lưu để ôn lại.'
+    ] },
+    { v: '1.8', date: '15/11/2026', items: [
+        '🔥 Chuỗi đi làm: mỗi ngày đi làm +1. Mốc 3 ngày lửa vàng, 5 ngày lửa xanh dương, 7 ngày lửa tím, 9 ngày lửa hồng, 10 ngày lửa xanh lá. Đạt mốc là chuỗi bung ra giữa màn hình như TikTok. Nghỉ một ngày là chuỗi về 0. Chạm vào ngọn lửa ở đầu trang để xem chi tiết.'
+    ] },
     { v: '1.7', date: '15/11/2026', items: [
         '🎉 Ngày lễ giờ ghi rõ lễ gì: gạt công tắc "Ngày lễ" rồi gõ tên hoặc chạm gợi ý (Quốc khánh, 30/4, Tết...). Những ngày lễ cố định tự gợi ý tên. Tên lễ hiện ở thẻ tuần, tra cứu làm chung và Wrapped.',
         '🛠️ Sửa lỗi ô giờ của ca thứ 2, 3, 4, 5 bị lệch ra ngoài khung trên điện thoại.',
