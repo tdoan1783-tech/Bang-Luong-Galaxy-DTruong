@@ -734,6 +734,24 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
 .tp-more button{font-size:13px;padding:9px 0}
 .tp-done{width:100%;margin-top:14px;padding:14px;border-radius:16px;font-size:16px;font-weight:900;color:#071a40;background:linear-gradient(90deg,#f58020,#fdb515);border:2px solid #fff}
 .tp-done:active{transform:scale(.98)}
+.tp-wrap{position:relative;height:220px;border-radius:16px;overflow:hidden;background:rgba(3,14,40,.55);border:1px solid rgba(255,255,255,.18)}
+.tp-wheel{height:100%;overflow-y:scroll;-webkit-overflow-scrolling:touch;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.tp-wheel::-webkit-scrollbar{display:none}
+.tp-pad{height:88px}
+.tp-item{height:44px;line-height:44px;text-align:center;scroll-snap-align:center;font-size:24px;font-weight:800;font-family:ui-monospace,Menlo,monospace;color:rgba(255,255,255,.35);-webkit-tap-highlight-color:transparent;transition:color .1s,transform .1s}
+.tp-item.near{color:rgba(255,255,255,.65)}
+.tp-item.on{color:#fff;font-size:30px;font-weight:900}
+.tp-hl{position:absolute;left:10px;right:10px;top:88px;height:44px;border-radius:12px;border:2px solid #fdb515;background:rgba(253,181,21,.12);pointer-events:none}
+.tp-wrap::before,.tp-wrap::after{content:'';position:absolute;left:0;right:0;height:70px;z-index:2;pointer-events:none}
+.tp-wrap::before{top:0;background:linear-gradient(180deg,#0b3a82,rgba(11,58,130,0))}
+.tp-wrap::after{bottom:0;background:linear-gradient(0deg,#072a66,rgba(7,42,102,0))}
+.tp-mins{grid-template-columns:1fr 1fr!important}
+.tp-mins button{font-size:22px!important;padding:14px 0!important}
+.tp-duo{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.tp-col{height:100%;min-width:0}
+.tp-colon{display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fdb515;z-index:3;padding-bottom:4px}
+.tp-heads{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);margin:8px 2px 6px;font-size:11px;font-weight:800;color:#b4cdf2;text-align:center}
+.tp-duo .tp-hl{z-index:3}
 </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white pb-12">
@@ -1833,7 +1851,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
 <div class="text-[10px] font-black tracking-widest text-orange-400 uppercase">01 • HÔM NAY</div>
 <h3 class="text-xl font-black text-white mt-1">Chấm công trong 4 bước</h3>
 <p class="text-xs text-slate-300 mt-1">Vào tab <b>Hôm Nay</b>, làm lần lượt theo số:</p>
-<div class="tg-phone"><div class="tg-row"><span class="tg-n">1</span><div class="tg-b go">CÓ (ĐI LÀM)</div><div class="tg-b off">KHÔNG (OFF ⚪)</div></div><div class="tg-row"><span class="tg-n">2</span><div class="tg-b ">CO<br>Concession</div><div class="tg-b ">US<br>Usher</div><div class="tg-b ">LB<br>Lobby</div></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-b ">09:00 → 14:00</div><div class="tg-b ">14:00 → 18:00</div><div class="tg-b ">18:00 → 23:00</div></div><div class="tg-row"><span class="tg-n">4</span><div class="tg-b ok">XÁC NHẬN CHẤM CÔNG</div></div><div class="tg-tap p2" style="left:26%;top:34px"><i class="tg-rip"></i><span class="tg-fing">👆</span></div></div><ol class="tg-steps"><li><b>1</b><span>Bấm <em>CÓ (ĐI LÀM)</em>. Hôm nay nghỉ thì bấm KHÔNG (OFF)</span></li><li><b>2</b><span>Chọn ca của bạn: <em>CO</em>, <em>US</em> hoặc <em>LB</em></span></li><li><b>3</b><span>Bấm một khung giờ có sẵn, hoặc tự nhập giờ bắt đầu và kết thúc</span></li><li><b>4</b><span>Bấm <em>XÁC NHẬN CHẤM CÔNG</em> để lưu</span></li></ol><div class="tg-tip">Bấm NGÀY TRƯỚC hoặc NGÀY SAU để chấm cho ngày khác.<br>✌️ Làm nhiều ca trong một ngày (tối đa 5 ca)? Bấm <b>➕ Làm đúp / nhiều ca</b>, rồi <b>➕ Thêm ca</b>. Ví dụ CO 09:00–14:00 + US 18:00–22:30.<br>🔥 Đi làm liên tục: mỗi ngày +1 chuỗi. Mốc 3 ngày lửa vàng, 5 lửa xanh dương, 7 lửa tím, 9 lửa hồng, 10 lửa xanh lá. Nghỉ một ngày là chuỗi về 0. Chạm ngọn lửa ở đầu trang để xem.</div>
+<div class="tg-phone"><div class="tg-row"><span class="tg-n">1</span><div class="tg-b go">CÓ (ĐI LÀM)</div><div class="tg-b off">KHÔNG (OFF ⚪)</div></div><div class="tg-row"><span class="tg-n">2</span><div class="tg-b ">CO<br>Concession</div><div class="tg-b ">US<br>Usher</div><div class="tg-b ">LB<br>Lobby</div></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-b ">09:00 → 14:00</div><div class="tg-b ">14:00 → 18:00</div><div class="tg-b ">18:00 → 23:00</div></div><div class="tg-row"><span class="tg-n">4</span><div class="tg-b ok">XÁC NHẬN CHẤM CÔNG</div></div><div class="tg-tap p2" style="left:26%;top:34px"><i class="tg-rip"></i><span class="tg-fing">👆</span></div></div><ol class="tg-steps"><li><b>1</b><span>Bấm <em>CÓ (ĐI LÀM)</em>. Hôm nay nghỉ thì bấm KHÔNG (OFF)</span></li><li><b>2</b><span>Chọn ca của bạn: <em>CO</em>, <em>US</em> hoặc <em>LB</em></span></li><li><b>3</b><span>Bấm một khung giờ có sẵn, hoặc tự nhập giờ bắt đầu và kết thúc</span></li><li><b>4</b><span>Bấm <em>XÁC NHẬN CHẤM CÔNG</em> để lưu</span></li></ol><div class="tg-tip">Bấm NGÀY TRƯỚC hoặc NGÀY SAU để chấm cho ngày khác.<br>✌️ Làm nhiều ca trong một ngày (tối đa 5 ca)? Bấm <b>➕ Làm đúp / nhiều ca</b>, rồi <b>➕ Thêm ca</b>. Ví dụ CO 09:00–14:00 + US 18:00–22:30.<br>🔥 Đi làm liên tục: mỗi ngày +1 chuỗi. Mốc 3 ngày lửa vàng, 5 lửa xanh dương, 7 lửa tím, 9 lửa hồng, 10 lửa xanh lá. Nghỉ một ngày là chuỗi về 0. Chạm ngọn lửa ở đầu trang để xem.<br>🚪 Ca US kết thúc từ 00:00 trở đi tự động là <b>ca CLOSE</b>.</div>
 </div>
 
 
@@ -2904,7 +2922,7 @@ function fmtDMY(ds) {
 }
 
 function shiftDesc(r) {
-    return r.shift === 'OFF' ? 'Nghỉ (OFF)' : recSegments(r).map(function (s) { return 'Ca ' + s.shift + ' · ' + s.start + '–' + s.end; }).join(' + ') + (r.holiday ? ' · 🎉 ' + (r.holidayName || 'Lễ') + ' ×4' : '');
+    return r.shift === 'OFF' ? 'Nghỉ (OFF)' : recSegments(r).map(function (s) { return 'Ca ' + withDoor(s.label) + ' · ' + s.start + '–' + s.end; }).join(' + ') + (r.holiday ? ' · 🎉 ' + (r.holidayName || 'Lễ') + ' ×4' : '');
 }
 
 function mateChipsHtml(arr) {
@@ -3003,7 +3021,7 @@ function wrappedStats(ref) {
 
 function wrappedStatsRange(s, e) {
     const st = { start: s, end: e, totalDays: 0, flags: [], days: 0, hours: 0, ot: 0, pay: 0, other: 0, richest: null, longest: null,
-        bestStreak: 0, bestStart: null, bestEnd: null, byShift: { CO: 0, US: 0, LB: 0 }, byDow: [0, 0, 0, 0, 0, 0, 0], mates: {} };
+        bestStreak: 0, bestStart: null, bestEnd: null, byShift: { CO: 0, US: 0, LB: 0, CLOSE: 0 }, byDow: [0, 0, 0, 0, 0, 0, 0], mates: {} };
     let streak = 0, streakStart = null;
     for (let d = new Date(s); d <= e; d.setDate(d.getDate() + 1)) {
         st.totalDays++;
@@ -3015,7 +3033,7 @@ function wrappedStatsRange(s, e) {
             st.days++; st.hours += info.hours; st.ot += c.otHours || 0; st.pay += info.pay;
             if (!st.richest || info.pay > st.richest.pay) st.richest = info;
             if (!st.longest || info.hours > st.longest.hours || (info.hours === st.longest.hours && info.pay > st.longest.pay)) st.longest = info;
-            recSegments(r).forEach(function (sg) { if (st.byShift[sg.shift] !== undefined) st.byShift[sg.shift]++; });
+            recSegments(r).forEach(function (sg) { if (st.byShift[sg.label] !== undefined) st.byShift[sg.label]++; });
             st.byDow[d.getDay()]++;
             (Array.isArray(r.mates) ? r.mates : []).forEach(function (n) {
                 const k = String(n).toLowerCase();
@@ -3139,7 +3157,7 @@ function wrScene(s, st) {
         }
         case 'fav': {
             bg = wrRain(['⭐', '✨', '🌙'], 14, 'twinkle');
-            const mx = Math.max(1, st.byShift.CO, st.byShift.US, st.byShift.LB);
+            const mx = Math.max(1, st.byShift.CO, st.byShift.US, st.byShift.LB, st.byShift.CLOSE);
             viz = '<div class="wr-bars">' + ['CO', 'US', 'LB'].map(function (k, i) {
                 return '<div class="wr-bar"><b>Ca ' + k + '</b><div><i style="--w:' + Math.round(st.byShift[k] / mx * 100) + '%;animation-delay:' + (300 + i * 200) + 'ms"></i></div><em>' + st.byShift[k] + '</em></div>';
             }).join('') + '</div>';
@@ -4210,12 +4228,25 @@ function wrappedShareYear() {
 // ==========================================
 // ✌️ LÀM ĐÚP: một ngày có thể có ca thứ 2 (record.shift2)
 // ==========================================
+// Ca US kết thúc từ 00:00 trở đi (qua nửa đêm) gọi là ca CLOSE
+function shiftLabel(shift, start, end) {
+    if (shift === 'US' && start && end) {
+        const e = dblMins(end), s = dblMins(start);
+        if (e < 360 && e <= s) return 'CLOSE';
+    }
+    return shift;
+}
+
+function withDoor(code) {
+    return String(code).replace(/CLOSE/g, '🚪 CLOSE');
+}
+
 function recSegments(rec) {
     if (!rec || rec.shift === 'OFF' || !rec.startTime || !rec.endTime) return [];
-    const a = [{ shift: rec.shift, start: rec.startTime, end: rec.endTime }];
+    const a = [{ shift: rec.shift, start: rec.startTime, end: rec.endTime, label: shiftLabel(rec.shift, rec.startTime, rec.endTime) }];
     const ex = Array.isArray(rec.extra) ? rec.extra : (rec.shift2 ? [rec.shift2] : []);
     ex.forEach(function (e) {
-        if (e && e.startTime && e.endTime) a.push({ shift: e.shift || rec.shift, start: e.startTime, end: e.endTime });
+        if (e && e.startTime && e.endTime) a.push({ shift: e.shift || rec.shift, start: e.startTime, end: e.endTime, label: shiftLabel(e.shift || rec.shift, e.startTime, e.endTime) });
     });
     return a;
 }
@@ -4237,7 +4268,7 @@ function recTimeText(rec, sep) {
 
 function recShiftCode(rec) {
     const segs = recSegments(rec);
-    return segs.length ? segs.map(function (s) { return s.shift; }).join('+') : (rec ? rec.shift : 'OFF');
+    return segs.length ? segs.map(function (s) { return s.label; }).join('+') : (rec ? rec.shift : 'OFF');
 }
 
 function recStartTxt(rec) {
@@ -4353,7 +4384,7 @@ function holidayLoad(w, rec) {
 function recWrText(r) {
     const segs = recSegments(r);
     if (segs.length <= 1 && !(r && r.holiday)) return '';
-    const base = segs.map(function (sg) { return 'Ca ' + sg.shift + ' (' + sg.start + '–' + sg.end + ')'; }).join(' + ');
+    const base = segs.map(function (sg) { return 'Ca ' + withDoor(sg.label) + ' (' + sg.start + '–' + sg.end + ')'; }).join(' + ');
     return base + (r.holiday ? ' · 🎉 ' + (r.holidayName || 'Lễ') + ' ×4' : '');
 }
 
@@ -5364,7 +5395,6 @@ function tpOpen(el) {
     TP.el = el;
     const p = tpParse(el.value);
     TP.h = p.h; TP.m = p.m;
-    TP.more = p.m !== 0 && p.m !== 30;
     try { el.blur(); } catch (e) {}
     tpRender();
 }
@@ -5385,33 +5415,70 @@ function tpRender() {
         box.addEventListener('click', function (e) { if (e.target === box) tpClose(); });
         document.body.appendChild(box);
     }
-    let hours = '';
-    for (let h = 0; h < 24; h++) hours += '<button type="button" class="' + (h === TP.h ? 'on' : '') + '" onclick="tpHour(' + h + ')">' + String(h).padStart(2, '0') + '</button>';
-    let more = '';
-    if (TP.more) {
-        for (let m = 5; m < 60; m += 5) if (m !== 30) more += '<button type="button" class="' + (m === TP.m ? 'on' : '') + '" onclick="tpMin(' + m + ')">:' + String(m).padStart(2, '0') + '</button>';
-    }
+    let hi = '';
+    for (let h = 0; h < 24; h++) hi += '<div class="tp-item" data-h="' + h + '" onclick="tpTap(' + h + ')">' + String(h).padStart(2, '0') + '</div>';
+    const mi = '<div class="tp-item" data-m="0" onclick="tpMin(0)">00</div><div class="tp-item" data-m="30" onclick="tpMin(30)">30</div>';
     box.innerHTML = '<div class="tp-card"><div class="tp-title">' + tpLabel(TP.el) + '</div>' +
-        '<div class="tp-now"><button type="button" onclick="tpStep(-30)">− 30p</button><b>' + tpFmt(TP.h, TP.m) + '</b><button type="button" onclick="tpStep(30)">+ 30p</button></div>' +
-        '<div class="tp-lb">Chọn giờ</div><div class="tp-hours">' + hours + '</div>' +
-        '<div class="tp-lb">Chọn phút</div><div class="tp-mins"><button type="button" class="' + (TP.m === 0 ? 'on' : '') + '" onclick="tpMin(0)">:00</button>' +
-        '<button type="button" class="' + (TP.m === 30 ? 'on' : '') + '" onclick="tpMin(30)">:30</button>' +
-        '<button type="button" class="alt' + (TP.more ? ' on' : '') + '" onclick="tpMore()">' + (TP.more ? 'Ẩn phút lẻ' : 'Phút lẻ ⋯') + '</button></div>' +
-        (TP.more ? '<div class="tp-more">' + more + '</div>' : '') +
+        '<div class="tp-now"><b id="tpNow">' + tpFmt(TP.h, TP.m) + '</b></div>' +
+        '<div class="tp-heads"><span>Giờ (vuốt)</span><span></span><span>Phút (00 hoặc 30)</span></div>' +
+        '<div class="tp-wrap tp-duo"><div class="tp-col"><div class="tp-wheel" id="tpWheel"><div class="tp-pad"></div>' + hi + '<div class="tp-pad"></div></div></div>' +
+        '<div class="tp-colon">:</div>' +
+        '<div class="tp-col"><div class="tp-wheel" id="tpWheelM"><div class="tp-pad"></div>' + mi + '<div class="tp-pad"></div></div></div><div class="tp-hl"></div></div>' +
         '<button type="button" class="tp-done" onclick="tpClose()">✔ Xong</button></div>';
+    const wh = document.getElementById('tpWheel'), wm = document.getElementById('tpWheelM');
+    TP.ready = false;
+    wh.scrollTop = TP.h * 44;
+    wm.scrollTop = (TP.m >= 15 && TP.m < 45 ? 1 : (TP.m >= 45 ? 1 : 0)) * 44;
+    setTimeout(function () { TP.ready = true; }, 300);
+    let t1 = null, t2 = null;
+    wh.addEventListener('scroll', function () {
+        clearTimeout(t1);
+        t1 = setTimeout(function () {
+            if (!TP.ready) return;
+            const h = Math.min(23, Math.max(0, Math.round(wh.scrollTop / 44)));
+            if (h !== TP.h) { TP.h = h; tpApply(); }
+            tpSync();
+        }, 70);
+    });
+    wm.addEventListener('scroll', function () {
+        clearTimeout(t2);
+        t2 = setTimeout(function () {
+            if (!TP.ready) return;
+            const m = Math.round(wm.scrollTop / 44) >= 1 ? 30 : 0;
+            if (m !== TP.m) { TP.m = m; tpApply(); }
+            tpSync();
+        }, 70);
+    });
+    tpSync();
 }
 
-function tpHour(h) { TP.h = h; tpApply(); tpRender(); }
-function tpMin(m) { TP.m = m; tpApply(); tpRender(); }
-function tpMore() { TP.more = !TP.more; tpRender(); }
+function tpSync() {
+    const n = document.getElementById('tpNow');
+    if (!n) return;
+    n.textContent = tpFmt(TP.h, TP.m);
+    document.querySelectorAll('#tpWheel .tp-item').forEach(function (el) {
+        const d = Math.abs(+el.getAttribute('data-h') - TP.h);
+        el.className = 'tp-item' + (d === 0 ? ' on' : (d === 1 ? ' near' : ''));
+    });
+    document.querySelectorAll('#tpWheelM .tp-item').forEach(function (el) {
+        el.className = 'tp-item' + (+el.getAttribute('data-m') === TP.m ? ' on' : '');
+    });
+}
 
-function tpStep(d) {
-    const mins = (TP.h * 60 + TP.m + d + 1440) % 1440;
-    TP.h = Math.floor(mins / 60);
-    TP.m = mins % 60;
-    TP.more = TP.m !== 0 && TP.m !== 30;
+function tpTap(h) {
+    const wheel = document.getElementById('tpWheel');
+    if (wheel) wheel.scrollTo({ top: h * 44, behavior: 'smooth' });
+    TP.h = h;
     tpApply();
-    tpRender();
+    tpSync();
+}
+
+function tpMin(m) {
+    const wheel = document.getElementById('tpWheelM');
+    if (wheel) wheel.scrollTo({ top: (m === 30 ? 1 : 0) * 44, behavior: 'smooth' });
+    TP.m = m;
+    tpApply();
+    tpSync();
 }
 
 function tpClose() {
@@ -5820,7 +5887,7 @@ document.addEventListener('touchend', function(e) {
                     if (record.shift === 'US') shiftClass = "bg-rose-500/20 text-rose-300 border-rose-500/50";
                     if (record.shift === 'LB') shiftClass = "bg-purple-500/20 text-purple-300 border-purple-500/50";
                     badge.className = `px-3 py-1 rounded-full text-xs font-black tracking-wider border ${shiftClass}`;
-                    badge.innerText = `CA ${record.shift}` + (record.holiday ? ' · ' + (record.holidayName || 'LỄ') + ' ×4 🎉' : '');
+                    badge.innerText = `CA ${withDoor(recShiftCode(record))}` + (record.holiday ? ' · ' + (record.holidayName || 'LỄ') + ' ×4 🎉' : '');
                     showDetailedForm(true);
                 }
             }
@@ -6029,7 +6096,7 @@ renderTodayView();
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="font-bold text-sm text-white">${dayName}</span>
-                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold border ${badgeClass}">${record.shift === 'OFF' ? 'OFF ⚪' : record.shift}${record.shift !== 'OFF' && record.holiday ? ' 🎉×4' : ''}</span>${record.shift !== 'OFF' && record.holiday && record.holidayName ? '<span class="text-[10px] text-amber-300 font-bold">' + escapeHtml(record.holidayName) + '</span>' : ''}
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold border ${badgeClass}">${record.shift === 'OFF' ? 'OFF ⚪' : withDoor(recShiftCode(record))}${record.shift !== 'OFF' && record.holiday ? ' 🎉×4' : ''}</span>${record.shift !== 'OFF' && record.holiday && record.holidayName ? '<span class="text-[10px] text-amber-300 font-bold">' + escapeHtml(record.holidayName) + '</span>' : ''}
                             </div>
                             <div class="text-xs text-slate-400 font-mono mt-0.5">
                                 ${record.shift === 'OFF' ? 'Không đi làm' : `${recTimeText(record)}`}
@@ -6233,7 +6300,7 @@ function renderMonthView() {
                     </span>
 
                     <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold border ${badgeColor}">
-                        ${shift === 'OFF' ? 'OFF ⚪' : shift}${record && record.holiday && shift !== 'OFF' ? ' 🎉' : ''}
+                        ${shift === 'OFF' ? 'OFF ⚪' : withDoor(recShiftCode(record))}${record && record.holiday && shift !== 'OFF' ? ' 🎉' : ''}
                     </span>
                 </div>
 
@@ -6340,7 +6407,7 @@ function renderMonthView() {
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="font-bold text-sm text-white">${dayName}</span>
-                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold border ${badgeClass}">${record.shift === 'OFF' ? 'OFF ⚪' : record.shift}${record.shift !== 'OFF' && record.holiday ? ' 🎉×4' : ''}</span>${record.shift !== 'OFF' && record.holiday && record.holidayName ? '<span class="text-[10px] text-amber-300 font-bold">' + escapeHtml(record.holidayName) + '</span>' : ''}
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold border ${badgeClass}">${record.shift === 'OFF' ? 'OFF ⚪' : withDoor(recShiftCode(record))}${record.shift !== 'OFF' && record.holiday ? ' 🎉×4' : ''}</span>${record.shift !== 'OFF' && record.holiday && record.holidayName ? '<span class="text-[10px] text-amber-300 font-bold">' + escapeHtml(record.holidayName) + '</span>' : ''}
                             </div>
                             <div class="text-xs text-slate-400 font-mono mt-0.5">
                                 ${record.shift === 'OFF' ? 'Không đi làm' : `${recTimeText(record)}`}
@@ -7386,10 +7453,14 @@ function closeGameScreen(){
    Mỗi lần cập nhật app: (1) đổi APP_VERSION, (2) thêm 1 mục LÊN ĐẦU danh sách CHANGELOG.
    Lần đầu mở app sau khi cập nhật sẽ tự hiện popup liệt kê các mục mới.
    ========================================================== */
-var APP_VERSION = '2.1';
+var APP_VERSION = '2.2';
 var CHANGELOG = [
+    { v: '2.2', date: '15/11/2026', items: [
+        '🚪 Ca CLOSE: ca US nào kết thúc từ 00:00 trở đi (qua nửa đêm) sẽ tự động gọi là ca CLOSE, có biểu tượng cánh cửa ở thẻ tuần, lịch tháng, tra cứu, tính lương theo khoảng ngày và Wrapped.',
+        '🛠️ Sửa bộ chọn giờ: bánh xe giờ và bánh xe phút vuốt được mượt.'
+    ] },
     { v: '2.1', date: '15/11/2026', items: [
-        '🕒 Chọn giờ chấm công nhanh hơn: chạm vào ô giờ, bấm giờ rồi chọn :00 hoặc :30, có nút +30 phút và -30 phút, không cần vuốt từng phút. Giờ lẻ (05, 10, 15...) vẫn chọn được ở mục "Phút lẻ".'
+        '🕒 Chọn giờ chấm công nhanh hơn: chạm vào ô giờ, vuốt bánh xe giờ và bánh xe phút nằm cạnh nhau. Phút chỉ có 00 hoặc 30 nên không cần vuốt từng phút.'
     ] },
     { v: '2.0', date: '15/11/2026', items: [
         '📅 Tính lương theo khoảng ngày: chọn từ ngày A đến ngày B bất kỳ (không cần cùng tuần hay cùng tháng), xem tổng lương, giờ làm, số ca, lương từng tuần và từng ngày. Nút nằm trong tab Kỳ Lương.'
