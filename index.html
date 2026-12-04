@@ -1692,6 +1692,8 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                 <input id="pastMonth" type="month" class="past-in">
                 <label class="block text-[11px] font-black text-amber-300 uppercase">Tháng đó đi làm bao nhiêu ngày?</label>
                 <input id="pastDays" type="text" inputmode="numeric" placeholder="VD: 22" maxlength="2" class="past-in" autocomplete="off">
+                <label class="block text-[11px] font-black text-amber-300 uppercase">Tổng giờ làm cả tháng (giờ)</label>
+                <input id="pastHours" type="text" inputmode="decimal" placeholder="VD: 150 hoặc 150.5" maxlength="6" class="past-in" autocomplete="off">
                 <label class="block text-[11px] font-black text-amber-300 uppercase">Tổng lương cả tháng (đồng)</label>
                 <input id="pastAmount" type="text" inputmode="numeric" placeholder="VD: 7500000" class="past-in" autocomplete="off">
                 <label class="block text-[11px] font-black text-amber-300 uppercase">Ghi chú (không bắt buộc)</label>
@@ -1907,7 +1909,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
 <div class="text-[10px] font-black tracking-widest text-orange-400 uppercase">08 • BỔ SUNG LƯƠNG</div>
 <h3 class="text-xl font-black text-white mt-1">Thêm lương các tháng trước 📚</h3>
 <p class="text-xs text-slate-300 mt-1">Tháng trước khi dùng app, không cần nhập từng ngày, chỉ nhập tổng:</p>
-<div class="tg-phone"><div class="tg-row"><span class="tg-n">1</span><div class="tg-b go">📚 Bổ sung lương</div></div><div class="tg-row"><span class="tg-n">2</span><div class="tg-b ">Tháng 7/2026</div><div class="tg-b ">7.500.000 ₫</div></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-b ">Số ngày đã làm: 22</div></div><div class="tg-row"><span class="tg-n">4</span><div class="tg-b ok">➕ Lưu khoản bổ sung</div></div><div class="tg-tap" style="left:50%;top:58px"><i class="tg-rip"></i><span class="tg-fing">👆</span></div></div><ol class="tg-steps"><li><b>1</b><span>Trong tab <em>Kỳ Lương</em>, bấm <em>📚 Bổ sung lương</em></span></li><li><b>2</b><span>Chọn <em>tháng</em>, nhập <em>tổng lương cả tháng</em> và <em>số ngày đã làm</em></span></li><li><b>3</b><span>Bấm <em>Lưu khoản bổ sung</em>. Số tiền được cộng vào tổng thu nhập, mục tiêu và Tổng kết năm</span></li></ol><div class="tg-tip">⚠️ Tháng nào đã chấm công từng ngày thì đừng bổ sung thêm, vì tiền sẽ bị cộng trùng.</div>
+<div class="tg-phone"><div class="tg-row"><span class="tg-n">1</span><div class="tg-b go">📚 Bổ sung lương</div></div><div class="tg-row"><span class="tg-n">2</span><div class="tg-b ">Tháng 7/2026</div><div class="tg-b ">7.500.000 ₫</div></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-b ">Số ngày đã làm: 22</div></div><div class="tg-row"><span class="tg-n">4</span><div class="tg-b ok">➕ Lưu khoản bổ sung</div></div><div class="tg-tap" style="left:50%;top:58px"><i class="tg-rip"></i><span class="tg-fing">👆</span></div></div><ol class="tg-steps"><li><b>1</b><span>Trong tab <em>Kỳ Lương</em>, bấm <em>📚 Bổ sung lương</em></span></li><li><b>2</b><span>Chọn <em>tháng</em>, nhập <em>số ngày đã làm</em>, <em>tổng giờ làm</em> và <em>tổng lương cả tháng</em></span></li><li><b>3</b><span>Bấm <em>Lưu khoản bổ sung</em>. Số tiền được cộng vào tổng thu nhập, mục tiêu và Tổng kết năm</span></li></ol><div class="tg-tip">⚠️ Tháng nào đã chấm công từng ngày thì đừng bổ sung thêm, vì tiền sẽ bị cộng trùng.</div>
 </div>
 
 
@@ -3832,7 +3834,7 @@ function renderPastNote(startDate, endDate) {
     const el = document.getElementById('pastNote');
     if (!el) return;
     const a = getPastAmount(startDate, endDate);
-    el.innerHTML = a > 0 ? '📚 Đã gồm <b>' + formatVND(a) + '</b> lương bổ sung cho kỳ này' + (typeof (pastMap[getPayrollPeriodKey(startDate, endDate)] || {}).days === 'number' ? ' (' + pastMap[getPayrollPeriodKey(startDate, endDate)].days + ' ngày)' : '') : '';
+    el.innerHTML = a > 0 ? '📚 Đã gồm <b>' + formatVND(a) + '</b> lương bổ sung cho kỳ này' + (function () { const o = pastMap[getPayrollPeriodKey(startDate, endDate)] || {}; const a2 = []; if (typeof o.days === 'number') a2.push(o.days + ' ngày'); if (Number(o.hours) > 0) a2.push((Math.round(Number(o.hours) * 10) / 10) + ' giờ'); return a2.length ? ' (' + a2.join(' · ') + ')' : ''; })() : '';
 }
 
 function openPastMonths() {
@@ -3842,6 +3844,7 @@ function openPastMonths() {
     document.getElementById('pastMonth').value = prevEnd.getFullYear() + '-' + String(prevEnd.getMonth() + 1).padStart(2, '0');
     document.getElementById('pastAmount').value = '';
     document.getElementById('pastDays').value = '';
+    document.getElementById('pastHours').value = '';
     document.getElementById('pastNoteIn').value = '';
     document.getElementById('pastErr').textContent = '';
     document.getElementById('pastModal').classList.remove('hidden');
@@ -3860,6 +3863,9 @@ function savePastFromForm() {
     const days = dstr === '' ? -1 : parseInt(dstr, 10);
     if (!range) { err.textContent = 'Hãy chọn tháng.'; return; }
     if (days < 0 || days > 31) { err.textContent = 'Hãy nhập số ngày đi làm trong tháng (từ 0 đến 31).'; return; }
+    const hstr = String(document.getElementById('pastHours').value).replace(',', '.').replace(/[^0-9.]/g, '');
+    const hrs = hstr === '' ? 0 : Math.round(parseFloat(hstr) * 100) / 100;
+    if (isNaN(hrs) || hrs < 0 || hrs > 744) { err.textContent = 'Tổng giờ làm không hợp lệ (từ 0 đến 744 giờ).'; return; }
     if (!amt) { err.textContent = 'Hãy nhập tổng lương lớn hơn 0.'; return; }
     const n = pastCountShifts(range.startDate, range.endDate);
     if (n > 0 && !confirm('Kỳ này đã có ' + n + ' ca chấm công từng ngày. Bổ sung thêm tổng sẽ bị cộng trùng. Vẫn lưu?')) return;
@@ -3867,6 +3873,7 @@ function savePastFromForm() {
     pastMap[getPayrollPeriodKey(range.startDate, range.endDate)] = {
         amount: amt,
         days: days,
+        hours: hrs,
         note: String(document.getElementById('pastNoteIn').value || '').trim().slice(0, 60),
         start: formatDateISO(range.startDate),
         end: formatDateISO(range.endDate)
@@ -3874,6 +3881,7 @@ function savePastFromForm() {
     savePast();
     document.getElementById('pastAmount').value = '';
     document.getElementById('pastDays').value = '';
+    document.getElementById('pastHours').value = '';
     document.getElementById('pastNoteIn').value = '';
     renderPastList();
     pastRefreshViews();
@@ -3886,17 +3894,18 @@ function renderPastList() {
         box.innerHTML = '<div class="lk-card">Chưa bổ sung tháng nào. Chọn tháng, nhập tổng lương rồi bấm Lưu nhé.</div>';
         return;
     }
-    let sum = 0, sumDays = 0;
+    let sum = 0, sumDays = 0, sumHours = 0;
     box.innerHTML = keys.map(function (k, i) {
         const o = pastMap[k];
         const p = k.split('_');
         const s = new Date(p[0] + 'T00:00:00'), e = new Date(p[1] + 'T00:00:00');
         sum += Number(o.amount) || 0;
         sumDays += Number(o.days) || 0;
+        sumHours += Number(o.hours) || 0;
         return '<div class="lk-card"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><b class="text-white">' + pastLabel(s, e) + '</b>' +
-            '<div class="text-sm font-mono text-amber-300 mt-0.5">' + formatVND(o.amount) + (typeof o.days === 'number' ? ' · ' + o.days + ' ngày' : ' · chưa nhập số ngày') + '</div>' + (o.note ? '<div class="text-xs text-slate-300 mt-0.5">' + escapeHtml(o.note) + '</div>' : '') + '</div>' +
+            '<div class="text-sm font-mono text-amber-300 mt-0.5">' + formatVND(o.amount) + (typeof o.days === 'number' ? ' · ' + o.days + ' ngày' : ' · chưa nhập số ngày') + (Number(o.hours) > 0 ? ' · ' + (Math.round(Number(o.hours) * 10) / 10) + ' giờ' : ' · chưa nhập giờ') + '</div>' + (o.note ? '<div class="text-xs text-slate-300 mt-0.5">' + escapeHtml(o.note) + '</div>' : '') + '</div>' +
             '<div class="flex gap-1 shrink-0"><button onclick="editPast(' + i + ')" class="past-mini">✏️</button><button onclick="deletePast(' + i + ')" class="past-mini del">🗑</button></div></div></div>';
-    }).join('') + '<div class="text-xs text-slate-300 text-right">Tổng ' + keys.length + ' tháng: <b class="text-white">' + sumDays + ' ngày · ' + formatVND(sum) + '</b></div>';
+    }).join('') + '<div class="text-xs text-slate-300 text-right">Tổng ' + keys.length + ' tháng: <b class="text-white">' + sumDays + ' ngày · ' + (Math.round(sumHours * 10) / 10) + ' giờ · ' + formatVND(sum) + '</b></div>';
 }
 
 function editPast(i) {
@@ -3907,6 +3916,7 @@ function editPast(i) {
     document.getElementById('pastMonth').value = e.getFullYear() + '-' + String(e.getMonth() + 1).padStart(2, '0');
     document.getElementById('pastAmount').value = String(o.amount);
     document.getElementById('pastDays').value = typeof o.days === 'number' ? String(o.days) : '';
+    document.getElementById('pastHours').value = Number(o.hours) > 0 ? String(o.hours) : '';
     document.getElementById('pastNoteIn').value = o.note || '';
     document.getElementById('pastErr').textContent = 'Đang sửa tháng này: chỉnh số rồi bấm Lưu.';
     document.getElementById('pastAmount').focus();
@@ -4006,9 +4016,10 @@ function yearData(Y) {
         const past = pastMap[getPayrollPeriodKey(r.startDate, r.endDate)];
         const manual = past ? (Number(past.amount) || 0) : 0;
         const mdays = past ? (Number(past.days) || 0) : 0;
+        const mhours = past ? (Number(past.hours) || 0) : 0;
         const other = getPayrollOtherIncomeTotal(r.startDate, r.endDate) || 0;
         const total = daily + manual + other;
-        months.push({ m: m, range: r, days: days + mdays, hours: hours, daily: daily, manual: manual, other: other, total: total,
+        months.push({ m: m, range: r, days: days + mdays, hours: hours + mhours, pastHours: mhours, daily: daily, manual: manual, other: other, total: total,
             has: days > 0 || manual > 0 || other > 0,
             src: (days > 0 ? 'chấm công' : '') + (manual > 0 ? (days > 0 ? ' + bổ sung' : 'bổ sung') : '') + (other > 0 && days === 0 && manual === 0 ? 'lương khác' : '') });
     }
@@ -4036,7 +4047,7 @@ function renderYear() {
         '<div class="grid grid-cols-3 gap-2"><div class="fc-tile"><div class="fc-lb">Tổng ngày làm</div><div class="fc-amt">' + days + '</div><div class="fc-sub">ngày</div></div>' +
         '<div class="fc-tile"><div class="fc-lb">Trung bình/tháng</div><div class="fc-amt">' + formatVND(Math.round(sum / act.length)) + '</div><div class="fc-sub">' + (Math.round(days / act.length * 10) / 10) + ' ngày</div></div>' +
         '<div class="fc-tile hot"><div class="fc-lb">Tháng cao nhất</div><div class="fc-amt">T' + best.m + '</div><div class="fc-sub">' + formatVND(Math.round(best.total)) + '</div></div></div>' +
-        (hours > 0 ? '<div class="text-xs text-slate-300 text-center">Tổng giờ làm đã chấm công: <b class="text-white">' + (Math.round(hours * 10) / 10) + ' giờ</b></div>' : '') +
+        (hours > 0 ? '<div class="text-xs text-slate-300 text-center">Tổng giờ làm cả năm: <b class="text-white">' + (Math.round(hours * 10) / 10) + ' giờ</b></div>' : '') +
         '<div class="year-bars">' + ms.map(function (x) {
             return '<div class="yb"><span class="yb-v">' + (x.total > 0 ? (Math.round(x.total / 100000) / 10) + 'tr' : '') + '</span><i style="height:' + (x.total > 0 ? Math.max(6, Math.round(x.total / mx * 100)) : 3) + '%"' + (x === best ? ' class="top"' : '') + '></i><b>T' + x.m + '</b></div>';
         }).join('') + '</div>' +
@@ -4062,6 +4073,7 @@ function yearWrapStats(Y) {
     const rs = wrappedStatsRange(new Date(ms[0].range.startDate), new Date(ms[11].range.endDate));
     const sum = function (k) { return act.reduce(function (s, x) { return s + (x[k] || 0); }, 0); };
     const total = sum('total'), days = sum('days');
+    rs.hours = (rs.hours || 0) + sum('pastHours'); // cộng cả giờ bổ sung lương
     const best = act.slice().sort(function (a, b) { return b.total - a.total; })[0];
     return { year: Y, ms: ms, act: act, rs: rs, total: total, days: days, hours: rs.hours, best: best,
         avgM: total / act.length, avgD: days / act.length, perDay: days ? total / days : 0,
@@ -4086,7 +4098,7 @@ function ywBuild(ys) {
     sl.push({ bg: 'linear-gradient(160deg,#034ea2,#071a40)', fg: '#fff', emoji: '🎆', scene: 'intro', kicker: 'Tổng kết năm ' + Y, big: 'Cả năm của bạn', sub: wrYearRange(ys) + '. Cùng nhìn lại nhé!', deco: ['✨', '🍿', '🎟️', '⭐', '🎞️', '✨'] });
     sl.push({ bg: 'linear-gradient(160deg,#fdb515,#f58020)', fg: '#071a40', emoji: '💰', scene: 'money', kicker: 'Cả năm ' + Y + ' bạn đã nhận', num: ys.total, fmt: 'money', unit: '', sub: 'qua ' + ys.act.length + ' tháng có dữ liệu. Quá xuất sắc!', deco: ['💵', '🪙', '✨', '💰', '🪙', '✨'] });
     sl.push({ bg: 'linear-gradient(160deg,#5ca038,#00b7e6)', fg: '#fff', emoji: '📅', scene: 'ydays', kicker: 'Tổng số ngày đi làm', num: ys.days, fmt: 'int', unit: 'ngày', sub: 'Trung bình khoảng ' + (Math.round(ys.avgD * 10) / 10) + ' ngày mỗi tháng', deco: ['🌟', '📅', '✨', '💪', '🌟', '✨'] });
-    if (rs.hours > 0) sl.push({ bg: 'linear-gradient(160deg,#034ea2,#1a2f8a)', fg: '#fff', emoji: '⏱️', scene: 'hours', kicker: 'Giờ đứng quầy đã chấm công', num: rs.hours, fmt: 'dec1', unit: 'giờ', sub: 'bằng khoảng ' + Math.floor(rs.hours / 2) + ' bộ phim dài 2 tiếng! 🍿', deco: ['⏱️', '🎞️', '✨', '🍿', '🎬', '✨'] });
+    if (rs.hours > 0) sl.push({ bg: 'linear-gradient(160deg,#034ea2,#1a2f8a)', fg: '#fff', emoji: '⏱️', scene: 'hours', kicker: 'Tổng giờ làm cả năm', num: rs.hours, fmt: 'dec1', unit: 'giờ', sub: 'bằng khoảng ' + Math.floor(rs.hours / 2) + ' bộ phim dài 2 tiếng! 🍿', deco: ['⏱️', '🎞️', '✨', '🍿', '🎬', '✨'] });
     sl.push({ bg: 'linear-gradient(160deg,#f58020,#c8102e)', fg: '#fff', emoji: '🏆', scene: 'ybest', kicker: 'Tháng bạn kiếm nhiều nhất', num: ys.best.total, fmt: 'money', unit: '', sub: 'Tháng ' + ys.best.m + ' (' + wrDM(ys.best.range.startDate) + ' – ' + wrDM(ys.best.range.endDate) + ')', deco: ['🏆', '🥇', '✨', '🎉', '🥇', '✨'] });
     sl.push({ bg: 'linear-gradient(160deg,#00b7e6,#034ea2)', fg: '#fff', emoji: '📈', scene: 'ybars', kicker: 'Hành trình 12 tháng', big: 'Từng tháng một', sub: 'Cột vàng là tháng cao nhất của bạn', deco: ['📈', '✨', '💪', '⭐', '✨', '🚀'] });
     sl.push({ bg: 'linear-gradient(160deg,#8dc63f,#00b7e6)', fg: '#071a40', emoji: '📊', scene: 'yavg', kicker: 'Trung bình mỗi tháng', num: ys.avgM, fmt: 'money', unit: '', sub: (Math.round(ys.avgD * 10) / 10) + ' ngày/tháng · khoảng ' + formatVND(Math.round(ys.perDay)) + ' mỗi ngày làm', deco: ['📊', '✨', '💡', '⭐', '✨', '💎'] });
@@ -4137,7 +4149,7 @@ function wrYearSummaryHtml(ys) {
     return '<div class="wrap-card"><div class="wrap-card-title">Tổng kết năm ' + ys.year + '</div>' +
         row('💰', 'Tổng thu nhập', formatVND(Math.round(ys.total))) + row('📅', 'Tổng ngày làm', ys.days + ' ngày') +
         row('📈', 'Trung bình/tháng', formatVND(Math.round(ys.avgM))) + row('🏆', 'Tháng cao nhất', 'T' + ys.best.m + ' · ' + formatVND(Math.round(ys.best.total))) +
-        (rs.hours > 0 ? row('⏱️', 'Giờ đã chấm công', wrFmt(rs.hours, 'dec1') + ' giờ') : '') +
+        (rs.hours > 0 ? row('⏱️', 'Tổng giờ làm', wrFmt(rs.hours, 'dec1') + ' giờ') : '') +
         (rs.bestStreak > 1 ? row('🔥', 'Chuỗi dài nhất', rs.bestStreak + ' ngày') : '') +
         (rs.topMate ? row('🤝', 'Đồng đội ăn ý', escapeHtml(rs.topMate.name)) : '') +
         '<div class="wrap-badge">' + pe[1] + ' ' + pe[0] + '</div></div>' +
@@ -4192,7 +4204,7 @@ function wrappedShareYear() {
     x.fillStyle = '#ffffff'; x.font = '600 32px ' + F; x.fillText(wrYearRange(ys), 540, 390);
     const rows = [['💰 Tổng thu nhập', formatVND(Math.round(ys.total))], ['📅 Tổng ngày làm', ys.days + ' ngày'], ['📈 Trung bình/tháng', formatVND(Math.round(ys.avgM))],
         ['🏆 Tháng cao nhất', 'T' + ys.best.m + ' · ' + formatVND(Math.round(ys.best.total))]];
-    if (rs.hours > 0) rows.push(['⏱️ Giờ đã chấm công', wrFmt(rs.hours, 'dec1') + ' giờ']);
+    if (rs.hours > 0) rows.push(['⏱️ Tổng giờ làm', wrFmt(rs.hours, 'dec1') + ' giờ']);
     if (rs.bestStreak > 1) rows.push(['🔥 Chuỗi dài nhất', rs.bestStreak + ' ngày']);
     if (rs.topMate) rows.push(['🤝 Đồng đội ăn ý', rs.topMate.name]);
     let y = 480;
