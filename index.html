@@ -424,6 +424,17 @@ img[alt="Galaxy Cinema GO!"]{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0
 /* ===== LƯƠNG THÁNG CŨ ===== */
 .past-note{font-size:12px;font-weight:800;color:#ffe9a8;text-align:center}
 .past-note:empty{display:none}
+.rate-notice{position:relative;padding:14px 16px;border-radius:16px;color:#fff;border:2px solid rgba(253,181,21,.65);background:linear-gradient(135deg,rgba(3,78,162,.55),rgba(7,26,64,.85));box-shadow:0 0 18px rgba(253,181,21,.25)}
+.rate-notice.done{border-color:rgba(141,198,63,.8);background:linear-gradient(135deg,rgba(40,120,60,.55),rgba(7,26,64,.85));box-shadow:0 0 22px rgba(141,198,63,.35);animation:rnPop .6s ease}
+.rate-notice .rn-t{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#fdb515}
+.rate-notice.done .rn-t{color:#c6f08a}
+.rate-notice .rn-cd{font-size:30px;font-weight:900;line-height:1.1;margin:4px 0 8px;font-family:ui-monospace,monospace}
+.rate-notice .rn-cd small{font-size:13px;font-weight:800;color:#cfe0ff;margin-left:4px}
+.rate-notice .rn-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:6px 10px;margin-top:4px;border-radius:10px;background:rgba(3,14,40,.5)}
+.rate-notice .rn-row b{font-family:ui-monospace,monospace;color:#fff}
+.rate-notice .rn-row i{font-style:normal;color:#9db7e3;text-decoration:line-through;margin-right:6px;font-size:12px}
+.rate-notice .rn-x{position:absolute;top:6px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:900;border:0;cursor:pointer}
+@keyframes rnPop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
 .past-btn{width:100%;padding:11px;border-radius:14px;font-size:13px;font-weight:900;color:#071a40;background:linear-gradient(90deg,#f58020,#fdb515);border:2px solid #fff;-webkit-tap-highlight-color:transparent}
 .past-btn:active{transform:scale(.98)}
 .past-in{width:100%;border-radius:12px;padding:10px 12px;font-size:14px;color:#fff;background:rgba(3,14,40,.65);border:1px solid rgba(255,255,255,.22);color-scheme:dark}
@@ -1019,6 +1030,9 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                 </button>
             </div>
 
+            <!-- 💰 ĐẾM NGƯỢC / CẬP NHẬT LƯƠNG 2027 -->
+            <div id="rateNotice" class="rate-notice hidden"></div>
+
             <!-- "Hôm nay bạn có đi làm không?" CARD -->
             <div id="quickCheckinCard" class="bg-gradient-to-r from-galaxy-card via-slate-900 to-galaxy-card border-2 border-orange-500/50 rounded-2xl p-6 shadow-glow-orange space-y-4 relative overflow-hidden">
                 <div class="flex items-center justify-between">
@@ -1053,7 +1067,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                         <h3 class="text-sm font-extrabold text-orange-400 uppercase tracking-wider flex items-center gap-2">
                             <i class="fa-solid fa-pen-to-square"></i> Nhập Thông Tin Ca Làm
                         </h3>
-                        <span class="text-xs text-slate-400">Lương cơ bản: <strong class="text-amber-400">26.000đ/h</strong></span>
+                        <span class="text-xs text-slate-400">Lương cơ bản: <strong id="baseRateHeadLabel" class="text-amber-400">26.000đ/h</strong></span>
                     </div>
 
                     <!-- Shift selector -->
@@ -1113,7 +1127,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                         <label class="hol-row">
                             <div>
                                 <div class="hol-t">🎉 Ngày lễ — nhân 4 lương</div>
-                                <div class="hol-s">Mọi giờ làm × 4 lương 26k. Giờ OT chỉ cộng thêm 7.800đ/giờ, không nhân.</div>
+                                <div class="hol-s">Mọi giờ làm × 4 lương cơ bản (26k, từ 1/1/2027 là 28k). Giờ OT chỉ cộng thêm 30% lương cơ bản/giờ (7.800đ, từ 2027 là 8.400đ), không nhân.</div>
                             </div>
                             <span class="hol-sw"><input type="checkbox" id="todayHoliday" onchange="toggleHoliday('today')"><i></i></span>
                         </label>
@@ -1168,7 +1182,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                                 <span id="todayDisplayTotalHours" class="text-base font-bold font-mono text-white">0.0 giờ</span>
                             </div>
                             <div class="flex justify-between items-center py-2 border-b border-slate-800/80">
-                                <span class="text-sm text-slate-300">Giờ thường (<span class="text-xs text-slate-400">26k/h</span>):</span>
+                                <span class="text-sm text-slate-300">Giờ thường (<span id="todayRegRateLabel" class="text-xs text-slate-400">26k/h</span>):</span>
                                 <span id="todayDisplayRegHours" class="text-base font-bold font-mono text-emerald-400">0.0 giờ</span>
                             </div>
                             <div class="flex justify-between items-center py-2 border-b border-slate-800/80">
@@ -1779,7 +1793,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                 <label class="hol-row">
                     <div>
                         <div class="hol-t">🎉 Ngày lễ — nhân 4 lương</div>
-                        <div class="hol-s">Mọi giờ làm × 4 lương 26k. Giờ OT chỉ cộng thêm 7.800đ/giờ, không nhân.</div>
+                        <div class="hol-s">Mọi giờ làm × 4 lương cơ bản (26k, từ 1/1/2027 là 28k). Giờ OT chỉ cộng thêm 30% lương cơ bản/giờ (7.800đ, từ 2027 là 8.400đ), không nhân.</div>
                     </div>
                     <span class="hol-sw"><input type="checkbox" id="retroHoliday" onchange="toggleHoliday('retro')"><i></i></span>
                 </label>
@@ -2084,7 +2098,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                 </div>
                 <div class="flex justify-between text-slate-300">
                     <span>Lương cơ bản:</span>
-                    <span class="font-mono text-white font-bold">26.000 ₫ / giờ</span>
+                    <span class="font-mono text-white font-bold text-right">26.000 ₫ / giờ<br><span class="text-amber-300">28.000 ₫ / giờ từ 1/1/2027</span></span>
                 </div>
                 <div class="flex justify-between text-slate-300">
                     <span>Mốc tính OT:</span>
@@ -2092,7 +2106,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                 </div>
                 <div class="flex justify-between text-slate-300">
                     <span>Hệ số OT:</span>
-                    <span class="font-mono text-amber-300 font-bold">+30% (33.800 ₫ / giờ)</span>
+                    <span class="font-mono text-amber-300 font-bold text-right">+30% (33.800 ₫ / giờ)<br>36.400 ₫ / giờ từ 1/1/2027</span>
                 </div>
             </div>
 
@@ -2132,9 +2146,17 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
     <!-- ========================================== -->
     <script>
         // CONSTANTS
-        const BASE_HOURLY_RATE = 26000;
+        const BASE_HOURLY_RATE = 26000;          // Lương cơ bản đến hết 31/12/2026
+        const BASE_HOURLY_RATE_2027 = 28000;     // Lương cơ bản từ 01/01/2027
+        const RATE_CHANGE_DATE = '2027-01-01';
         const OT_MULTIPLIER = 1.30;
-        const OT_HOURLY_RATE = BASE_HOURLY_RATE * OT_MULTIPLIER; // 33,800 VND
+        const OT_HOURLY_RATE = BASE_HOURLY_RATE * OT_MULTIPLIER; // 33,800 VND (trước 2027)
+        // Lương cơ bản theo ngày làm (dateStr dạng YYYY-MM-DD); không rõ ngày thì lấy theo hôm nay
+        function baseRateFor(dateStr) {
+            const d = dateStr || (function () { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); })();
+            return d >= RATE_CHANGE_DATE ? BASE_HOURLY_RATE_2027 : BASE_HOURLY_RATE;
+        }
+        function fmtK(n) { return (Math.round(n / 100) / 10).toString().replace('.', ',') + 'k'; }
         const HOLIDAY_MULTIPLIER = 4; // Ngày lễ: 26k gốc nhân 4 cho mọi giờ; phần cộng thêm 30% của OT không nhân
 
         const STORAGE_KEY = 'galaxy_cinema_payroll_db_v2';
@@ -2160,7 +2182,7 @@ const OTHER_INCOME_STORAGE_KEY = 'galaxy_cinema_other_income_v1';
     return {};
 }
 
-        function calculateSalary(shift, startTimeStr, endTimeStr, isHoliday) {
+        function calculateSalary(shift, startTimeStr, endTimeStr, isHoliday, dateStr) {
             if (shift === 'OFF' || !startTimeStr || !endTimeStr) {
                 return {
                     totalHours: 0,
@@ -2200,9 +2222,10 @@ const OTHER_INCOME_STORAGE_KEY = 'galaxy_cinema_other_income_v1';
             const totalHours = Math.round(((regMins + otMins) / 60) * 100) / 100;
 
             // Ngày lễ: 'Lương lễ' = tất cả giờ làm x 26k x4 (kể cả giờ OT); 'Lương OT' chỉ là phần cộng thêm 7.8k mỗi giờ OT
-            const regularPay = isHoliday ? Math.round(totalHours * BASE_HOURLY_RATE * HOLIDAY_MULTIPLIER) : Math.round(regularHours * BASE_HOURLY_RATE);
+            const baseRate = baseRateFor(dateStr);
+            const regularPay = isHoliday ? Math.round(totalHours * baseRate * HOLIDAY_MULTIPLIER) : Math.round(regularHours * baseRate);
             // Ngày lễ: 26k gốc của giờ OT cũng nhân 4, riêng phần cộng thêm 30% (7.800đ) giữ nguyên, không nhân
-            const otRate = isHoliday ? (BASE_HOURLY_RATE * (OT_MULTIPLIER - 1)) : OT_HOURLY_RATE;
+            const otRate = isHoliday ? (baseRate * (OT_MULTIPLIER - 1)) : (baseRate * OT_MULTIPLIER);
             const otPay = Math.round(otHours * otRate);
             const totalPay = regularPay + otPay;
 
@@ -3986,6 +4009,52 @@ window.addEventListener('load', function () {
     setTimeout(function () { yearAutoCheck(0); }, 2200);
 });
 
+// ==========================================================
+// 💰 ĐẾM NGƯỢC ĐẾN 01/01/2027 → tới ngày thì hiện ô cập nhật Lương cơ bản / Lương OT
+// ==========================================================
+const RATE_NOTICE_KEY = 'galaxy_cinema_rate2027_seen_v1';
+
+function rateNoticeDaysLeft() {
+    const n = new Date();
+    const today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    const target = new Date(2027, 0, 1);
+    return Math.round((target - today) / 86400000);
+}
+
+function rateNoticeDismiss() {
+    try { localStorage.setItem(RATE_NOTICE_KEY, '1'); } catch (e) {}
+    renderRateNotice();
+}
+
+function renderRateNotice() {
+    const el = document.getElementById('rateNotice');
+    if (!el) return;
+    const left = rateNoticeDaysLeft();
+    const vnd = function (n) { return Number(n).toLocaleString('vi-VN') + ' ₫/giờ'; };
+    const rows = function (withOld) {
+        return '<div class="rn-row"><span>💵 Lương cơ bản</span><span>' + (withOld ? '<i>' + vnd(BASE_HOURLY_RATE) + '</i>' : '') + '<b>' + vnd(BASE_HOURLY_RATE_2027) + '</b></span></div>' +
+            '<div class="rn-row"><span>🌙 Lương OT (sau 22h)</span><span>' + (withOld ? '<i>' + vnd(BASE_HOURLY_RATE * OT_MULTIPLIER) + '</i>' : '') + '<b>' + vnd(BASE_HOURLY_RATE_2027 * OT_MULTIPLIER) + '</b></span></div>';
+    };
+    if (left > 0) {
+        el.className = 'rate-notice';
+        el.innerHTML = '<div class="rn-t">⏳ Đếm ngược tăng lương</div>' +
+            '<div class="rn-cd">' + left + '<small>ngày nữa là 01/01/2027</small></div>' + rows(true);
+        return;
+    }
+    let seen = false;
+    try { seen = localStorage.getItem(RATE_NOTICE_KEY) === '1'; } catch (e) {}
+    if (seen) { el.className = 'rate-notice hidden'; el.innerHTML = ''; return; }
+    el.className = 'rate-notice done';
+    el.innerHTML = '<button class="rn-x" onclick="rateNoticeDismiss()" aria-label="Đóng">✕</button>' +
+        '<div class="rn-t">🎉 Lương đã được cập nhật</div>' +
+        '<div class="text-xs text-slate-200 mt-1 mb-1 pr-8">Từ ngày 01/01/2027 app tính lương theo mức mới:</div>' + rows(true) +
+        '<div class="text-[11px] text-slate-300 mt-2">Các ngày trước 2027 vẫn tính theo mức cũ.</div>';
+}
+
+document.addEventListener('DOMContentLoaded', renderRateNotice);
+window.addEventListener('load', renderRateNotice);
+setInterval(renderRateNotice, 60000);
+
 function openYearSummary(y) {
     openYearWrapped(y || yearDefault());
 }
@@ -4263,10 +4332,21 @@ function recSegments(rec) {
     return a;
 }
 
-function calculateRecord(rec) {
+const _recDateMap = new WeakMap();
+function recDateOf(rec) {
+    if (!rec || typeof rec !== 'object') return undefined;
+    if (_recDateMap.has(rec)) return _recDateMap.get(rec);
+    Object.keys(attendanceDB).forEach(function (k) { if (attendanceDB[k] && typeof attendanceDB[k] === 'object') _recDateMap.set(attendanceDB[k], k); });
+    return _recDateMap.get(rec);
+}
+
+function calculateRecord(rec, dateStr) {
     const z = { totalHours: 0, regularHours: 0, otHours: 0, regularPay: 0, otPay: 0, totalPay: 0 };
-    recSegments(rec).forEach(function (s) {
-        const c = calculateSalary(s.shift, s.start, s.end, !!rec.holiday);
+    const segs = recSegments(rec);
+    if (!segs.length) return z;
+    const ds = dateStr || recDateOf(rec);
+    segs.forEach(function (s) {
+        const c = calculateSalary(s.shift, s.start, s.end, !!rec.holiday, ds);
         Object.keys(z).forEach(function (k) { z[k] = Math.round((z[k] + (c[k] || 0)) * 100) / 100; });
     });
     return z;
@@ -4427,7 +4507,7 @@ function dblItemSum(w, i) {
     const x = DBL[w].list[i], el = document.getElementById(w + 'Sum_' + i);
     if (!el || !x) return;
     if (!x.start || !x.end) { el.textContent = ''; return; }
-    const c = calculateSalary(x.shift, x.start, x.end, !!HOLIDAY[w]);
+    const c = calculateSalary(x.shift, x.start, x.end, !!HOLIDAY[w], w === 'retro' ? retroModalActiveDateStr : formatDateISO(selectedDate));
     el.innerHTML = 'Ca ' + (i + 2) + ': <b>' + x.start + ' → ' + x.end + '</b> · ' + c.totalHours.toFixed(1) + ' giờ · <b>' + formatVND(c.totalPay) + '</b>';
 }
 
@@ -5978,10 +6058,10 @@ showDetailedForm(true);
             const dateStr = formatDateISO(selectedDate);
             const isOff = attendanceDB[dateStr] && attendanceDB[dateStr].shift === 'OFF';
 
-            const calc = calculateSalary(isOff ? 'OFF' : selectedShift, start, end, !isOff && HOLIDAY.today);
+            const calc = calculateSalary(isOff ? 'OFF' : selectedShift, start, end, !isOff && HOLIDAY.today, dateStr);
             const extras = !isOff ? (dblGet('today') || []).filter(function (e) { return e.startTime && e.endTime; }) : [];
             extras.forEach(function (e) {
-                const c2 = calculateSalary(e.shift, e.startTime, e.endTime, HOLIDAY.today);
+                const c2 = calculateSalary(e.shift, e.startTime, e.endTime, HOLIDAY.today, dateStr);
                 Object.keys(calc).forEach(function (k) { calc[k] = Math.round((calc[k] + (c2[k] || 0)) * 100) / 100; });
             });
 
@@ -5990,7 +6070,10 @@ showDetailedForm(true);
             document.getElementById('todayDisplayOtHours').innerText = `${calc.otHours.toFixed(1)}h`;
 
             document.getElementById('todayDisplayRegPay').innerText = formatVND(calc.regularPay);
-            document.getElementById('todayOtRateLabel').innerText = (!isOff && HOLIDAY.today) ? 'Sau 22h +7.8k/giờ' : 'Sau 22h @33.8k';
+            const _br = baseRateFor(dateStr);
+            document.getElementById('todayOtRateLabel').innerText = (!isOff && HOLIDAY.today) ? 'Sau 22h +' + fmtK(_br * (OT_MULTIPLIER - 1)) + '/giờ' : 'Sau 22h @' + fmtK(_br * OT_MULTIPLIER);
+            const _rl = document.getElementById('todayRegRateLabel'); if (_rl) _rl.innerText = fmtK(_br) + '/h';
+            const _bl = document.getElementById('baseRateHeadLabel'); if (_bl) _bl.innerText = _br.toLocaleString('vi-VN') + 'đ/h';
             document.getElementById('todayOtPayLabel').innerText = (!isOff && HOLIDAY.today) ? 'Lương OT:' : 'Lương OT (130%):';
             document.getElementById('todayRegPayLabel').innerText = (!isOff && HOLIDAY.today) ? 'Lương lễ:' : 'Lương thường:';
             document.getElementById('todayDisplayOtPay').innerText = formatVND(calc.otPay);
@@ -7465,8 +7548,13 @@ function closeGameScreen(){
    Mỗi lần cập nhật app: (1) đổi APP_VERSION, (2) thêm 1 mục LÊN ĐẦU danh sách CHANGELOG.
    Lần đầu mở app sau khi cập nhật sẽ tự hiện popup liệt kê các mục mới.
    ========================================================== */
-var APP_VERSION = '2.2';
+var APP_VERSION = '2.3';
 var CHANGELOG = [
+    { v: '2.3', date: '06/12/2026', items: [
+        '💰 Từ ngày 01/01/2027 lương cơ bản tăng lên 28.000đ/giờ (giờ OT sau 22h là 36.400đ/giờ, ngày lễ OT cộng thêm 8.400đ/giờ). Các ngày trước 2027 vẫn tính theo 26.000đ/giờ nên lương cũ không bị đổi.',
+        '⏳ Ở tab Hôm Nay có ô đếm ngược đến 01/01/2027. Đến ngày đó ô tự đổi thành thông báo cập nhật Lương cơ bản và Lương OT.',
+        '⏱️ Bổ sung lương có thêm ô tổng giờ làm cả tháng. Tổng giờ cũng được cộng vào Tổng kết năm.'
+    ] },
     { v: '2.2', date: '15/11/2026', items: [
         '🚪 Ca CLOSE: ca US nào kết thúc từ 00:00 trở đi (qua nửa đêm) sẽ tự động gọi là ca CLOSE, có biểu tượng cánh cửa ở thẻ tuần, lịch tháng, tra cứu, tính lương theo khoảng ngày và Wrapped.',
         '🛠️ Sửa bộ chọn giờ: bánh xe giờ và bánh xe phút vuốt được mượt.'
