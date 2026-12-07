@@ -437,22 +437,36 @@ img[alt="Galaxy Cinema GO!"]{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0
 @keyframes rnPop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
 .past-btn{width:100%;padding:11px;border-radius:14px;font-size:13px;font-weight:900;color:#071a40;background:linear-gradient(90deg,#f58020,#fdb515);border:2px solid #fff;-webkit-tap-highlight-color:transparent}
 .past-btn:active{transform:scale(.98)}
-.fc-box{padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(3,14,40,.5);color:#e6efff}
+.fc-box{padding:10px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(3,14,40,.5);color:#e6efff}
 .fc-box .fc-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .fc-box .fc-t{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#fdb515}
-.fc-box .fc-v{font-size:20px;font-weight:900;font-family:ui-monospace,monospace;color:#fff}
-.fc-bar{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.1);margin:10px 0 8px;overflow:visible;display:flex}
+.fc-box .fc-v{font-size:18px;font-weight:900;font-family:ui-monospace,monospace;color:#fff}
+.fc-sum{list-style:none;cursor:pointer;gap:8px}
+.fc-sum::-webkit-details-marker{display:none}
+.fc-sum .fc-v{margin-left:auto}
+details[open]>.fc-sum .ms-chev{transform:rotate(180deg)}
+.fc-bar{position:relative;height:7px;border-radius:99px;background:rgba(255,255,255,.1);margin:8px 0 6px;overflow:visible;display:flex}
 .fc-bar i{display:block;height:100%}
 .fc-bar i:first-child{border-radius:99px 0 0 99px}
 .fc-bar .g{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;border-radius:2px}
-.fc-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:#b9cdee}
+.fc-leg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:10.5px;color:#b9cdee}
 .fc-leg b{color:#fff;font-family:ui-monospace,monospace}
 .fc-leg span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c)}
-.fc-res{margin-top:8px;font-size:12px;font-weight:800}
+.fc-res{margin-top:6px;font-size:11.5px;font-weight:800}
 .health-note{display:none;margin-top:12px;padding:10px 12px;border-radius:14px;font-size:12.5px;line-height:1.45;font-weight:700;color:#d4f5de;background:rgba(40,140,80,.22);border:1px solid rgba(110,220,150,.45)}
 .health-note.on{display:block}
 .wk-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
 .wk-bar i{display:block;height:100%;border-radius:99px}
+.pm-btn{flex:none;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#071a40;background:linear-gradient(135deg,#f58020,#fdb515);border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent}
+.pm-btn:active{transform:scale(.92)}
+.pm-opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-top:10px;border-radius:16px;border:2px solid #fff;color:#071a40;text-align:left;-webkit-tap-highlight-color:transparent}
+.pm-opt:active{transform:scale(.98)}
+.pm-opt .ic{font-size:26px;line-height:1}
+.pm-opt b{display:block;font-size:14px;font-weight:900}
+.pm-opt small{display:block;font-size:11px;font-weight:700;opacity:.8;margin-top:1px}
+.pm-opt.t1{background:linear-gradient(135deg,#f58020,#fdb515)}
+.pm-opt.t2{background:linear-gradient(135deg,#00b7e6,#8dc63f)}
+.pm-opt.t3{background:linear-gradient(135deg,#fdb515,#8dc63f)}
 .act-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .act-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 4px;min-height:68px;border-radius:14px;color:#071a40;border:2px solid #fff;text-align:center;line-height:1.15;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .act-tile:active{transform:scale(.97)}
@@ -575,6 +589,46 @@ html body :is(button,[role=button],a):focus-visible{outline:2px solid #fdb515;ou
 .streak-chip .sc-fl{display:inline-flex}
 .streak-chip.t-cold .fl{animation:none;filter:grayscale(.3) drop-shadow(0 0 0 transparent);opacity:.7}
 .streak-chip.pending{border-style:dashed}
+.bd-chip{display:flex;width:fit-content;align-items:center;gap:4px;margin-top:4px;padding:3px 10px 3px 7px;border-radius:999px;background:rgba(7,26,64,.86);border:1.5px solid rgba(253,181,21,.7);color:#fff;font-size:12px;font-weight:900;-webkit-tap-highlight-color:transparent}
+.bd-chip small{font-size:10px;font-weight:800;color:#b4cdf2}
+.bd-chip:active{transform:scale(.95)}
+.bd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;text-align:center}
+.bd-item{padding:10px 4px 8px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.bd-item.on{background:linear-gradient(160deg,rgba(253,181,21,.28),rgba(255,255,255,.06));border-color:rgba(253,181,21,.7);box-shadow:0 0 14px -4px #fdb515}
+.bd-item .ic{font-size:30px;line-height:1;display:block}
+.bd-item:not(.on) .ic{filter:grayscale(1);opacity:.45}
+.bd-item b{display:block;margin-top:4px;font-size:12px;font-weight:900;color:#fff}
+.bd-item small{display:block;margin-top:2px;font-size:9.5px;line-height:1.3;color:#b4cdf2;font-weight:700}
+.bd-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.14);margin:6px 8px 0;overflow:hidden}
+.bd-bar i{display:block;height:100%;border-radius:99px;background:#fdb515}
+.bd-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%) translateY(-120%);z-index:99995;padding:10px 16px;border-radius:16px;background:rgba(7,26,64,.96);border:1.5px solid #fdb515;color:#fff;font-size:13px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,1.4,.4,1);max-width:92vw;text-align:center}
+.bd-toast.on{transform:translateX(-50%) translateY(0)}
+.ms-card{padding:14px 16px;border-radius:18px;background:rgba(7,26,64,.72);border:1px solid rgba(255,255,255,.14);color:#e6efff}
+.ms-t{font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#fdb515}
+.ms-sec{margin-top:12px}
+.ms-sum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ms-sum::-webkit-details-marker{display:none}
+.ms-s{flex:1;min-width:0;font-size:11px;font-weight:800;color:#cfe0ff;text-align:right}
+.ms-chev{font-size:14px;color:#fdb515;transition:transform .2s}
+details[open]>.ms-sum .ms-chev{transform:rotate(180deg)}
+.ms-lab{font-size:11px;font-weight:800;color:#9db7e3;margin-bottom:6px}
+.ms-stackw{position:relative}
+.ms-sparks{position:absolute;top:-8px;bottom:-8px;pointer-events:none}
+.ms-sp{position:absolute;top:50%;margin-top:-6px;color:#fff;font-size:11px;text-decoration:none;opacity:0;text-shadow:0 0 6px #c77dff,0 0 2px #fff;animation:msFloat 2.4s ease-in-out infinite}
+@keyframes msFloat{0%{transform:translate(0,6px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(var(--dx,0),-16px) scale(1.05) rotate(40deg);opacity:0}}
+.ms-tw{font-style:normal;color:#e5c2ff;text-shadow:0 0 6px #c77dff;animation:msTw 1.6s ease-in-out infinite;display:inline-block}
+@keyframes msTw{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+@media (prefers-reduced-motion:reduce){.ms-sp,.ms-tw{animation:none;opacity:1}}
+.ms-stack{display:flex;height:12px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.1)}
+.ms-stack i{display:block;height:100%}
+.ms-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:11.5px}
+.ms-leg span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c)}
+.ms-leg b{color:#fff}
+.ms-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:74px}
+.ms-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;font-weight:800;color:#9db7e3}
+.ms-day i{display:block;width:100%;max-width:26px;border-radius:6px 6px 2px 2px;background:rgba(93,184,255,.5);min-height:3px}
+.ms-day.top i{background:linear-gradient(180deg,#fdb515,#f58020)}
+.ms-day.top{color:#fdb515}
 .streak-chip.t-secret{box-shadow:0 0 10px var(--fg),0 0 2px #fff inset}
 .streak-chip:active{transform:scale(.95)}
 .sk-pop{position:fixed;inset:0;z-index:99991;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,12,34,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:skFade .25s ease-out}
@@ -968,7 +1022,10 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
               class="text-[11px] font-black text-slate-900 opacity-90 block mt-0.5 whitespace-nowrap">
             --/--/---- • --:--:--
         </span>
-        <button id="streakChip" type="button" onclick="streakInfo()" class="streak-chip" aria-label="Chuỗi đi làm"></button>
+        <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="streakChip" type="button" onclick="streakInfo()" class="streak-chip" aria-label="Chuỗi đi làm"></button>
+            <button id="badgeChip" type="button" onclick="badgeShow()" class="bd-chip" aria-label="Huy hiệu thành tích"></button>
+        </div>
         <button id="updateBtn" onclick="manualUpdate()" class="mt-1 px-2.5 py-1 rounded-lg text-[11px] font-black bg-slate-950/80 hover:bg-slate-950 text-amber-300 border border-amber-400/40 shadow-md active:scale-95 transition">🔄 <span id="updateBtnTx">Cập nhật</span> <span id="updVer" class="opacity-70"></span></button>
     </div>
 
@@ -1449,6 +1506,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                     </table>
                 </div>
             </div>
+            <div id="monthStatsCard" class="mt-4"></div>
         </section>
 
         <!-- ========================================== -->
@@ -1487,9 +1545,14 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
 
         <!-- Tổng thu nhập -->
         <div class="space-y-1">
-            <span class="text-xs font-black tracking-widest text-orange-400 uppercase flex items-center gap-2">
-                <i class="fa-solid fa-calculator"></i> TỔNG TỔNG KẾT KỲ LƯƠNG
-            </span>
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black tracking-widest text-orange-400 uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-calculator"></i> TỔNG TỔNG KẾT KỲ LƯƠNG
+                </span>
+                <button type="button" onclick="openPayrollMenu()" class="pm-btn" aria-label="Công cụ kỳ lương" title="Bổ sung lương, theo khoảng ngày, Wrapped">
+                    <img data-logo alt="Galaxy X" class="w-7 h-7 object-contain" style="filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px rgba(255,255,255,.9))">
+                </button>
+            </div>
 
             <div id="payrollTotalPayHero" class="text-4xl sm:text-6xl font-black font-mono text-white tracking-tight">
                 0 ₫
@@ -1500,13 +1563,28 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
             </p>
         </div>
 
-        <div id="pastNote" class="past-note"></div>
-        <div class="act-grid">
-            <button onclick="openPastMonths()" class="act-tile t1"><span class="ic">📚</span><span class="tx">Bổ sung lương</span></button>
-            <button onclick="openRangeCalc()" class="act-tile t2"><span class="ic">📅</span><span class="tx">Theo khoảng ngày</span></button>
-            <button onclick="openWrapped()" class="act-tile t3"><span class="ic">🎞️</span><span class="tx">Wrapped kỳ lương</span></button>
+        <!-- Ngày công / Tổng giờ / Chi tiết lương -->
+        <div class="grid grid-cols-3 gap-2 w-full">
+
+            <div class="bg-slate-950/80 border border-slate-800 p-2 rounded-xl">
+                <span class="text-[9px] font-bold text-slate-400 block uppercase">Số ngày làm</span>
+                <span id="payrollWorkDays" class="text-sm font-bold font-mono text-white">0 ngày</span>
+            </div>
+
+            <div class="bg-slate-950/80 border border-slate-800 p-2 rounded-xl">
+                <span class="text-[9px] font-bold text-slate-400 block uppercase">Tổng giờ làm</span>
+                <span id="payrollTotalHours" class="text-sm font-bold font-mono text-white">0.0h</span>
+                <span class="text-[10px] text-amber-300 block font-mono"><span id="payrollOtHours">0.0</span>h OT</span>
+            </div>
+
+            <div class="bg-slate-950/80 border border-slate-800 p-2 rounded-xl">
+                <span class="text-[9px] font-bold text-slate-400 block uppercase">Phân loại lương</span>
+                <div class="text-[10px] font-mono text-emerald-400 leading-tight">Thường <span id="payrollRegPay">0 ₫</span></div>
+                <div class="text-[10px] font-mono text-amber-400 leading-tight">OT <span id="payrollOtPay">0 ₫</span></div>
+            </div>
         </div>
 
+        <div id="pastNote" class="past-note"></div>
         <!-- 🎯 MỤC TIÊU KỲ LƯƠNG -->
         <div id="goalCard" class="goal-card w-full rounded-2xl p-4 border">
             <span class="sp" style="left:14px;top:46px;font-size:14px;animation-delay:0s">✦</span>
@@ -1530,29 +1608,9 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
         <!-- 📈 DỰ ĐOÁN CUỐI KỲ -->
         <div id="forecastBox" class="fc-box hidden"></div>
 
+        <div id="payrollStatsCard"></div>
+
         <div id="wrapPeriods"></div>
-        <button onclick="openGifManager()" class="wrap-gifbtn">🖼️ Thêm GIF từ GIPHY cho Wrapped</button>
-
-        <!-- Ngày công / Tổng giờ / Chi tiết lương -->
-        <div class="grid grid-cols-3 gap-2 w-full">
-
-            <div class="bg-slate-950/80 border border-slate-800 p-2 rounded-xl">
-                <span class="text-[9px] font-bold text-slate-400 block uppercase">Số ngày làm</span>
-                <span id="payrollWorkDays" class="text-sm font-bold font-mono text-white">0 ngày</span>
-            </div>
-
-            <div class="bg-slate-950/80 border border-slate-800 p-2 rounded-xl">
-                <span class="text-[9px] font-bold text-slate-400 block uppercase">Tổng giờ làm</span>
-                <span id="payrollTotalHours" class="text-sm font-bold font-mono text-white">0.0h</span>
-                <span class="text-[10px] text-amber-300 block font-mono"><span id="payrollOtHours">0.0</span>h OT</span>
-            </div>
-
-            <div class="bg-slate-950/80 border border-slate-800 p-2 rounded-xl">
-                <span class="text-[9px] font-bold text-slate-400 block uppercase">Phân loại lương</span>
-                <div class="text-[10px] font-mono text-emerald-400 leading-tight">Thường <span id="payrollRegPay">0 ₫</span></div>
-                <div class="text-[10px] font-mono text-amber-400 leading-tight">OT <span id="payrollOtPay">0 ₫</span></div>
-            </div>
-        </div>
 
     <!-- LƯƠNG KHÁC -->
 <div class="bg-slate-950/80 border border-orange-500/30 p-4 rounded-xl">
@@ -2742,7 +2800,7 @@ const GOAL_CHEERS = [
 const GOAL_STEPS = [{ p: 25, e: '🍿' }, { p: 50, e: '🎟️' }, { p: 75, e: '🎬' }, { p: 100, e: '🏆' }];
 
 let payrollForecastData = null;
-let fcOverride = null, fcOverrideKey = '';
+let fcOverride = null, fcOverrideKey = '', fcBoxOpen = false;
 
 function fcAdjust(delta) {
     const F = payrollForecastData;
@@ -2790,22 +2848,21 @@ function renderForecast(total) {
         else res = '<div class="fc-res" style="color:#cfe0ff">Sát mục tiêu, tuỳ số giờ ca được xếp</div>';
     }
     const avgH = hasAvg ? Math.round(F.doneHours / F.doneDays * 10) / 10 : 0;
-    const btn = 'style="width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-weight:900;font-size:15px;line-height:1"';
+    const btn = 'style="width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-weight:900;font-size:14px;line-height:1"';
     const stepper = F.unreg > 0 && hasAvg
-        ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06)">' +
-          '<span style="font-size:11.5px;color:#cfe0ff">' + F.unreg + ' ngày chưa đăng ký, dự kiến làm</span>' +
-          '<span style="display:flex;align-items:center;gap:8px"><button ' + btn + ' onclick="fcAdjust(-1)" aria-label="Bớt một ca">−</button><b style="min-width:42px;text-align:center;font-size:13px;color:#fff">' + n + ' ca</b><button ' + btn + ' onclick="fcAdjust(1)" aria-label="Thêm một ca">+</button></span></div>' +
-          (manual ? '<div style="text-align:right;margin-top:4px"><button onclick="fcReset()" style="font-size:11px;color:#fdb515;font-weight:800">Về tự động (' + auto + ' ca)</button></div>' : '')
+        ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px"><span style="font-size:11px;color:#cfe0ff">Chưa đăng ký <b style="color:#fff">' + F.unreg + '</b> ngày · dự kiến làm</span>' +
+          '<span style="display:flex;align-items:center;gap:5px"><button ' + btn + ' onclick="fcAdjust(-1)" aria-label="Bớt một ca">−</button><b style="min-width:34px;text-align:center;font-size:12.5px;color:#fff">' + n + ' ca</b><button ' + btn + ' onclick="fcAdjust(1)" aria-label="Thêm một ca">+</button>' +
+          (manual ? '<button ' + btn + ' onclick="fcReset()" title="Về tự động (' + auto + ' ca)" aria-label="Về tự động">↺</button>' : '') + '</span></div>'
         : '';
     el.className = 'fc-box';
     el.innerHTML =
-        '<div class="fc-h"><span class="fc-t">📈 Dự đoán cuối kỳ</span><span class="fc-v">~' + formatVND(forecast) + '</span></div>' +
-        (estLo !== estHi ? '<div style="text-align:right;font-size:11px;color:#9db7e3;margin-top:2px">khoảng ' + formatVND(fLo) + ' đến ' + formatVND(fHi) + '</div>' : '') +
+        '<details' + (fcBoxOpen ? ' open' : '') + ' ontoggle="fcBoxOpen=this.open"><summary class="fc-h fc-sum"><span class="fc-t">📈 Dự đoán cuối kỳ</span><span class="fc-v">~' + formatVND(forecast) + '</span><span class="ms-chev">⌄</span></summary>' +
+        (estLo !== estHi ? '<div style="text-align:right;font-size:10.5px;color:#9db7e3">khoảng ' + formatVND(fLo) + ' đến ' + formatVND(fHi) + '</div>' : '') +
         '<div class="fc-bar"><i style="width:' + w(earned) + ';background:#4fd18b"></i><i style="width:' + w(F.regPay) + ';background:#5db8ff"></i><i style="width:' + w(estMid) + ';background:#fdb515;opacity:.75"></i>' + marker + '</div>' +
         '<div class="fc-leg"><span style="--c:#4fd18b">Đã làm <b>' + formatVND(earned) + '</b></span>' +
         (F.regDays ? '<span style="--c:#5db8ff">Đã đăng ký ' + F.regDays + ' ca <b>+' + formatVND(F.regPay) + '</b></span>' : '') +
         (estMid ? '<span style="--c:#fdb515">Ước tính ' + n + ' ca <b>+' + formatVND(estMid) + '</b></span>' : '') + '</div>' + res + stepper +
-        (hasAvg ? '<div style="font-size:10.5px;color:#8fa8d4;margin-top:6px">Ngày bạn đăng ký nghỉ không tính. Giờ mỗi ca khác nhau nên ca chưa đăng ký tính theo trung bình các ca đã làm (' + String(avgH).replace('.', ',') + 'h, khoảng ' + formatVND(fcK(avg)) + ' một ca).</div>' : '');
+        (hasAvg ? '<details style="margin-top:6px"><summary style="font-size:10.5px;color:#8fa8d4;cursor:pointer">ⓘ Cách tính</summary><div style="font-size:10.5px;color:#8fa8d4;margin-top:3px">Ngày đăng ký nghỉ không tính. Giờ mỗi ca khác nhau nên ca chưa đăng ký tính theo trung bình các ca đã làm (' + String(avgH).replace('.', ',') + 'h, khoảng ' + formatVND(fcK(avg)) + ' một ca).</div></details>' : '') + '</details>';
 }
 
 function updatePayrollGoal(total) {
@@ -4845,14 +4902,191 @@ function streakCheck(tries) {
     streakShow('celebrate', fresh[fresh.length - 1]);
 }
 
+
+// ==========================================
+// 📊 THỐNG KÊ CA LÀM (tab Lịch Tháng, theo kỳ lương đang xem)
+// ==========================================
+const MS_COL = { CO: '#fdb515', US: '#ff4d5e', CLOSE: '#c77dff', LB: '#5db8ff' };
+
+let msOpen = false;
+function renderMonthStats(startDate, endDate, targetId, collapsible) {
+    const el = document.getElementById(targetId || 'monthStatsCard');
+    if (!el) return;
+    const cnt = {}, wdPay = [0, 0, 0, 0, 0, 0, 0], wdN = [0, 0, 0, 0, 0, 0, 0];
+    let total = 0, worked = 0, late = null, closeN = 0;
+    for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+        const k = formatDateISO(d), rec = attendanceDB[k];
+        if (!streakWorked(rec)) continue;
+        worked++;
+        const wi = (d.getDay() + 6) % 7;
+        wdPay[wi] += calculateRecord(rec, k).totalPay; wdN[wi]++;
+        recSegments(rec).forEach(function (sg) {
+            cnt[sg.label] = (cnt[sg.label] || 0) + 1; total++;
+            if (sg.label === 'CLOSE') {
+                closeN++;
+                const m = dblMins(sg.end);
+                if (!late || m > late.m) late = { m: m, end: sg.end, date: d.getDate() + '/' + (d.getMonth() + 1) };
+            }
+        });
+    }
+    if (!worked) { el.innerHTML = ''; return; }
+    const order = ['CO', 'US', 'CLOSE'].concat(Object.keys(cnt).filter(function (x) { return ['CO', 'US', 'CLOSE'].indexOf(x) < 0; }));
+    const labs = order.filter(function (x) { return cnt[x]; });
+    const col = function (x) { return MS_COL[x] || '#9db7e3'; };
+    let before = 0;
+    for (let q = 0; q < labs.length && labs[q] !== 'CLOSE'; q++) before += cnt[labs[q]];
+    const closeW = (cnt.CLOSE || 0) / total * 100, closeL = before / total * 100;
+    const sparks = cnt.CLOSE ? '<div class="ms-sparks" style="left:' + closeL.toFixed(2) + '%;width:' + closeW.toFixed(2) + '%">' +
+        [[8, 0, -6], [30, .5, 4], [52, 1.1, -3], [74, 1.7, 6], [90, .9, -5]].map(function (a) { return '<s class="ms-sp" style="left:' + a[0] + '%;animation-delay:' + a[1] + 's;--dx:' + a[2] + 'px">✦</s>'; }).join('') + '</div>' : '';
+    const stack = labs.map(function (x) { return '<i style="width:' + (cnt[x] / total * 100).toFixed(2) + '%;background:' + col(x) + '"></i>'; }).join('');
+    const leg = labs.map(function (x) { return '<span style="--c:' + col(x) + '">' + withDoor(x) + (x === 'CLOSE' ? ' <em class="ms-tw">✦</em>' : '') + ' <b>' + cnt[x] + '</b> (' + Math.round(cnt[x] / total * 100) + '%)</span>'; }).join('');
+    const avg = wdPay.map(function (v, i) { return wdN[i] ? v / wdN[i] : 0; });
+    const mx = Math.max.apply(null, avg), best = avg.indexOf(mx);
+    const NM = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'], SH = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+    const bars = avg.map(function (v, i) {
+        return '<div class="ms-day' + (i === best && mx > 0 ? ' top' : '') + '"><i style="height:' + (mx ? Math.max(4, Math.round(v / mx * 52)) : 3) + 'px"></i>' + SH[i] + '</div>';
+    }).join('');
+    const body = '<div class="ms-sec"><div class="ms-lab">Tỉ lệ ca (' + total + ' ca)</div><div class="ms-stackw"><div class="ms-stack">' + stack + '</div>' + sparks + '</div><div class="ms-leg">' + leg + '</div></div>' +
+        '<div class="ms-sec"><div class="ms-lab">Thứ lương cao nhất: <b style="color:#fdb515">' + NM[best] + '</b>, trung bình ' + formatVND(Math.round(mx / 1000) * 1000) + ' mỗi ngày (' + wdN[best] + ' ngày)</div><div class="ms-days">' + bars + '</div></div>' +
+        '<div class="ms-sec"><div class="ms-lab">Ca CLOSE kết thúc muộn nhất</div><div style="font-size:15px;font-weight:900;color:#fff">' +
+        (late ? '🚪 ' + late.end + ' <span style="font-size:12px;font-weight:700;color:#b4cdf2">ngày ' + late.date + ' · tổng ' + closeN + ' ca CLOSE</span>' : '<span style="font-size:12px;font-weight:700;color:#b4cdf2">Kỳ này chưa có ca CLOSE</span>') + '</div></div>';
+    if (collapsible) {
+        const sum = labs.map(function (x) { return withDoor(x) + (x === 'CLOSE' ? '✦' : '') + ' ' + cnt[x]; }).join(' · ') + (mx > 0 ? ' · ' + SH[best] + ' cao nhất' : '');
+        el.innerHTML = '<details class="ms-card"' + (msOpen ? ' open' : '') + ' ontoggle="msOpen=this.open"><summary class="ms-sum"><span class="ms-t">📊 Thống kê ca làm</span><span class="ms-s">' + sum + '</span><span class="ms-chev">⌄</span></summary>' + body + '</details>';
+    } else {
+        el.innerHTML = '<div class="ms-card"><div class="ms-t">📊 Thống kê ca làm · kỳ này</div>' + body + '</div>';
+    }
+}
+
+// ==========================================
+// 🏅 HUY HIỆU THÀNH TÍCH
+// ==========================================
+const BADGE_KEY = 'galaxy_cinema_badges_v1';
+const BADGES = [
+    { id: 'night', ic: '🦉', name: 'Cú đêm', desc: 'Làm 10 ca CLOSE trong kỳ', goal: 10, val: function (s) { return s.close; }, unit: 'ca' },
+    { id: 'hard', ic: '💪', name: 'Chăm chỉ', desc: 'Đủ 100 giờ trong kỳ lương', goal: 100, val: function (s) { return Math.round(s.hours * 10) / 10; }, unit: 'giờ' },
+    { id: 'gold', ic: '🌟', name: 'Ngày vàng', desc: 'Có ngày làm đủ 8,5 giờ', goal: 1, val: function (s) { return s.longDays; }, unit: 'ngày', showCount: true },
+    { id: 'fire', ic: '🔥', name: 'Giữ lửa', desc: '7 ngày đi làm liên tiếp trong kỳ', goal: 7, val: function (s) { return s.bestStreak; }, unit: 'ngày' },
+    { id: 'secret', ic: '✨', name: 'Bí mật', desc: '20 ngày liên tiếp trong kỳ', goal: 20, val: function (s) { return s.bestStreak; }, unit: 'ngày' }
+];
+
+// Huy hiệu tính theo kỳ lương hiện tại (26 → 25), sang kỳ mới tự về 0
+function badgePeriod() {
+    const r = getPayrollPeriodRange(new Date());
+    return { start: r.startDate, end: r.endDate, key: getPayrollPeriodKey(r.startDate, r.endDate) };
+}
+
+function badgeStats() {
+    const per = badgePeriod();
+    const st = { close: 0, longDays: 0, bestStreak: 0, hours: 0 };
+    let run = 0;
+    for (let d = new Date(per.start); d <= per.end; d.setDate(d.getDate() + 1)) {
+        const k = formatDateISO(d), rec = attendanceDB && attendanceDB[k];
+        if (!streakWorked(rec)) { run = 0; continue; }
+        run++;
+        if (run > st.bestStreak) st.bestStreak = run;
+        const c = calculateRecord(rec, k);
+        st.hours += c.totalHours;
+        if (c.totalHours >= 8.5) st.longDays++;
+        recSegments(rec).forEach(function (sg) { if (sg.label === 'CLOSE') st.close++; });
+    }
+    return st;
+}
+
+function badgeList() {
+    const st = badgeStats();
+    return BADGES.map(function (b) { const v = b.val(st); return { b: b, v: v, on: v >= b.goal }; });
+}
+
+function renderBadgeChip() {
+    const el = document.getElementById('badgeChip');
+    if (!el) return;
+    const l = badgeList(), n = l.filter(function (x) { return x.on; }).length;
+    el.innerHTML = '🏅 <b>' + n + '</b><small>/' + l.length + '</small>';
+}
+
+function openPayrollMenu() {
+    const old = document.getElementById('pmPop');
+    if (old) old.remove();
+    const box = document.createElement('div');
+    box.id = 'pmPop';
+    box.className = 'sk-pop';
+    box.style.setProperty('--fg', '#fdb515');
+    const go = function (fn) { return "document.getElementById('pmPop').remove();" + fn + "()"; };
+    box.innerHTML = '<div class="sk-glow"></div><div class="sk-card"><div class="sk-top">CÔNG CỤ KỲ LƯƠNG</div>' +
+        '<button type="button" class="pm-opt t1" onclick="' + go('openPastMonths') + '"><span class="ic">📚</span><span><b>Bổ sung lương</b><small>Nhập lương và giờ các tháng đã làm</small></span></button>' +
+        '<button type="button" class="pm-opt t2" onclick="' + go('openRangeCalc') + '"><span class="ic">📅</span><span><b>Tính lương theo khoảng ngày</b><small>Chọn từ ngày nào đến ngày nào</small></span></button>' +
+        '<button type="button" class="pm-opt t3" onclick="' + go('openWrapped') + '"><span class="ic">🎞️</span><span><b>Wrapped kỳ lương</b><small>Xem tổng kết như một đoạn phim ngắn</small></span></button>' +
+        '<button type="button" class="sk-btn" onclick="document.getElementById(\'pmPop\').remove()">Đóng</button></div>';
+    box.addEventListener('click', function (e) { if (e.target === box) box.remove(); });
+    document.body.appendChild(box);
+}
+
+function bdRange() {
+    const p = badgePeriod(), f = function (d) { return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); };
+    return f(p.start) + ' – ' + f(p.end);
+}
+
+function badgeShow() {
+    const old = document.getElementById('badgePop');
+    if (old) old.remove();
+    const l = badgeList(), n = l.filter(function (x) { return x.on; }).length;
+    const box = document.createElement('div');
+    box.id = 'badgePop';
+    box.className = 'sk-pop';
+    box.style.setProperty('--fg', '#fdb515');
+    box.innerHTML = '<div class="sk-glow"></div><div class="sk-card"><div class="sk-top">🏅 HUY HIỆU THÀNH TÍCH</div>' +
+        '<div class="sk-sub" style="margin-top:6px">Kỳ lương ' + bdRange() + ' · mở khoá <b>' + n + '/' + l.length + '</b><br><span style="font-size:11px;color:#9db7e3">Sang kỳ mới, huy hiệu tự về 0</span></div><div class="bd-grid">' +
+        l.map(function (x) {
+            const pct = Math.min(100, Math.round(x.v / x.b.goal * 100));
+            const prog = x.b.showCount ? (x.v > 0 ? 'Đã đạt ' + x.v + ' ' + x.b.unit : 'Chưa đạt') : (x.v + '/' + x.b.goal + ' ' + x.b.unit);
+            return '<div class="bd-item' + (x.on ? ' on' : '') + '"><span class="ic">' + x.b.ic + '</span><b>' + x.b.name + '</b><small>' + x.b.desc + '</small>' +
+                (x.b.showCount ? '' : '<div class="bd-bar"><i style="width:' + pct + '%"></i></div>') + '<small style="margin-top:4px;color:' + (x.on ? '#fdb515' : '#b4cdf2') + '">' + (x.on && !x.b.showCount ? 'Đã mở khoá' : prog) + '</small></div>';
+        }).join('') + '</div>' +
+        '<button type="button" class="sk-btn" onclick="document.getElementById(\'badgePop\').remove()">Đóng</button></div>';
+    box.addEventListener('click', function (e) { if (e.target === box) box.remove(); });
+    document.body.appendChild(box);
+}
+
+function badgeToast(text) {
+    const t = document.createElement('div');
+    t.className = 'bd-toast';
+    t.textContent = text;
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('on'); }); });
+    setTimeout(function () { t.classList.remove('on'); setTimeout(function () { t.remove(); }, 600); }, 4200);
+}
+
+function badgeCheck() {
+    renderBadgeChip();
+    const key = badgePeriod().key;
+    let store = null;
+    try { store = JSON.parse(localStorage.getItem(BADGE_KEY) || 'null'); } catch (e) {}
+    const on = badgeList().filter(function (x) { return x.on; }).map(function (x) { return x.b.id; });
+    if (!store || store.key !== key || !Array.isArray(store.seen)) {
+        // lần đầu hoặc sang kỳ mới: ghi nhận trạng thái hiện tại, không báo
+        try { localStorage.setItem(BADGE_KEY, JSON.stringify({ key: key, seen: on })); } catch (e) {}
+        return;
+    }
+    const fresh = on.filter(function (id) { return store.seen.indexOf(id) < 0; });
+    if (!fresh.length) return;
+    try { localStorage.setItem(BADGE_KEY, JSON.stringify({ key: key, seen: store.seen.concat(fresh) })); } catch (e) {}
+    fresh.forEach(function (id, i) {
+        const b = BADGES.filter(function (x) { return x.id === id; })[0];
+        setTimeout(function () { badgeToast('🏅 Huy hiệu mới: ' + b.ic + ' ' + b.name + '!'); }, i * 4800);
+    });
+}
+
 function streakAfterChange() {
     renderStreakChip();
     streakCheck(0);
+    badgeCheck();
 }
 
 window.addEventListener('load', function () {
     renderStreakChip();
-    setTimeout(function () { renderStreakChip(); streakCheck(0); }, 1800);
+    renderBadgeChip();
+    setTimeout(function () { renderStreakChip(); streakCheck(0); badgeCheck(); }, 1800);
 });
 
 // ==========================================
@@ -6535,6 +6769,8 @@ function renderMonthView() {
 
         weekCounter++;
     }
+
+    renderMonthStats(startDate, endDate);
 }
 
         function renderPayrollView() {
@@ -6636,6 +6872,7 @@ document.getElementById('payrollOtHours').innerText = totalOtHours.toFixed(1);
 document.getElementById('payrollRegPay').innerText = formatVND(totalRegPay);
 document.getElementById('payrollOtPay').innerText = formatVND(totalOtPay);
 payrollForecastData = FC;
+renderMonthStats(startDate, endDate, 'payrollStatsCard', true);
 // Hiển thị lại các khoản Lương khác đã lưu
 renderPayrollOtherIncome();
 }
@@ -7658,6 +7895,11 @@ var APP_VERSION = '2.3';
 var CHANGELOG = [
     { v: '2.3', date: '06/12/2026', items: [
         '💰 Từ ngày 01/01/2027 lương cơ bản tăng lên 28.000đ/giờ (giờ OT sau 22h là 36.400đ/giờ, ngày lễ OT cộng thêm 8.400đ/giờ). Các ngày trước 2027 vẫn tính theo 26.000đ/giờ nên lương cũ không bị đổi.',
+        '🧰 Kỳ Lương: 3 nút Bổ sung lương, Theo khoảng ngày, Wrapped gom vào một nút nhỏ có biểu tượng X cạnh tiêu đề Tổng kết, bấm vào rồi chọn.',
+        '🎨 Thống kê ca làm: CO vàng, US đỏ, CLOSE tím có sao lấp lánh bay; nằm ngay dưới Dự đoán cuối kỳ.',
+        '🧹 Kỳ Lương: Số ngày làm, Tổng giờ, Phân loại lương lên ngay dưới Tổng kết, ô Dự đoán cuối kỳ thu gọn, bấm mới mở.',
+        '🏅 Huy hiệu thành tích (Cú đêm, Chăm chỉ, Ngày vàng, Giữ lửa, Bí mật) tính theo từng kỳ lương, sang kỳ mới tự về 0: bấm ô 🏅 dưới ngày giờ ở đầu trang.',
+        '📊 Thống kê ca làm (ở Lịch Tháng và thu gọn ở Kỳ Lương): tỉ lệ CO, US, CLOSE, thứ lương cao nhất, ca CLOSE kết thúc muộn nhất.',
         '🔥 Chuỗi đi làm có mốc 20 ngày: từ ngày 20 trở đi mỗi ngày là một màu lửa Secret riêng (ngày 20 là Secret 1, ngày 21 là Secret 2, cứ thế tiếp), mỗi ngày mới có một lần bung màu.',
         '🖼️ Chữ Galaxy Cinema ở đầu trang đổi sang logo mới (nền trong, quầng sáng trắng mờ), có câu Xuyên màn ảnh, chạm thiên hà, căn giữa; biểu tượng X giữ nguyên.',
         '📈 Dự đoán lương cuối kỳ: tính theo lịch bạn đã đăng ký (ngày OFF không tính), ra khoảng tiền cuối kỳ, có nút +/− để thử làm thêm hay bớt ca.',
