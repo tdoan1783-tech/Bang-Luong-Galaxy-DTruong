@@ -5181,25 +5181,57 @@ function renderBadgeChip() {
 // ==========================================================
 // ✨ AI: hỏi đáp về lương + lời dẫn Wrapped (dùng khoá API của chính bạn, lưu trên máy)
 // ==========================================================
-const AI_KEY_STORE = 'galaxy_cinema_ai_key_v1';
+const AI_KEY_ANTHROPIC = 'galaxy_cinema_ai_key_v1';
+const AI_KEY_GEMINI = 'galaxy_cinema_ai_key_gemini_v1';
+const AI_PROV_KEY = 'galaxy_cinema_ai_provider_v1';
+const AI_MODEL_KEY = 'galaxy_cinema_ai_model_gemini_v1';
 const AI_MODEL = 'claude-haiku-5-5';
+const AI_MODEL_GEMINI_DEFAULT = 'gemini-flash-latest';
 
-function aiGetKey() { try { return localStorage.getItem(AI_KEY_STORE) || ''; } catch (e) { return ''; } }
-function aiSetKey(k) { try { if (k) localStorage.setItem(AI_KEY_STORE, k); else localStorage.removeItem(AI_KEY_STORE); } catch (e) {} }
+function aiLS(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function aiLSset(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+function aiProvider() {
+    const p = aiLS(AI_PROV_KEY);
+    if (p === 'gemini' || p === 'anthropic') return p;
+    return aiLS(AI_KEY_ANTHROPIC) && !aiLS(AI_KEY_GEMINI) ? 'anthropic' : 'gemini';
+}
+function aiGetKey() { return aiProvider() === 'gemini' ? aiLS(AI_KEY_GEMINI) : aiLS(AI_KEY_ANTHROPIC); }
+function aiSetKey(k) { aiLSset(aiProvider() === 'gemini' ? AI_KEY_GEMINI : AI_KEY_ANTHROPIC, k); }
+function aiGeminiModel() { return aiLS(AI_MODEL_KEY) || AI_MODEL_GEMINI_DEFAULT; }
 
 async function aiCall(system, messages, maxTokens) {
     const key = aiGetKey();
     if (!key) throw new Error('NO_KEY');
+    const prov = aiProvider();
     const ctl = new AbortController();
-    const to = setTimeout(function () { ctl.abort(); }, 40000);
+    const to = setTimeout(function () { ctl.abort(); }, 45000);
     try {
+        if (prov === 'gemini') {
+            const body = {
+                systemInstruction: { parts: [{ text: system }] },
+                contents: messages.map(function (m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; }),
+                generationConfig: { maxOutputTokens: Math.max(1500, (maxTokens || 700) * 3), temperature: 0.7 }
+            };
+            const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(aiGeminiModel()) + ':generateContent', {
+                method: 'POST', signal: ctl.signal,
+                headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+                body: JSON.stringify(body)
+            });
+            const j = await r.json().catch(function () { return {}; });
+            if (!r.ok) {
+                const e = new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+                e.status = r.status; e.provider = 'gemini';
+                throw e;
+            }
+            const c = (j.candidates || [])[0];
+            const text = c && c.content && c.content.parts ? c.content.parts.map(function (p) { return p.text || ''; }).join('').trim() : '';
+            if (!text) throw new Error(j.promptFeedback && j.promptFeedback.blockReason ? 'BLOCKED' : 'EMPTY');
+            return text;
+        }
         const r = await fetch('https://api.anthropic.com/v1/messages', {
-            method: 'POST',
-            signal: ctl.signal,
+            method: 'POST', signal: ctl.signal,
             headers: {
-                'content-type': 'application/json',
-                'x-api-key': key,
-                'anthropic-version': '2023-06-01',
+                'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01',
                 'anthropic-dangerous-direct-browser-access': 'true'
             },
             body: JSON.stringify({ model: AI_MODEL, max_tokens: maxTokens || 700, system: system, messages: messages })
@@ -5207,7 +5239,7 @@ async function aiCall(system, messages, maxTokens) {
         const j = await r.json().catch(function () { return {}; });
         if (!r.ok) {
             const e = new Error((j.error && j.error.message) || ('HTTP ' + r.status));
-            e.status = r.status;
+            e.status = r.status; e.provider = 'anthropic';
             throw e;
         }
         return (j.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('\n').trim();
@@ -5216,13 +5248,19 @@ async function aiCall(system, messages, maxTokens) {
 
 function aiErrText(e) {
     if (!e) return 'Có lỗi xảy ra.';
-    if (e.message === 'NO_KEY') return 'Chưa có khoá AI.';
-    if (e.status === 401) return 'Khoá AI không đúng hoặc đã bị thu hồi. Bấm 🔑 để nhập lại.';
-    if (e.status === 429) return 'Đang hỏi dồn dập quá, đợi một chút rồi hỏi lại nhé.';
-    if (e.status === 400 && /credit|balance/i.test(e.message || '')) return 'Tài khoản AI đã hết số dư. Hãy nạp thêm credit ở console.anthropic.com.';
+    const msg = e.message || '';
+    if (msg === 'NO_KEY') return 'Chưa có khoá AI.';
+    if (msg === 'EMPTY') return 'AI chưa trả lời được, bạn hỏi lại giúp mình nhé.';
+    if (msg === 'BLOCKED') return 'AI từ chối trả lời câu này, bạn thử hỏi cách khác nhé.';
     if (e.name === 'AbortError') return 'AI trả lời quá lâu, bạn thử lại nhé.';
     if (e instanceof TypeError) return 'Không kết nối được tới AI. Kiểm tra mạng, hoặc trình duyệt đang chặn kết nối.';
-    return 'AI báo lỗi: ' + (e.message || '');
+    if (e.status === 401 || (e.status === 400 && /api key|api_key/i.test(msg))) return 'Khoá AI không đúng hoặc đã bị thu hồi. Bấm 🔑 để nhập lại.';
+    if (e.status === 403) return 'Khoá AI không có quyền dùng (sai khoá, hoặc dự án bị từ chối). Bấm 🔑 để kiểm tra.';
+    if (e.status === 404 && e.provider === 'gemini') return 'Mô hình "' + aiGeminiModel() + '" không có cho khoá này. Bấm 🔑, mục Mô hình, đổi sang tên khác đang có trong AI Studio (ví dụ gemini-flash-latest hoặc gemini-3.8-flash).';
+    if (e.status === 429) return 'Đã chạm giới hạn lượt hỏi (theo phút hoặc theo ngày), đợi một lúc rồi hỏi lại nhé.';
+    if (e.status === 500 || e.status === 503 || e.status === 529) return 'Máy chủ AI đang quá tải, bạn thử lại sau ít phút.';
+    if (e.status === 400 && /credit|balance/i.test(msg)) return 'Tài khoản AI đã hết số dư.';
+    return 'AI báo lỗi: ' + msg;
 }
 
 // ---------- Gói dữ liệu của bạn gửi kèm câu hỏi ----------
@@ -5320,25 +5358,44 @@ function aiChatClose() {
 function aiShowKey() {
     const pane = document.getElementById('aiKeyPane');
     if (!pane) return;
-    const has = !!aiGetKey();
+    const prov = aiProvider(), g = prov === 'gemini', has = !!aiGetKey();
     pane.style.display = 'block';
     document.getElementById('aiBody').style.display = 'none';
     document.getElementById('aiBar').style.display = 'none';
     pane.innerHTML = '<div class="ai-card"><div style="font-size:15px;font-weight:900;color:#fdb515">🔑 Khoá AI của bạn</div>' +
-        '<p>Để hỏi AI, app cần một khoá API của Anthropic (tạo ở <b>console.anthropic.com</b>, mục API Keys). Khoá chỉ lưu trên máy này. Mỗi câu hỏi tốn rất ít tiền, thường chưa tới vài trăm đồng.</p>' +
-        '<p>Khi bạn hỏi, dữ liệu chấm công và lương của kỳ này sẽ được gửi tới Anthropic để AI trả lời. Đừng chia sẻ file này cho người khác sau khi đã nhập khoá.</p>' +
-        '<input id="aiKeyIn" type="password" placeholder="sk-ant-..." autocomplete="off" value="' + (has ? '••••••••••••' : '') + '">' +
+        '<div class="theme-seg" style="margin-top:12px"><button type="button" class="' + (g ? 'on' : '') + '" onclick="aiPickProv(\'gemini\')">Gemini<small>có bản miễn phí</small></button>' +
+        '<button type="button" class="' + (g ? '' : 'on') + '" onclick="aiPickProv(\'anthropic\')">Claude<small>trả phí</small></button></div>' +
+        (g
+            ? '<p>Tạo khoá miễn phí tại <b>aistudio.google.com</b> (đăng nhập Google, bấm <b>Get API key</b>) rồi dán vào đây. Gói miễn phí có giới hạn số câu hỏi mỗi phút và mỗi ngày, dùng cho app này là đủ.</p>' +
+              '<p>Khi bạn hỏi, dữ liệu chấm công và lương của kỳ này sẽ được gửi tới Google để AI trả lời. Với gói miễn phí, Google có thể dùng nội dung gửi lên để cải thiện sản phẩm của họ.</p>'
+            : '<p>Tạo khoá tại <b>console.anthropic.com</b> (mục API Keys). Mỗi câu hỏi tốn rất ít tiền. Khi bạn hỏi, dữ liệu chấm công và lương của kỳ này sẽ được gửi tới Anthropic để AI trả lời.</p>') +
+        '<p>Khoá chỉ lưu trên máy này. Đừng chia sẻ máy hay bản sao dữ liệu cho người khác sau khi đã nhập khoá.</p>' +
+        '<input id="aiKeyIn" type="password" placeholder="' + (g ? 'AIza... hoặc AQ....' : 'sk-ant-...') + '" autocomplete="off" value="' + (has ? '••••••••••••' : '') + '">' +
+        (g ? '<label style="display:block;margin-top:12px;font-size:11px;font-weight:900;color:#fdb515;text-transform:uppercase">Mô hình (nâng cao)</label>' +
+             '<input id="aiModelIn" type="text" autocomplete="off" autocapitalize="off" value="' + aiGeminiModel() + '" style="margin-top:6px">' : '') +
         '<div id="aiKeyErr" class="ai-err"></div>' +
         '<div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="ai-btn" onclick="aiSaveKey()">Lưu khoá</button>' +
         (has ? '<button type="button" class="ai-btn ghost" onclick="aiRemoveKey()">Xoá khoá</button>' : '') +
         (has ? '<button type="button" class="ai-btn ghost" onclick="aiRender()">Quay lại</button>' : '') + '</div></div>';
 }
 
+function aiPickProv(p) {
+    aiLSset(AI_PROV_KEY, p);
+    AIC.msgs = [];
+    aiShowKey();
+}
+
 function aiSaveKey() {
     const v = document.getElementById('aiKeyIn').value.trim();
     const err = document.getElementById('aiKeyErr');
+    const g = aiProvider() === 'gemini';
+    const mi = document.getElementById('aiModelIn');
+    if (g && mi) aiLSset(AI_MODEL_KEY, mi.value.trim() === AI_MODEL_GEMINI_DEFAULT ? '' : mi.value.trim());
     if (/^•+$/.test(v)) { aiRender(); return; }
-    if (!/^sk-ant-/.test(v) || v.length < 20) { err.textContent = 'Khoá phải bắt đầu bằng sk-ant-. Kiểm tra lại nhé.'; return; }
+    if (g ? (v.length < 20 || /\s/.test(v)) : (!/^sk-ant-/.test(v) || v.length < 20)) {
+        err.textContent = g ? 'Khoá Gemini nghe chưa đúng (dài ít nhất 20 ký tự, không có khoảng trắng). Kiểm tra lại nhé.' : 'Khoá Claude phải bắt đầu bằng sk-ant-. Kiểm tra lại nhé.';
+        return;
+    }
     aiSetKey(v);
     aiRender();
 }
@@ -8119,8 +8176,11 @@ function submitWelcomeName() {
    Mỗi lần cập nhật app: (1) đổi APP_VERSION, (2) thêm 1 mục LÊN ĐẦU danh sách CHANGELOG.
    Lần đầu mở app sau khi cập nhật sẽ tự hiện popup liệt kê các mục mới.
    ========================================================== */
-var APP_VERSION = '3.1';
+var APP_VERSION = '3.2';
 var CHANGELOG = [
+    { v: '3.2', date: '10/12/2026', items: [
+        '🔑 Hỏi AI và lời dẫn Wrapped giờ dùng được khoá Gemini của Google (có bản miễn phí, lấy ở aistudio.google.com). Vẫn dùng được khoá Claude. Đổi ở nút 🔑 trong khung Hỏi AI.'
+    ] },
     { v: '3.1', date: '10/12/2026', items: [
         '✨ Giao diện iOS 26 Liquid Glass (thử nghiệm): nền màu chuyển động, thẻ kính mờ có viền sáng, thanh tab nổi ở đáy màn hình. Không ưng thì vào Cài đặt (⚙️), mục Giao diện, chọn Cổ điển để về bản cũ ngay.'
     ] },
