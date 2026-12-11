@@ -424,31 +424,6 @@ img[alt="Galaxy Cinema GO!"]{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0
 /* ===== LƯƠNG THÁNG CŨ ===== */
 .past-note{font-size:12px;font-weight:800;color:#ffe9a8;text-align:center}
 .past-note:empty{display:none}
-/* ===== ✨ Hỏi AI ===== */
-.ai-chat{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;background:linear-gradient(180deg,#071a40,#04112e);color:#e6efff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.ai-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px;color:#fdb515}
-.ai-head span{display:flex;gap:8px}
-.ai-head button{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:900}
-.ai-body{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
-.ai-hello{font-size:13.5px;line-height:1.5;color:#cfe0ff}
-.ai-chips{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.ai-chips button{text-align:left;padding:10px 14px;border-radius:14px;border:1px solid rgba(253,181,21,.55);background:rgba(253,181,21,.1);color:#ffe7ad;font-size:13px;font-weight:800}
-.ai-m{max-width:88%;margin:8px 0;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.5;word-wrap:break-word}
-.ai-m.user{margin-left:auto;background:linear-gradient(135deg,#f58020,#fdb515);color:#071a40;font-weight:800;border-bottom-right-radius:4px}
-.ai-m.ai{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-bottom-left-radius:4px}
-.ai-dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#fdb515;animation:aiDot 1s infinite}
-.ai-dots i:nth-child(2){animation-delay:.15s}.ai-dots i:nth-child(3){animation-delay:.3s}
-@keyframes aiDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
-.ai-bar{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.12);background:rgba(3,14,40,.9)}
-.ai-bar input{flex:1;min-width:0;padding:11px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:16px}
-.ai-bar button{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f58020,#fdb515);color:#071a40;font-size:17px;font-weight:900}
-.ai-keypane{flex:1;overflow-y:auto;padding:16px;display:none}
-.ai-card{padding:16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
-.ai-card p{margin-top:10px;font-size:13px;line-height:1.55;color:#cfe0ff}
-.ai-card input{width:100%;margin-top:12px;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:rgba(3,14,40,.6);color:#fff;font-size:16px}
-.ai-err{min-height:16px;margin-top:6px;font-size:12px;font-weight:800;color:#ff9a9a}
-.ai-btn{flex:1;padding:11px;border-radius:12px;font-weight:900;font-size:14px;background:linear-gradient(135deg,#f58020,#fdb515);color:#071a40}
-.ai-btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
 /* ===== 🎞️ Wrapped kiểu máy chiếu ===== */
 #wrappedOverlay .wr-fx{position:absolute;inset:0;pointer-events:none;z-index:3}
 .wr-vig{background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.58) 100%)}
@@ -551,14 +526,68 @@ html.ios26 [class*="from-galaxy-orange"],html.ios26 .sk-btn,html.ios26 .ai-btn:n
 html.ios26 button{-webkit-tap-highlight-color:transparent}
 html.ios26 button:active{transform:scale(.965);transition:transform .12s}
 html.ios26 .bd-item,html.ios26 .rn2-row,html.ios26 .ms-sec .ms-stack{background:rgba(255,255,255,.08)}
-html.ios26 .ai-chat{background:linear-gradient(180deg,rgba(6,18,46,.88),rgba(4,10,30,.94));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
-html.ios26 .ai-m.ai{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
-html.ios26 .ai-bar{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
 @media (prefers-reduced-transparency:reduce){
   html.ios26 [class*="bg-slate-9"]:not(.fixed),html.ios26 .rounded-3xl,html.ios26 .fc-box,html.ios26 .ms-card,html.ios26 #tabBarWrap>div{background:rgba(14,30,76,.94)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media (prefers-reduced-motion:reduce){html.ios26 body::before{animation:none}}
 
+/* ===== 🧾 Phiếu lương ===== */
+.ps-modal{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;background:#f58220;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Plus Jakarta Sans",system-ui,sans-serif}
+.ps-head{flex:none;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 22px;color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px}
+.ps-head button{color:#fff;font-size:26px;font-weight:700;line-height:1;padding:0 6px 0 0}
+.ps-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#eeeeee;border-radius:26px 26px 0 0;padding:14px 12px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.ps-sel{display:flex;gap:12px}
+.ps-sel select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;padding:18px 12px;text-align:center;text-align-last:center;border-radius:16px;border:0;background:#fff;color:#111;font-size:19px;font-weight:800}
+.ps-card{background:#fff;border-radius:16px;padding:14px 16px;margin-top:12px}
+.ps-h{color:#16a34a;font-size:17px;font-weight:800;margin-bottom:6px;line-height:1.35}
+.ps-r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;font-size:15.5px;line-height:1.3;color:#111}
+.ps-r.b{font-weight:800}
+.ps-v{color:#f58220;font-weight:600;white-space:nowrap;text-align:right}
+.ps-in{width:118px;flex:none;text-align:right;padding:7px 9px;border-radius:9px;border:1px solid #e6e6e6;background:#fafafa;color:#f58220;font-size:15.5px;font-weight:700}
+.ps-card textarea{width:100%;min-height:74px;margin-top:6px;padding:10px 12px;border-radius:12px;border:1px solid #e6e6e6;background:#fafafa;color:#111;font-size:15px;resize:vertical}
+.ps-net{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ps-net .ps-v{font-size:19px;font-weight:800}
+.ps-btn{display:block;width:100%;margin-top:12px;padding:13px;border-radius:14px;background:#f58220;color:#fff;font-size:15px;font-weight:800;text-align:center}
+.ps-btn.ghost{background:#fff;color:#f58220;border:1.5px solid #f58220}
+.ps-note{margin-top:6px;font-size:12px;line-height:1.5;color:#777}
+html.ios26 #psModal input,html.ios26 #psModal select,html.ios26 #psModal textarea{background:#fafafa!important;color:#f58220!important;border:1px solid #e6e6e6!important;border-radius:9px!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.ios26 #psModal select{color:#111!important;background:#fff!important;border:0!important;border-radius:16px!important}
+html.ios26 #psModal textarea{color:#111!important}
+
+/* ===== 📋 Nhập lịch ca ===== */
+.rs-modal{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;background:linear-gradient(180deg,#0b2260,#050f2c);color:#e6efff;padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}
+.rs-top{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
+.rs-top b{font-size:18px;font-weight:800;color:#fff}
+.rs-top button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:800}
+.rs-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 24px;box-sizing:border-box}
+.rs-card{padding:14px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-sizing:border-box;margin-bottom:12px}
+.rs-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:900;letter-spacing:.06em;color:#fdb515;text-transform:uppercase;margin-bottom:8px}
+.rs-lab button{font-size:11.5px;font-weight:800;letter-spacing:0;text-transform:none;color:#cfe0ff;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.12)}
+.rs-ta{display:block;width:100%;box-sizing:border-box;min-height:78px;max-height:150px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(3,14,40,.55);color:#fff;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;resize:none}
+.rs-hint{margin-top:8px;font-size:11.5px;line-height:1.5;color:#9db7e3}
+.rs-line{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+.rs-line+.rs-line{margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)}
+.rs-line>span{font-size:14px;font-weight:700;color:#fff}
+.rs-date{flex:none;max-width:58%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(3,14,40,.55);color:#fff;font-size:15px;font-weight:800;text-align:center}
+.rs-sw{flex:none;position:relative;width:48px;height:28px;border-radius:99px;background:rgba(255,255,255,.22);transition:background .2s}
+.rs-sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35);transition:transform .2s}
+.rs-sw.on{background:#fdb515}
+.rs-sw.on i{transform:translateX(20px)}
+.rs-row{display:flex;align-items:center;gap:8px;padding:7px 10px;margin-top:5px;border-radius:11px;background:rgba(255,255,255,.07);border-left:3px solid var(--c,#9db7e3);font-size:12.5px;color:#e6efff}
+.rs-row .d{flex:none;min-width:66px;font-weight:900;color:#fff}
+.rs-row .t{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#cfe0ff}
+.rs-row .h{margin-left:auto;font-weight:800;white-space:nowrap;color:#fff}
+.rs-row.off{--c:#4a5b85;background:rgba(255,255,255,.04);color:#8fa3cc}
+.rs-row.skip{opacity:.45}
+.rs-tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:10.5px;font-weight:900;border:1px solid currentColor;white-space:nowrap}
+.rs-msg{margin:3px 0 0 4px;font-size:11.5px;line-height:1.4;color:#ffd37a}
+.rs-sum{margin-bottom:6px;font-size:12.5px;font-weight:800;color:#fff}
+.rs-foot{flex:none;display:flex;gap:10px;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px);background:rgba(4,12,34,.92);border-top:1px solid rgba(255,255,255,.14)}
+.rs-go{flex:1;padding:14px;border-radius:14px;background:linear-gradient(135deg,#f58020,#fdb515);color:#071a40;font-size:15px;font-weight:900}
+.rs-go:disabled{background:rgba(255,255,255,.14);color:#8fa3cc}
+.rs-cancel{flex:none;padding:14px 18px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);color:#fff;font-size:14px;font-weight:800}
+html.ios26 .rs-modal{background:linear-gradient(180deg,rgba(11,34,96,.97),rgba(5,15,44,.98))}
+html.ios26 .rs-modal textarea,html.ios26 .rs-modal input{box-sizing:border-box}
 .rn2-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:7px 10px;margin-top:6px;border-radius:10px;background:rgba(3,14,40,.5);color:#fff}
 .rn2-row b{font-family:ui-monospace,monospace}
 .rn2-row i{font-style:normal;color:#9db7e3;text-decoration:line-through;margin-right:6px;font-size:12px}
@@ -1170,12 +1199,12 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
     </div>
 
    <div class="flex items-center gap-2">
-<!-- NÚT HỎI AI -->
+<!-- NÚT DÁN LỊCH CA -->
 <button
-    onclick="openAiChat()"
+    onclick="openRoster()"
     class="p-2.5 bg-slate-950/80 hover:bg-slate-950 text-amber-300 hover:text-white rounded-2xl transition border border-amber-400/40 shadow-md flex items-center justify-center"
-    title="Hỏi AI về lương">
-    <span class="text-lg leading-none">✨</span>
+    title="Dán lịch ca quản lý gửi">
+    <span class="text-lg leading-none">📋</span>
 </button>
 <!-- NÚT ÔN BÀI -->
 <button
@@ -5179,279 +5208,8 @@ function renderBadgeChip() {
 }
 
 // ==========================================================
-// ✨ AI: hỏi đáp về lương + lời dẫn Wrapped (dùng khoá API của chính bạn, lưu trên máy)
-// ==========================================================
-const AI_KEY_ANTHROPIC = 'galaxy_cinema_ai_key_v1';
-const AI_KEY_GEMINI = 'galaxy_cinema_ai_key_gemini_v1';
-const AI_PROV_KEY = 'galaxy_cinema_ai_provider_v1';
-const AI_MODEL_KEY = 'galaxy_cinema_ai_model_gemini_v1';
-const AI_MODEL = 'claude-haiku-5-5';
-const AI_MODEL_GEMINI_DEFAULT = 'gemini-flash-latest';
-
-function aiLS(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
-function aiLSset(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
-function aiProvider() {
-    const p = aiLS(AI_PROV_KEY);
-    if (p === 'gemini' || p === 'anthropic') return p;
-    return aiLS(AI_KEY_ANTHROPIC) && !aiLS(AI_KEY_GEMINI) ? 'anthropic' : 'gemini';
-}
-function aiGetKey() { return aiProvider() === 'gemini' ? aiLS(AI_KEY_GEMINI) : aiLS(AI_KEY_ANTHROPIC); }
-function aiSetKey(k) { aiLSset(aiProvider() === 'gemini' ? AI_KEY_GEMINI : AI_KEY_ANTHROPIC, k); }
-function aiGeminiModel() { return aiLS(AI_MODEL_KEY) || AI_MODEL_GEMINI_DEFAULT; }
-
-async function aiCall(system, messages, maxTokens) {
-    const key = aiGetKey();
-    if (!key) throw new Error('NO_KEY');
-    const prov = aiProvider();
-    const ctl = new AbortController();
-    const to = setTimeout(function () { ctl.abort(); }, 45000);
-    try {
-        if (prov === 'gemini') {
-            const body = {
-                systemInstruction: { parts: [{ text: system }] },
-                contents: messages.map(function (m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; }),
-                generationConfig: { maxOutputTokens: Math.max(1500, (maxTokens || 700) * 3), temperature: 0.7 }
-            };
-            const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(aiGeminiModel()) + ':generateContent', {
-                method: 'POST', signal: ctl.signal,
-                headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-                body: JSON.stringify(body)
-            });
-            const j = await r.json().catch(function () { return {}; });
-            if (!r.ok) {
-                const e = new Error((j.error && j.error.message) || ('HTTP ' + r.status));
-                e.status = r.status; e.provider = 'gemini';
-                throw e;
-            }
-            const c = (j.candidates || [])[0];
-            const text = c && c.content && c.content.parts ? c.content.parts.map(function (p) { return p.text || ''; }).join('').trim() : '';
-            if (!text) throw new Error(j.promptFeedback && j.promptFeedback.blockReason ? 'BLOCKED' : 'EMPTY');
-            return text;
-        }
-        const r = await fetch('https://api.anthropic.com/v1/messages', {
-            method: 'POST', signal: ctl.signal,
-            headers: {
-                'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01',
-                'anthropic-dangerous-direct-browser-access': 'true'
-            },
-            body: JSON.stringify({ model: AI_MODEL, max_tokens: maxTokens || 700, system: system, messages: messages })
-        });
-        const j = await r.json().catch(function () { return {}; });
-        if (!r.ok) {
-            const e = new Error((j.error && j.error.message) || ('HTTP ' + r.status));
-            e.status = r.status; e.provider = 'anthropic';
-            throw e;
-        }
-        return (j.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('\n').trim();
-    } finally { clearTimeout(to); }
-}
-
-function aiErrText(e) {
-    if (!e) return 'Có lỗi xảy ra.';
-    const msg = e.message || '';
-    if (msg === 'NO_KEY') return 'Chưa có khoá AI.';
-    if (msg === 'EMPTY') return 'AI chưa trả lời được, bạn hỏi lại giúp mình nhé.';
-    if (msg === 'BLOCKED') return 'AI từ chối trả lời câu này, bạn thử hỏi cách khác nhé.';
-    if (e.name === 'AbortError') return 'AI trả lời quá lâu, bạn thử lại nhé.';
-    if (e instanceof TypeError) return 'Không kết nối được tới AI. Kiểm tra mạng, hoặc trình duyệt đang chặn kết nối.';
-    if (e.status === 401 || (e.status === 400 && /api key|api_key/i.test(msg))) return 'Khoá AI không đúng hoặc đã bị thu hồi. Bấm 🔑 để nhập lại.';
-    if (e.status === 403) return 'Khoá AI không có quyền dùng (sai khoá, hoặc dự án bị từ chối). Bấm 🔑 để kiểm tra.';
-    if (e.status === 404 && e.provider === 'gemini') return 'Mô hình "' + aiGeminiModel() + '" không có cho khoá này. Bấm 🔑, mục Mô hình, đổi sang tên khác đang có trong AI Studio (ví dụ gemini-flash-latest hoặc gemini-3.8-flash).';
-    if (e.status === 429) return 'Đã chạm giới hạn lượt hỏi (theo phút hoặc theo ngày), đợi một lúc rồi hỏi lại nhé.';
-    if (e.status === 500 || e.status === 503 || e.status === 529) return 'Máy chủ AI đang quá tải, bạn thử lại sau ít phút.';
-    if (e.status === 400 && /credit|balance/i.test(msg)) return 'Tài khoản AI đã hết số dư.';
-    return 'AI báo lỗi: ' + msg;
-}
-
-// ---------- Gói dữ liệu của bạn gửi kèm câu hỏi ----------
-function aiBuildContext() {
-    const f = function (n) { return Math.round(n).toLocaleString('vi-VN') + ' ₫'; };
-    const DOWS = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-    const today = pdMid(new Date()), todayIso = formatDateISO(today);
-    const per = getPayrollPeriodRange(today);
-    const lines = [];
-    let donePay = 0, doneHours = 0, doneDays = 0, doneOt = 0, regPay = 0, regDays = 0, regHours = 0, unreg = 0, offDays = 0;
-    for (let d = new Date(per.startDate); d <= per.endDate; d.setDate(d.getDate() + 1)) {
-        const k = formatDateISO(d), rec = attendanceDB[k], dw = DOWS[d.getDay()];
-        if (!rec) { if (d > today) unreg++; continue; }
-        if (!streakWorked(rec)) { offDays++; lines.push(k + ' ' + dw + ': OFF'); continue; }
-        const c = calculateRecord(rec, k);
-        const segs = recSegments(rec).map(function (sg) { return sg.label + ' ' + sg.start + '-' + sg.end; }).join(' + ');
-        const future = d > today;
-        lines.push(k + ' ' + dw + ': ' + segs + (rec.holiday ? ' (ngày lễ x4)' : '') + ', ' + c.totalHours.toFixed(1) + 'h, ' + f(c.totalPay) + (future ? ' [đã đăng ký, chưa làm]' : ''));
-        if (future) { regPay += c.totalPay; regDays++; regHours += c.totalHours; }
-        else { donePay += c.totalPay; doneHours += c.totalHours; doneDays++; doneOt += c.otHours || 0; }
-    }
-    const other = getPayrollOtherIncomeTotal(per.startDate, per.endDate) || 0;
-    const g = loadGoal();
-    const goal = g && g.amount ? g.amount : 0;
-    // tuần làm việc Thứ 6 → Thứ 5 chứa hôm nay
-    const wk = getWorkWeekRange(today);
-    let wkH = 0, wkPay = 0, wkDays = 0;
-    for (let d = new Date(wk.startFriday); d <= wk.endThursday; d.setDate(d.getDate() + 1)) {
-        const rec = attendanceDB[formatDateISO(d)];
-        if (!streakWorked(rec)) continue;
-        const c = calculateRecord(rec, formatDateISO(d));
-        wkH += c.totalHours; wkPay += c.totalPay; wkDays++;
-    }
-    let prev = [];
-    try {
-        prev = getLast4PayrollPeriods().map(function (p) {
-            return '- ' + pdFmt(p.startDate) + ' → ' + pdFmt(p.endDate) + ': ' + p.workDays + ' ngày, ' + (Math.round(p.totalHours * 10) / 10) + 'h, ' + f(p.totalPay);
-        });
-    } catch (e) {}
-    const total = donePay + regPay + other;
-    const avgShift = doneDays ? donePay / doneDays : 0, avgH = doneDays ? doneHours / doneDays : 0;
-    return [
-        'Hôm nay: ' + todayIso + ' (' + DOWS[today.getDay()] + ').',
-        'Kỳ lương hiện tại: ' + pdFmt(per.startDate) + ' → ' + pdFmt(per.endDate) + '.',
-        'Đã làm xong (tới hết hôm nay): ' + doneDays + ' ca, ' + doneHours.toFixed(1) + ' giờ (trong đó OT ' + doneOt.toFixed(1) + ' giờ), ' + f(donePay) + '.',
-        'Đã đăng ký phía trước: ' + regDays + ' ca, ' + regHours.toFixed(1) + ' giờ, ' + f(regPay) + '.',
-        'Ngày chưa đăng ký còn lại: ' + unreg + '. Ngày OFF đã ghi: ' + offDays + '.',
-        'Lương khác (ngoài lương Galaxy): ' + f(other) + '.',
-        'Tổng kỳ này nếu làm đủ các ca đã đăng ký: ' + f(total) + '.',
-        'Trung bình mỗi ca đã làm: ' + f(avgShift) + ' (khoảng ' + avgH.toFixed(1) + ' giờ/ca).',
-        'Mục tiêu kỳ lương: ' + (goal ? f(goal) + (total >= goal ? ' (đã đạt nếu làm đủ ca đã đăng ký)' : ', còn thiếu ' + f(goal - total) + ' so với tổng trên') : 'chưa đặt') + '.',
-        'Tuần làm việc hiện tại (' + pdFmt(wk.startFriday) + ' → ' + pdFmt(wk.endThursday) + ', Thứ 6 tới Thứ 5): ' + wkDays + ' ca, ' + wkH.toFixed(1) + ' giờ, ' + f(wkPay) + '.',
-        'Các kỳ gần đây:', prev.join('\n'),
-        'Chi tiết từng ngày kỳ này:', lines.join('\n') || '(chưa có ca nào)'
-    ].join('\n');
-}
-
-function aiSystemPrompt() {
-    const b = baseRateFor(formatDateISO(new Date()));
-    return 'Bạn là trợ lý lương trong app chấm công của một nhân viên rạp chiếu phim Galaxy Cinema. ' +
-        'Trả lời bằng tiếng Việt, ngắn gọn (tối đa khoảng 6 câu), thân thiện, xưng "mình", gọi người dùng là "bạn". ' +
-        'Chỉ dùng số liệu trong phần DỮ LIỆU, không bịa. Nếu phải tính toán thì tính cẩn thận và nói rõ phép tính ngắn gọn. Thiếu dữ liệu thì nói thẳng. ' +
-        'Không dùng bảng hay tiêu đề markdown; có thể dùng gạch đầu dòng "- " ngắn và **in đậm** cho con số quan trọng. Tiền ghi dạng 1.234.000 ₫.\n' +
-        'Quy tắc lương của app: lương cơ bản hiện tại ' + b.toLocaleString('vi-VN') + ' ₫/giờ (từ 01/01/2027 là 28.000 ₫/giờ, trước đó 26.000 ₫/giờ); giờ làm sau 22h tính OT bằng ' + (b * 1.3).toLocaleString('vi-VN') + ' ₫/giờ (+30%); ngày lễ nhân 4 lương cơ bản, OT ngày lễ chỉ cộng thêm 30% lương cơ bản. ' +
-        'Ca CLOSE là ca US kết thúc từ 00:00 trở đi. Kỳ lương tính từ ngày 26 đến ngày 25 (có thể chốt sớm hơn nếu người dùng chỉnh).\n\n' +
-        'DỮ LIỆU:\n' + aiBuildContext();
-}
-
-// ---------- Khung chat ----------
-const AIC = { msgs: [], busy: false };
-
-function openAiChat() {
-    const old = document.getElementById('aiChat');
-    if (old) old.remove();
-    const box = document.createElement('div');
-    box.id = 'aiChat';
-    box.className = 'ai-chat';
-    box.innerHTML =
-        '<div class="ai-head"><b>✨ Hỏi AI về lương</b><span><button type="button" onclick="aiShowKey()" aria-label="Khoá AI">🔑</button><button type="button" onclick="aiChatClose()" aria-label="Đóng">✕</button></span></div>' +
-        '<div id="aiKeyPane" class="ai-keypane"></div>' +
-        '<div id="aiBody" class="ai-body"></div>' +
-        '<div id="aiBar" class="ai-bar"><input id="aiIn" type="text" placeholder="Hỏi về giờ làm, lương, mục tiêu..." autocomplete="off" enterkeyhint="send"><button type="button" onclick="aiSend()" aria-label="Gửi">➤</button></div>';
-    document.body.appendChild(box);
-    document.body.style.overflow = 'hidden';
-    document.getElementById('aiIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') aiSend(); });
-    if (aiGetKey()) aiRender(); else aiShowKey();
-}
-
-function aiChatClose() {
-    const b = document.getElementById('aiChat');
-    if (b) b.remove();
-    document.body.style.overflow = '';
-}
-
-function aiShowKey() {
-    const pane = document.getElementById('aiKeyPane');
-    if (!pane) return;
-    const prov = aiProvider(), g = prov === 'gemini', has = !!aiGetKey();
-    pane.style.display = 'block';
-    document.getElementById('aiBody').style.display = 'none';
-    document.getElementById('aiBar').style.display = 'none';
-    pane.innerHTML = '<div class="ai-card"><div style="font-size:15px;font-weight:900;color:#fdb515">🔑 Khoá AI của bạn</div>' +
-        '<div class="theme-seg" style="margin-top:12px"><button type="button" class="' + (g ? 'on' : '') + '" onclick="aiPickProv(\'gemini\')">Gemini<small>có bản miễn phí</small></button>' +
-        '<button type="button" class="' + (g ? '' : 'on') + '" onclick="aiPickProv(\'anthropic\')">Claude<small>trả phí</small></button></div>' +
-        (g
-            ? '<p>Tạo khoá miễn phí tại <b>aistudio.google.com</b> (đăng nhập Google, bấm <b>Get API key</b>) rồi dán vào đây. Gói miễn phí có giới hạn số câu hỏi mỗi phút và mỗi ngày, dùng cho app này là đủ.</p>' +
-              '<p>Khi bạn hỏi, dữ liệu chấm công và lương của kỳ này sẽ được gửi tới Google để AI trả lời. Với gói miễn phí, Google có thể dùng nội dung gửi lên để cải thiện sản phẩm của họ.</p>'
-            : '<p>Tạo khoá tại <b>console.anthropic.com</b> (mục API Keys). Mỗi câu hỏi tốn rất ít tiền. Khi bạn hỏi, dữ liệu chấm công và lương của kỳ này sẽ được gửi tới Anthropic để AI trả lời.</p>') +
-        '<p>Khoá chỉ lưu trên máy này. Đừng chia sẻ máy hay bản sao dữ liệu cho người khác sau khi đã nhập khoá.</p>' +
-        '<input id="aiKeyIn" type="password" placeholder="' + (g ? 'AIza... hoặc AQ....' : 'sk-ant-...') + '" autocomplete="off" value="' + (has ? '••••••••••••' : '') + '">' +
-        (g ? '<label style="display:block;margin-top:12px;font-size:11px;font-weight:900;color:#fdb515;text-transform:uppercase">Mô hình (nâng cao)</label>' +
-             '<input id="aiModelIn" type="text" autocomplete="off" autocapitalize="off" value="' + aiGeminiModel() + '" style="margin-top:6px">' : '') +
-        '<div id="aiKeyErr" class="ai-err"></div>' +
-        '<div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="ai-btn" onclick="aiSaveKey()">Lưu khoá</button>' +
-        (has ? '<button type="button" class="ai-btn ghost" onclick="aiRemoveKey()">Xoá khoá</button>' : '') +
-        (has ? '<button type="button" class="ai-btn ghost" onclick="aiRender()">Quay lại</button>' : '') + '</div></div>';
-}
-
-function aiPickProv(p) {
-    aiLSset(AI_PROV_KEY, p);
-    AIC.msgs = [];
-    aiShowKey();
-}
-
-function aiSaveKey() {
-    const v = document.getElementById('aiKeyIn').value.trim();
-    const err = document.getElementById('aiKeyErr');
-    const g = aiProvider() === 'gemini';
-    const mi = document.getElementById('aiModelIn');
-    if (g && mi) aiLSset(AI_MODEL_KEY, mi.value.trim() === AI_MODEL_GEMINI_DEFAULT ? '' : mi.value.trim());
-    if (/^•+$/.test(v)) { aiRender(); return; }
-    if (g ? (v.length < 20 || /\s/.test(v)) : (!/^sk-ant-/.test(v) || v.length < 20)) {
-        err.textContent = g ? 'Khoá Gemini nghe chưa đúng (dài ít nhất 20 ký tự, không có khoảng trắng). Kiểm tra lại nhé.' : 'Khoá Claude phải bắt đầu bằng sk-ant-. Kiểm tra lại nhé.';
-        return;
-    }
-    aiSetKey(v);
-    aiRender();
-}
-
-function aiRemoveKey() { aiSetKey(''); AIC.msgs = []; aiShowKey(); }
-
-function aiFmt(t) { return escapeHtml(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
-
-function aiRender() {
-    const pane = document.getElementById('aiKeyPane'), body = document.getElementById('aiBody'), bar = document.getElementById('aiBar');
-    if (!pane) return;
-    if (!aiGetKey()) { aiShowKey(); return; }
-    pane.style.display = 'none'; body.style.display = 'block'; bar.style.display = 'flex';
-    if (!AIC.msgs.length) {
-        const qs = ['Tuần này mình làm bao nhiêu giờ?', 'Làm thêm mấy ca nữa thì đủ mục tiêu?', 'Ngày nào lương cao nhất kỳ này?', 'Kỳ này so với kỳ trước thế nào?'];
-        body.innerHTML = '<div class="ai-hello">Chào bạn 👋 Mình đọc dữ liệu chấm công của bạn để trả lời. Thử hỏi:</div><div class="ai-chips">' +
-            qs.map(function (q) { return '<button type="button" onclick="aiAsk(this.textContent)">' + q + '</button>'; }).join('') + '</div>';
-        return;
-    }
-    body.innerHTML = AIC.msgs.map(function (m) {
-        return '<div class="ai-m ' + m.role + '">' + (m.typing ? '<span class="ai-dots"><i></i><i></i><i></i></span>' : aiFmt(m.text)) + '</div>';
-    }).join('');
-    body.scrollTop = body.scrollHeight;
-}
-
-function aiAsk(q) {
-    document.getElementById('aiIn').value = q;
-    aiSend();
-}
-
-async function aiSend() {
-    if (AIC.busy) return;
-    const inp = document.getElementById('aiIn');
-    const q = inp.value.trim();
-    if (!q) return;
-    inp.value = '';
-    AIC.msgs.push({ role: 'user', text: q });
-    AIC.msgs.push({ role: 'ai', typing: true });
-    AIC.busy = true;
-    aiRender();
-    try {
-        const hist = AIC.msgs.filter(function (m) { return !m.typing && !m.err; }).slice(-10).map(function (m) { return { role: m.role === 'user' ? 'user' : 'assistant', content: m.text }; });
-        while (hist.length && hist[0].role !== 'user') hist.shift();
-        const ans = await aiCall(aiSystemPrompt(), hist, 700);
-        AIC.msgs[AIC.msgs.length - 1] = { role: 'ai', text: ans || 'Mình chưa có câu trả lời, bạn hỏi lại giúp mình nhé.' };
-    } catch (e) {
-        AIC.msgs[AIC.msgs.length - 1] = { role: 'ai', text: aiErrText(e), err: true };
-    }
-    AIC.busy = false;
-    aiRender();
-}
-
-// ==========================================================
 // 🎞️ WRAPPED KIỂU MÁY CHIẾU: đếm ngược cuộn phim, khung phim, lời dẫn (phụ đề)
 // ==========================================================
-const WR_CAP_KEY = 'galaxy_cinema_wrcaps_v1';
 
 function wrFallbackCaps(st) {
     const vnd = function (n) { return Math.round(n).toLocaleString('vi-VN') + ' ₫'; };
@@ -5468,42 +5226,6 @@ function wrFallbackCaps(st) {
         title: 'Và danh hiệu thuộc về bạn. Cảm ơn khán giả!'
     };
     return c;
-}
-
-function wrCapCacheKey(st) { return formatDateISO(st.start) + '|' + st.days + '|' + Math.round(st.total || 0); }
-
-async function wrAiLoad(st, tok) {
-    if (!aiGetKey()) return;
-    const ck = wrCapCacheKey(st);
-    let cache = {};
-    try { cache = JSON.parse(localStorage.getItem(WR_CAP_KEY) || '{}') || {}; } catch (e) {}
-    const apply = function (caps) {
-        if (tok !== WR.capTok) return;
-        Object.keys(caps).forEach(function (k) { if (typeof caps[k] === 'string' && caps[k].trim()) WR.caps[k] = caps[k].trim(); });
-        wrCapShow(WR.slides[WR.i]);
-    };
-    if (cache[ck]) { apply(cache[ck]); return; }
-    try {
-        const data = {
-            ngay_di_lam: st.days, tong_ngay_trong_ky: st.totalDays, tong_gio: Math.round(st.hours * 10) / 10, gio_ot: Math.round(st.ot * 10) / 10,
-            thu_nhap: Math.round(st.total), phan_tram_muc_tieu: st.goalPct,
-            ca_nhieu_tien_nhat: st.richest ? Math.round(st.richest.pay) : null, ca_lau_nhat_gio: st.longest ? Math.round(st.longest.hours * 10) / 10 : null,
-            chuoi_dai_nhat: st.bestStreak, ca_hay_di_nhat: st.favShift, so_ca: st.byShift, dong_doi_an_y: st.topMate ? { ten: st.topMate.name, so_lan: st.topMate.c } : null,
-            danh_hieu: wrappedPersona(st)[0]
-        };
-        const sys = 'Bạn là người dẫn chuyện của một trailer phim hài hước và ấm áp. Hãy viết lời dẫn (phụ đề) cho từng cảnh của bản Wrapped kỳ lương của một nhân viên rạp chiếu phim. ' +
-            'Mỗi câu tối đa 80 ký tự, tiếng Việt, xưng "bạn", có thể nhắc đúng con số trong dữ liệu, tuyệt đối không bịa số liệu khác, không dùng emoji. ' +
-            'Trả về DUY NHẤT một JSON object (không giải thích, không markdown) với các khoá: intro, days, hours, money, richest, longest, streak, fav, mate, title. Bỏ khoá nào không có dữ liệu.';
-        const txt = await aiCall(sys, [{ role: 'user', content: 'Dữ liệu kỳ lương: ' + JSON.stringify(data) }], 600);
-        const m = txt.match(/\{[\s\S]*\}/);
-        if (!m) return;
-        const caps = JSON.parse(m[0]);
-        cache[ck] = caps;
-        const keys = Object.keys(cache);
-        if (keys.length > 14) delete cache[keys[0]];
-        try { localStorage.setItem(WR_CAP_KEY, JSON.stringify(cache)); } catch (e) {}
-        apply(caps);
-    } catch (e) { /* không có mạng hoặc lỗi khoá: giữ lời dẫn có sẵn */ }
 }
 
 function wrCapShow(s) {
@@ -5577,7 +5299,6 @@ function wrBegin() {
     const cap = document.getElementById('wrCap');
     if (cap) { cap.textContent = ''; cap.classList.remove('on'); }
     wrLeader(function () { if (tok !== WR.capTok) return; wrRender(); });
-    if (WR.mode === 'period') wrAiLoad(WR.stats, tok);
 }
 
 function pdFmt(d) { return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); }
@@ -5648,6 +5369,339 @@ function resetPeriodEdit() {
     pdRefreshAll(new Date(y, m, 25));
 }
 
+// ==========================================================
+// 🧾 PHIẾU LƯƠNG: lập phiếu theo mẫu của Galaxy từ dữ liệu chấm công
+// ==========================================================
+const PS_KEY = 'galaxy_cinema_payslip_v1';
+let psY = null, psM = null;
+
+const PS_LEAVE = [
+    ['annual', 'Phép năm, Quỹ bù/ Annual leave, Compensatory leave'], ['wed', 'Nghỉ hiếu, hỉ/ Wedding or funeral leave'],
+    ['hol', 'Nghỉ lễ, tết/ Holiday leave'], ['trip', 'Công tác/ Business trip'],
+    ['other', 'Đăng ký khác có tính lương/ Leave without pay'], ['unpaid', 'Nghỉ không lương/ Leave without pay']
+];
+const PS_BEN = [
+    ['parking', 'Gửi xe/ Parking'], ['transport', 'Phụ cấp đi lại/ Transportation'], ['trip', 'Công tác phí/ Business expenses'],
+    ['unused', 'Phép tồn/ Unused leave'], ['bonus', 'Thưởng/ Bonus'], ['before', 'Cộng trước thuế/ Others before tax'], ['after', 'Cộng sau thuế/ Others after tax']
+];
+const PS_DED = [
+    ['pit', 'Thuế thu nhập cá nhân/ PIT'], ['ins', 'Trừ BHXH /Insurance'],
+    ['dbt', 'Trừ khác trước thuế/ Deductions before tax'], ['dat', 'Trừ khác sau thuế/ Deductions after tax']
+];
+
+function psLoad() { try { return JSON.parse(localStorage.getItem(PS_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function psData() { return psLoad()[pdKey(psY, psM)] || {}; }
+function psPut(grp, key, val) {
+    const all = psLoad(), k = pdKey(psY, psM), d = all[k] || (all[k] = {});
+    if (key === null) d[grp] = val; else (d[grp] || (d[grp] = {}))[key] = val;
+    try { localStorage.setItem(PS_KEY, JSON.stringify(all)); } catch (e) {}
+}
+function psVnd(n) { return Math.round(n).toLocaleString('vi-VN'); }
+function psNum(n, dec) { return String(Math.round(n * Math.pow(10, dec)) / Math.pow(10, dec)); }
+function psEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+
+// Tính từ dữ liệu chấm công của kỳ lương kết thúc ở tháng psM
+function psCalc() {
+    const per = payrollPeriodForMonth(psY, psM);
+    let hours = 0, nightH = 0, holH = 0, admin = 0, prem = 0, days = 0;
+    for (let d = new Date(per.startDate); d <= per.endDate; d.setDate(d.getDate() + 1)) {
+        const k = formatDateISO(d), rec = attendanceDB[k];
+        if (!streakWorked(rec)) continue;
+        const c = calculateRecord(rec, k), base = baseRateFor(k), p = (c.otHours || 0) * base * 0.3;
+        hours += c.totalHours; nightH += c.otHours || 0; if (rec.holiday) holH += c.totalHours;
+        admin += c.totalPay - p; prem += p; days++;
+    }
+    return { per: per, hours: hours, night: nightH / 8, holH: holH, admin: Math.round(admin), ot: Math.round(prem), days: days };
+}
+
+function psSums(c) {
+    const d = psData(), ben = d.ben || {}, ded = d.ded || {};
+    const sb = PS_BEN.reduce(function (a, x) { return a + (ben[x[0]] || 0); }, 0);
+    const sd = PS_DED.reduce(function (a, x) { return a + (ded[x[0]] || 0); }, 0);
+    return { ben: sb, ded: sd, net: c.admin + c.ot + sb - sd };
+}
+
+function openPayslip() {
+    const old = document.getElementById('psModal');
+    if (old) old.remove();
+    const per = getPayrollPeriodRange(selectedPayrollDate || new Date());
+    const id = pdIdentify(per.startDate, per.endDate);
+    psY = id ? id.y : per.endDate.getFullYear();
+    psM = id ? id.m : per.endDate.getMonth();
+    const box = document.createElement('div');
+    box.id = 'psModal';
+    box.className = 'ps-modal';
+    box.innerHTML = '<div class="ps-head"><button type="button" onclick="closePayslip()" aria-label="Quay lại">‹</button>Phiếu lương</div><div id="psBody" class="ps-body"></div>';
+    document.body.appendChild(box);
+    document.body.style.overflow = 'hidden';
+    psRender();
+}
+
+function closePayslip() {
+    const b = document.getElementById('psModal');
+    if (b) b.remove();
+    document.body.style.overflow = '';
+}
+
+function psPick() {
+    psY = +document.getElementById('psYear').value;
+    psM = +document.getElementById('psMonth').value;
+    psRender();
+}
+
+function psRender() {
+    const box = document.getElementById('psBody');
+    if (!box) return;
+    const keep = box.scrollTop;
+    const c = psCalc(), d = psData(), s = psSums(c);
+    const row = function (l, v, b) { return '<div class="ps-r' + (b ? ' b' : '') + '"><span>' + l + '</span><span class="ps-v">' + v + '</span></div>'; };
+    const inp = function (grp, key, money) {
+        const v = (d[grp] || {})[key];
+        return '<input class="ps-in" data-g="' + grp + '" data-k="' + key + '" data-m="' + (money ? 1 : 0) + '" inputmode="' + (money ? 'numeric' : 'decimal') + '" placeholder="0" autocomplete="off" value="' + (v ? (money ? psVnd(v) : v) : '') + '" onfocus="this.select()" onchange="psEdit(this)">';
+    };
+    const irow = function (l, grp, key, money) { return '<div class="ps-r"><span>' + l + '</span>' + inp(grp, key, money) + '</div>'; };
+    let yOpt = '', mOpt = '';
+    for (let y = psY - 2; y <= psY + 1; y++) yOpt += '<option value="' + y + '"' + (y === psY ? ' selected' : '') + '>' + y + '</option>';
+    for (let m = 0; m < 12; m++) mOpt += '<option value="' + m + '"' + (m === psM ? ' selected' : '') + '>Tháng ' + (m + 1) + '</option>';
+    const real = d.real || 0, diff = real ? s.net - real : 0;
+    box.innerHTML =
+        '<div class="ps-sel"><select id="psYear" onchange="psPick()">' + yOpt + '</select><select id="psMonth" onchange="psPick()">' + mOpt + '</select></div>' +
+        '<div class="ps-card"><div class="ps-h">2 Ngày công/ Working days</div>' +
+        row('2.1 Công thực tế/ Actual days', psNum(c.hours, 3), 1) +
+        row('Công ca đêm/ Night shift', psNum(c.night, 3)) +
+        row('Đi làm lễ, tết/ Holiday working', psNum(c.holH, 3)) +
+        PS_LEAVE.map(function (x) { return irow(x[1], 'leave', x[0], false); }).join('') +
+        row('2.2 Giờ công tăng ca/ OT', '', 1) +
+        irow('Giờ tăng ca ngày/ OT days', 'ot', 'day', false) + irow('Giờ tăng ca đêm/ OT nights', 'ot', 'night', false) + '</div>' +
+        '<div class="ps-card"><div class="ps-h">3 Tổng lương, phụ cấp/ Total Income (VNĐ)</div>' +
+        row('3.1 Lương hành chính/ Actual salary', psVnd(c.admin)) +
+        row('Lương phụ trội/ OT salary', psVnd(c.ot)) +
+        row('3.2 Các khoản phúc lợi/ Benefits', '', 1) +
+        PS_BEN.map(function (x) { return irow(x[1], 'ben', x[0], true); }).join('') + '</div>' +
+        '<div class="ps-card"><div class="ps-h">4 Các khoản khấu trừ NLĐ (VNĐ)</div>' +
+        PS_DED.map(function (x) { return irow(x[1], 'ded', x[0], true); }).join('') + '</div>' +
+        '<div class="ps-card"><div class="ps-net"><div class="ps-h" style="margin:0">5 Thực lĩnh còn lại/ Net take home salary (VNĐ)</div><span id="psNet" class="ps-v">' + psVnd(s.net) + '</span></div></div>' +
+        '<div class="ps-card"><div class="ps-h">6 Ghi chú/ Note</div><textarea id="psNote" placeholder="Ghi chú cho phiếu lương này..." onchange="psNote(this)">' + psEsc(d.note || '') + '</textarea></div>' +
+        '<div class="ps-card"><div class="ps-h">Đối chiếu với phiếu lương thật</div>' +
+        '<div class="ps-r"><span>Thực lĩnh trên phiếu của Galaxy</span><input class="ps-in" id="psReal" inputmode="numeric" placeholder="0" autocomplete="off" value="' + (real ? psVnd(real) : '') + '" onfocus="this.select()" onchange="psRealEdit(this)"></div>' +
+        '<div class="ps-r"><span>Chênh lệch (app trừ phiếu thật)</span><span id="psDiff" class="ps-v">' + (real ? (diff > 0 ? '+' : '') + psVnd(diff) : '—') + '</span></div>' +
+        '<div class="ps-note">Kỳ lương ' + pdFmt(c.per.startDate) + ' → ' + pdFmt(c.per.endDate) + ' · ' + c.days + ' ngày có ca. Lương hành chính = tổng giờ × lương cơ bản; lương phụ trội = giờ đêm (sau 22h) × 30% lương cơ bản; công ca đêm = giờ đêm ÷ 8. Các dòng nhập tay chỉ để ghi lại cho đủ mẫu, riêng Phúc lợi và Khấu trừ được cộng/trừ vào Thực lĩnh.</div>' +
+        '<button type="button" id="psCopyBtn" class="ps-btn" onclick="psCopy()">Sao chép phiếu lương</button></div>';
+    box.scrollTop = keep;
+}
+
+function psEdit(el) {
+    const money = el.dataset.m === '1';
+    const raw = String(el.value).replace(',', '.');
+    const v = money ? (parseInt(raw.replace(/[^\d]/g, ''), 10) || 0) : (parseFloat(raw.replace(/[^\d.]/g, '')) || 0);
+    psPut(el.dataset.g, el.dataset.k, v);
+    el.value = v ? (money ? psVnd(v) : v) : '';
+    psNetUpdate();
+}
+function psNote(el) { psPut('note', null, el.value); }
+function psRealEdit(el) {
+    const v = parseInt(String(el.value).replace(/[^\d]/g, ''), 10) || 0;
+    psPut('real', null, v);
+    el.value = v ? psVnd(v) : '';
+    psNetUpdate();
+}
+function psNetUpdate() {
+    const c = psCalc(), s = psSums(c), d = psData(), real = d.real || 0, diff = s.net - real;
+    const n = document.getElementById('psNet'), f = document.getElementById('psDiff');
+    if (n) n.textContent = psVnd(s.net);
+    if (f) f.textContent = real ? (diff > 0 ? '+' : '') + psVnd(diff) : '—';
+}
+
+function psCopy() {
+    const c = psCalc(), d = psData(), s = psSums(c), ben = d.ben || {}, ded = d.ded || {};
+    const L = ['PHIẾU LƯƠNG · Tháng ' + (psM + 1) + '/' + psY, 'Kỳ lương: ' + pdFmt(c.per.startDate) + ' → ' + pdFmt(c.per.endDate), '',
+        'Công thực tế: ' + psNum(c.hours, 3), 'Công ca đêm: ' + psNum(c.night, 3), 'Đi làm lễ, tết: ' + psNum(c.holH, 3), '',
+        'Lương hành chính: ' + psVnd(c.admin) + ' ₫', 'Lương phụ trội (OT): ' + psVnd(c.ot) + ' ₫'];
+    PS_BEN.forEach(function (x) { if (ben[x[0]]) L.push(x[1].split('/')[0].trim() + ': ' + psVnd(ben[x[0]]) + ' ₫'); });
+    PS_DED.forEach(function (x) { if (ded[x[0]]) L.push('Khấu trừ · ' + x[1].split('/')[0].trim() + ': -' + psVnd(ded[x[0]]) + ' ₫'); });
+    L.push('', 'Thực lĩnh: ' + psVnd(s.net) + ' ₫');
+    if (d.note) L.push('', 'Ghi chú: ' + d.note);
+    const text = L.join('\n'), btn = document.getElementById('psCopyBtn');
+    const done = function () { if (btn) { btn.textContent = 'Đã sao chép ✓'; setTimeout(function () { btn.textContent = 'Sao chép phiếu lương'; }, 1800); } };
+    const fallback = function () {
+        const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) {} t.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+
+// ==========================================================
+// 📋 NHẬP LỊCH CA: dán lịch quản lý gửi, chọn ngày bắt đầu, đăng ký hàng loạt
+// Mẫu: <mã NV> <nhóm> <tên> rồi mỗi ngày 4 cột: giờ vào, giờ ra, mã ca, tổng giờ (ngày nghỉ là 00:00)
+// ==========================================================
+let RS = { rows: [], sel: 0, days: [] };
+
+function rsNorm(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function rsMin(t) { const p = String(t).split(':'); return (+p[0]) * 60 + (+p[1]); }
+function rsIsTime(t) { return /^\d{1,2}:\d{2}$/.test(t || ''); }
+function rsPad(t) { const p = t.split(':'); return String(p[0]).padStart(2, '0') + ':' + p[1]; }
+function rsShift(code, start) {
+    const u = String(code || '').toUpperCase();
+    if (u === 'CO' || u === 'US' || u === 'LB') return { shift: u, warn: '' };
+    if (u === 'CLOSE' || u === 'CL') return { shift: 'US', warn: '' };
+    return { shift: rsMin(start) < 16 * 60 ? 'CO' : 'US', warn: u ? 'mã ' + u + ' lạ, tạm xếp theo giờ' : 'thiếu mã ca, tạm xếp theo giờ' };
+}
+
+// Tách một dòng lịch thành danh sách ngày (theo thứ tự)
+function rsParseLine(line) {
+    const tk = line.split(/\t|\s{2,}/).map(function (x) { return x.trim(); }).filter(function (x) { return x !== ''; });
+    let i = 0;
+    while (i < tk.length && !rsIsTime(tk[i])) i++;
+    if (i >= tk.length) return null;
+    const head = tk.slice(0, i), days = [];
+    while (i < tk.length) {
+        const a = tk[i], b = tk[i + 1], c = tk[i + 2], d = tk[i + 3];
+        if (rsIsTime(a) && rsIsTime(b) && c && /^[A-Za-z]/.test(c) && rsIsTime(d)) { days.push({ off: false, start: rsPad(a), end: rsPad(b), code: c, hours: d }); i += 4; }
+        else if (rsIsTime(a) && rsIsTime(b) && rsIsTime(c) && ((rsMin(b) - rsMin(a) + 1440) % 1440) === rsMin(c)) { days.push({ off: false, start: rsPad(a), end: rsPad(b), code: '', hours: c }); i += 3; }
+        else if (a && /^[A-Za-z]/.test(a) && rsIsTime(b)) { days.push({ off: true, note: a.toUpperCase() }); i += 2; }
+        else if (rsIsTime(a)) { days.push({ off: true }); i += 1; }
+        else i += 1;
+    }
+    const name = head.filter(function (x) { return !/^\d+$/.test(x); }).join(' ');
+    return { name: name, id: (head.find(function (x) { return /^\d{4,}$/.test(x); }) || ''), days: days };
+}
+
+function rsDefaultStart() {
+    const d = new Date(); d.setHours(0, 0, 0, 0);
+    for (let i = 0; i < 90; i++) { if (!attendanceDB[formatDateISO(d)]) break; d.setDate(d.getDate() + 1); }
+    return formatDateISO(d);
+}
+
+function openRoster() {
+    const old = document.getElementById('rsModal');
+    if (old) old.remove();
+    RS = { rows: [], sel: 0, days: [], over: false };
+    const box = document.createElement('div');
+    box.id = 'rsModal';
+    box.className = 'rs-modal';
+    box.innerHTML = '<div class="rs-top"><b>📋 Nhập lịch ca</b><button type="button" onclick="rsClose()" aria-label="Đóng">✕</button></div>' +
+        '<div class="rs-scroll" id="rsBody">' +
+        '<div class="rs-card"><div class="rs-lab"><span>Lịch quản lý gửi</span><span style="display:flex;gap:6px"><button type="button" onclick="rsPaste()">📥 Dán</button><button type="button" onclick="rsClear()">Xoá</button></span></div>' +
+        '<textarea id="rsText" class="rs-ta" rows="3" placeholder="Dán dòng lịch của bạn vào đây" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="rsPreview()"></textarea>' +
+        '<div class="rs-hint">Mỗi ngày gồm giờ vào, giờ ra, mã ca, tổng giờ. Ngày nghỉ ghi 00:00.</div></div>' +
+        '<div class="rs-card"><div class="rs-line"><span>Lịch này bắt đầu từ ngày nào?</span><input id="rsStart" type="date" class="rs-date" value="' + rsDefaultStart() + '" onchange="rsRender()"></div>' +
+        '<div class="rs-line"><span>Ghi đè ngày đã có ca</span><button type="button" id="rsOverBtn" class="rs-sw" role="switch" aria-checked="false" onclick="rsToggleOver()"><i></i></button></div></div>' +
+        '<div id="rsPick"></div><div id="rsPrev"></div></div>' +
+        '<div class="rs-foot"><button type="button" class="rs-cancel" onclick="rsClose()">Hủy</button><button type="button" id="rsGo" class="rs-go" onclick="rsApply()" disabled>Dán lịch để bắt đầu</button></div>';
+    document.body.appendChild(box);
+    document.body.style.overflow = 'hidden';
+}
+
+function rsClose() {
+    const b = document.getElementById('rsModal');
+    if (b) b.remove();
+    document.body.style.overflow = '';
+}
+
+function rsToggleOver() {
+    RS.over = !RS.over;
+    const b = document.getElementById('rsOverBtn');
+    b.classList.toggle('on', RS.over);
+    b.setAttribute('aria-checked', RS.over ? 'true' : 'false');
+    rsRender();
+}
+
+function rsClear() {
+    document.getElementById('rsText').value = '';
+    rsPreview();
+}
+
+function rsPaste() {
+    const ta = document.getElementById('rsText');
+    const fail = function () { ta.focus(); };
+    try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+            navigator.clipboard.readText().then(function (t) { if (t) { ta.value = t; rsPreview(); } else fail(); }, fail);
+            return;
+        }
+    } catch (e) {}
+    fail();
+}
+
+function rsPreview() {
+    const txt = document.getElementById('rsText').value;
+    const rows = txt.split(/\r?\n/).map(rsParseLine).filter(function (r) { return r && r.days.length; });
+    RS.rows = rows;
+    const me = rsNorm((typeof appSettings !== 'undefined' && appSettings.userName) || '').split(' ').filter(Boolean);
+    let sel = 0;
+    if (me.length) {
+        const k = rows.findIndex(function (r) { const n = ' ' + rsNorm(r.name) + ' '; return me.every(function (w) { return n.indexOf(' ' + w + ' ') >= 0; }); });
+        if (k >= 0) sel = k;
+    }
+    RS.sel = sel;
+    const pick = document.getElementById('rsPick');
+    pick.innerHTML = rows.length > 1
+        ? '<div class="rs-card"><div class="rs-lab"><span>Có ' + rows.length + ' dòng, chọn lịch của bạn</span></div><select id="rsSel" class="rs-date" style="max-width:100%;width:100%;text-align:left" onchange="RS.sel=+this.value;rsRender()">' +
+          rows.map(function (r, i) { return '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>' + (r.name || 'Dòng ' + (i + 1)) + ' · ' + r.days.length + ' ngày</option>'; }).join('') + '</select></div>'
+        : '';
+    rsRender();
+}
+
+function rsRender() {
+    const out = document.getElementById('rsPrev'), go = document.getElementById('rsGo');
+    if (!out) return;
+    const r = RS.rows[RS.sel], startIso = document.getElementById('rsStart').value;
+    if (!r) {
+        out.innerHTML = document.getElementById('rsText').value.trim() ? '<div class="rs-msg" style="margin:0 4px">Chưa đọc được lịch. Hãy dán nguyên dòng lịch, có giờ vào, giờ ra, mã ca, tổng giờ của từng ngày.</div>' : '';
+        RS.days = [];
+        go.disabled = true; go.textContent = 'Dán lịch để bắt đầu';
+        return;
+    }
+    const DOW = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    const base = startIso ? pdParse(startIso) : new Date();
+    RS.days = r.days.map(function (d, i) {
+        const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i), iso = formatDateISO(dt);
+        const exists = !!attendanceDB[iso];
+        const o = { iso: iso, dt: dt, off: d.off, exists: exists, skip: exists && !RS.over, note: d.note || '', warn: '' };
+        if (!d.off) {
+            const sh = rsShift(d.code, d.start);
+            o.shift = sh.shift; o.start = d.start; o.end = d.end; o.warn = sh.warn;
+            const calc = ((rsMin(d.end) - rsMin(d.start) + 1440) % 1440) / 60;
+            o.hours = calc;
+            if (d.hours && Math.abs(rsMin(d.hours) / 60 - calc) > 0.02) o.warn = (o.warn ? o.warn + '; ' : '') + 'tổng giờ ghi ' + d.hours + ' không khớp';
+        }
+        return o;
+    });
+    const todo = RS.days.filter(function (x) { return !x.skip; }).length;
+    const rowsHtml = RS.days.map(function (x) {
+        const dd = String(x.dt.getDate()).padStart(2, '0') + '/' + String(x.dt.getMonth() + 1).padStart(2, '0');
+        const lab = x.off ? '' : shiftLabel(x.shift, x.start, x.end);
+        const col = x.off ? '' : (MS_COL[lab] || MS_COL[x.shift] || '#9db7e3');
+        return '<div class="rs-row' + (x.off ? ' off' : '') + (x.skip ? ' skip' : '') + '"' + (col ? ' style="--c:' + col + '"' : '') + '><span class="d">' + DOW[x.dt.getDay()] + ' ' + dd + '</span>' +
+            (x.off ? '<span>' + (x.note ? 'Nghỉ (' + x.note + ')' : 'Nghỉ') + '</span>' : '<span class="t">' + x.start + '–' + x.end + '</span><span class="rs-tag" style="color:' + col + '">' + withDoor(lab) + '</span><span class="h">' + String(Math.round(x.hours * 10) / 10).replace('.', ',') + 'h</span>') +
+            (x.skip ? '<span class="rs-tag" style="color:#9db7e3;margin-left:' + (x.off ? 'auto' : '0') + '">đã có ca</span>' : (x.exists ? '<span class="rs-tag" style="color:#ffd37a;margin-left:' + (x.off ? 'auto' : '0') + '">ghi đè</span>' : '')) + '</div>' +
+            (x.warn ? '<div class="rs-msg">⚠ ' + x.warn + '</div>' : '');
+    }).join('');
+    const hrs = RS.days.reduce(function (a, x) { return a + (x.off || x.skip ? 0 : x.hours); }, 0);
+    out.innerHTML = '<div class="rs-card"><div class="rs-lab"><span>Xem trước' + (r.name ? ' · ' + r.name : '') + '</span></div>' +
+        '<div class="rs-sum">' + pdFmt(RS.days[0].dt).slice(0, 5) + ' → ' + pdFmt(RS.days[RS.days.length - 1].dt).slice(0, 5) + ' · ' + RS.days.length + ' ngày · ' + (Math.round(hrs * 10) / 10).toString().replace('.', ',') + ' giờ sẽ đăng ký' + (RS.days.length - todo ? ' · bỏ qua ' + (RS.days.length - todo) + ' ngày đã có ca' : '') + '</div>' + rowsHtml + '</div>';
+    go.disabled = todo === 0;
+    go.textContent = todo ? 'Đăng ký ' + todo + ' ngày' : 'Không có ngày nào để đăng ký';
+}
+
+function rsApply() {
+    let n = 0;
+    RS.days.forEach(function (x) {
+        if (x.skip) return;
+        const ex = attendanceDB[x.iso] || {};
+        const rec = x.off ? { shift: 'OFF', startTime: '00:00', endTime: '00:00', mates: [] }
+                          : { shift: x.shift, startTime: x.start, endTime: x.end, mates: [] };
+        if (ex.holiday) { rec.holiday = true; if (ex.holidayName) rec.holidayName = ex.holidayName; }
+        attendanceDB[x.iso] = rec; n++;
+    });
+    saveDataToStorage();
+    rsClose();
+    try { renderActiveTab(); } catch (e) {}
+    try { streakAfterChange(); } catch (e) {}
+    badgeToast('📋 Đã đăng ký ' + n + ' ngày vào lịch');
+}
+
 function openPayrollMenu() {
     const old = document.getElementById('pmPop');
     if (old) old.remove();
@@ -5659,6 +5713,8 @@ function openPayrollMenu() {
     box.innerHTML = '<div class="sk-glow"></div><div class="sk-card"><div class="sk-top">CÔNG CỤ KỲ LƯƠNG</div>' +
         '<button type="button" class="pm-opt t1" onclick="' + go('openPastMonths') + '"><span class="ic">📚</span><span><b>Bổ sung lương</b><small>Nhập lương và giờ các tháng đã làm</small></span></button>' +
         '<button type="button" class="pm-opt t2" onclick="' + go('openRangeCalc') + '"><span class="ic">📅</span><span><b>Tính lương theo khoảng ngày</b><small>Chọn từ ngày nào đến ngày nào</small></span></button>' +
+        '<button type="button" class="pm-opt t2" onclick="' + go('openRoster') + '"><span class="ic">📋</span><span><b>Nhập lịch ca</b><small>Dán lịch quản lý gửi, đăng ký hàng loạt</small></span></button>' +
+        '<button type="button" class="pm-opt t1" onclick="' + go('openPayslip') + '"><span class="ic">🧾</span><span><b>Tạo phiếu lương</b><small>Phiếu lương theo mẫu của Galaxy, từ dữ liệu của bạn</small></span></button>' +
         '<button type="button" class="pm-opt t3" onclick="' + go('openWrapped') + '"><span class="ic">🎞️</span><span><b>Wrapped kỳ lương</b><small>Xem tổng kết như một đoạn phim ngắn</small></span></button>' +
         '<button type="button" class="sk-btn" onclick="document.getElementById(\'pmPop\').remove()">Đóng</button></div>';
     box.addEventListener('click', function (e) { if (e.target === box) box.remove(); });
@@ -8176,8 +8232,17 @@ function submitWelcomeName() {
    Mỗi lần cập nhật app: (1) đổi APP_VERSION, (2) thêm 1 mục LÊN ĐẦU danh sách CHANGELOG.
    Lần đầu mở app sau khi cập nhật sẽ tự hiện popup liệt kê các mục mới.
    ========================================================== */
-var APP_VERSION = '3.2';
+var APP_VERSION = '3.5';
 var CHANGELOG = [
+    { v: '3.5', date: '10/12/2026', items: [
+        '📋 Nút dán lịch ca thay chỗ nút AI ở đầu trang: bấm vào, dán lịch quản lý gửi, chọn ngày bắt đầu rồi đăng ký cả loạt ca. Khung nhập lịch gọn hơn, có công tắc ghi đè và nút đăng ký cố định ở đáy. Đã bỏ phần Hỏi AI; phụ đề Wrapped vẫn có, dùng lời dẫn có sẵn.'
+    ] },
+    { v: '3.4', date: '10/12/2026', items: [
+        '📋 Nhập lịch ca: trong nút công cụ ở Kỳ Lương, chọn Nhập lịch ca, dán dòng lịch quản lý gửi (mã NV, tên, rồi giờ vào, giờ ra, mã ca, tổng giờ từng ngày), trả lời "lịch này bắt đầu từ ngày nào?" và app đăng ký cả loạt ca. Ngày nghỉ (00:00) được ghi là OFF.'
+    ] },
+    { v: '3.3', date: '10/12/2026', items: [
+        '🧾 Tạo phiếu lương: trong nút công cụ ở Kỳ Lương, chọn Tạo phiếu lương. App lập phiếu theo đúng mẫu của Galaxy (công thực tế, công ca đêm, lương hành chính, lương phụ trội, phúc lợi, khấu trừ, thực lĩnh) từ dữ liệu chấm công của bạn, có ô đối chiếu với phiếu thật và nút sao chép.'
+    ] },
     { v: '3.2', date: '10/12/2026', items: [
         '🔑 Hỏi AI và lời dẫn Wrapped giờ dùng được khoá Gemini của Google (có bản miễn phí, lấy ở aistudio.google.com). Vẫn dùng được khoá Claude. Đổi ở nút 🔑 trong khung Hỏi AI.'
     ] },
