@@ -591,15 +591,11 @@ html.ios26 .rs-modal textarea,html.ios26 .rs-modal input{box-sizing:border-box}
 .rs-tabs{flex:none;display:flex;gap:8px;padding:0 16px 10px}
 .rs-tabs button{flex:1;padding:9px 6px;border-radius:12px;background:rgba(255,255,255,.10);color:#cfe0ff;font-size:13px;font-weight:800}
 .rs-tabs button.on{background:linear-gradient(135deg,#f58020,#fdb515);color:#071a40}
-.ck-dl{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:12.5px;font-weight:800;background:rgba(253,181,21,.14);border:1px solid rgba(253,181,21,.45);color:#ffe7ad}
-.ck-dl.late{background:rgba(255,90,90,.14);border-color:rgba(255,120,120,.5);color:#ffb4b4}
 .ck-st{margin-left:auto;font-size:11px;font-weight:900;white-space:nowrap}
 .ck-ok{color:#6ee7a1}.ck-df{color:#ffd37a}.ck-na{color:#9db7e3}
-.ck-sub{margin:2px 0 0 6px;font-size:11.5px;color:#ffd37a}
-.ck-out{display:block;width:100%;box-sizing:border-box;min-height:150px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(3,14,40,.55);color:#fff;font-size:13.5px;line-height:1.5;resize:vertical}
 .ck-fill{display:block;width:100%;margin-top:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;font-weight:800}
 
-.sched-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sched-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sched-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 4px;border-radius:14px;background:rgba(7,26,64,.72);border:1px solid rgba(253,181,21,.5);color:#fff;font-size:12.5px;font-weight:800;line-height:1.15;text-align:center;-webkit-tap-highlight-color:transparent}
 .sched-btn span{font-size:17px;line-height:1}
 .sched-btn:active{transform:scale(.97)}
@@ -613,6 +609,21 @@ html.ios26 .rs-modal textarea,html.ios26 .rs-modal input{box-sizing:border-box}
 .sh-use{margin-top:7px;padding:6px 12px;border-radius:99px;background:rgba(253,181,21,.18);border:1px solid rgba(253,181,21,.6);color:#ffe7ad;font-size:12px;font-weight:800}
 .sh-tot{padding:10px 12px;border-radius:12px;background:rgba(253,181,21,.12);border:1px solid rgba(253,181,21,.4);font-size:12.5px;line-height:1.6;color:#fff}
 .sh-tot b{color:#fdb515}
+
+/* ===== 🏢 Chọn rạp & ảnh bìa ===== */
+.br-btn{display:inline-flex;align-items:center;gap:4px;-webkit-tap-highlight-color:transparent}
+.br-btn::after{content:'▾';font-size:9px;opacity:.85}
+.bp-cover{height:92px;border-radius:14px;background:#f58020 center/cover no-repeat;border:1px solid rgba(255,255,255,.25);position:relative;overflow:hidden}
+.bp-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,128,32,.42),rgba(253,181,21,.30))}
+.bp-acts{display:flex;gap:8px;margin-top:10px}
+.bp-acts button,.bp-acts label{flex:1;padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;font-weight:800;text-align:center;cursor:pointer}
+.bp-search{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(3,14,40,.55);color:#fff;font-size:16px}
+.bp-reg{margin:14px 2px 6px;font-size:11px;font-weight:900;letter-spacing:.06em;color:#fdb515;text-transform:uppercase}
+.bp-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;margin-top:5px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#e6efff;font-size:13.5px;font-weight:700;text-align:left}
+.bp-item.on{background:rgba(253,181,21,.18);border-color:#fdb515;color:#fff}
+.bp-item .k{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:12px;color:#071a40}
+.bp-item.on .k{background:#fdb515;border-color:#fdb515}
+.bp-item small{margin-left:auto;font-size:10.5px;font-weight:800;color:#9db7e3;white-space:nowrap}
 
 .rn2-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:7px 10px;margin-top:6px;border-radius:10px;background:rgba(3,14,40,.5);color:#fff}
 .rn2-row b{font-family:ui-monospace,monospace}
@@ -1056,7 +1067,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
             </div>
             
             <div>
-                <span class="px-3 py-1 bg-orange-500/20 text-orange-400 font-extrabold text-xs tracking-wider rounded-full uppercase border border-orange-500/30">Galaxy Cinema • GO! An Lạc</span>
+                <span class="px-3 py-1 bg-orange-500/20 text-orange-400 font-extrabold text-xs tracking-wider rounded-full uppercase border border-orange-500/30">Galaxy Cinema • <span class="br-n">GO! An Lạc</span></span>
                 <h1 class="text-2xl font-black text-white tracking-tight mt-2">GALAXY XIN CHÀO! 👋</h1>
                 <p class="text-amber-300 text-xs font-bold tracking-wide mt-1">Xuyên màn ảnh, chạm thiên hà</p>
                 <p class="text-slate-300 text-xs mt-1">Sổ chấm công & Tính lương cá nhân do dtruong.27 phát triển</p>
@@ -1198,9 +1209,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                     <img data-brand alt="Galaxy Cinema" class="h-7 w-auto object-contain" style="filter:drop-shadow(0 0 3px rgba(255,255,255,.65)) drop-shadow(0 1px 2px rgba(0,0,0,.22))">
                     <p class="text-[11px] font-extrabold text-slate-900 tracking-wide mt-0.5" style="text-shadow:0 0 4px rgba(255,255,255,.7)">Xuyên màn ảnh, chạm thiên hà</p>
                     <div class="flex items-center justify-center gap-2 mt-1">
-                        <span class="px-2 py-0.5 bg-slate-950 text-amber-300 text-[11px] font-black tracking-widest rounded-md uppercase border border-amber-400/40 shadow-sm">
-                            GO! AN LẠC
-                        </span>
+                        <button type="button" id="branchBadge" onclick="openBranchPicker()" class="br-btn px-2 py-0.5 bg-slate-950 text-amber-300 text-[11px] font-black tracking-widest rounded-md uppercase border border-amber-400/40 shadow-sm" title="Đổi rạp, đổi ảnh bìa"><span class="br-up">GO! AN LẠC</span></button>
                         <span class="text-[11px] font-bold text-slate-900 tracking-wide">• Tính lương cá nhân</span>
                     </div>
                 </div>
@@ -1334,8 +1343,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
             <!-- CÔNG CỤ LỊCH: nằm ngay dưới chỗ đăng ký ca -->
             <div class="sched-tools">
                 <button type="button" class="sched-btn" onclick="openRoster()"><span>📋</span>Nhập lịch</button>
-                <button type="button" class="sched-btn" onclick="openCheck()"><span>✅</span>Kiểm tra lịch</button>
-                <button type="button" class="sched-btn" onclick="openSheet()"><span>📑</span>Bảng công</button>
+                <button type="button" class="sched-btn" onclick="openSheet()"><span>✅</span>Kiểm tra lịch</button>
             </div>
 
             <!-- FORM CHẤM CÔNG CHI TIẾT -->
@@ -2183,7 +2191,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
 <div class="text-[10px] font-black tracking-widest text-orange-400 uppercase">10 • TỔNG KẾT NĂM</div>
 <h3 class="text-xl font-black text-white mt-1">Cả năm bạn làm được bao nhiêu 📆</h3>
 <p class="text-xs text-slate-300 mt-1">Tổng tiền, tổng số ngày làm và tháng cao nhất của cả năm:</p>
-<div class="tg-phone"><div class="tg-row" style="height:50px"><span class="tg-n">2</span><div class="tg-b go" style="flex:.45;font-size:28px;font-weight:900">✕</div><div class="tg-b" style="flex:2.2;flex-direction:column;align-items:flex-start;padding-left:10px;background:none;border:0;color:#fff;font-size:13px">GALAXY CINEMA<small style="font-size:10px;color:#fdb515">GO! AN LẠC</small></div></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-b" style="flex:.4">‹</div><div class="tg-b ">Năm 2026</div><div class="tg-b" style="flex:.4">›</div></div><div class="tg-tap" style="left:15%;top:36px"><i class="tg-rip"></i><span class="tg-fing">👆</span></div></div><ol class="tg-steps"><li><b>1</b><span>Đến ngày <em>25/12</em> hằng năm, Tổng kết năm <em>tự hiện ra</em>. Logo ✕ nhấp nháy sáng đến hết 31/12</span></li><li><b>2</b><span>Muốn xem lại bất cứ lúc nào: chạm vào <em>logo ✕</em> ở góc trên bên trái thanh tiêu đề</span></li><li><b>3</b><span>Xem như Wrapped: chạm nửa phải để sang trang, nửa trái để quay lại. Ở trang cuối bấm <em>‹ Năm ›</em> để đổi năm hoặc <em>Chia sẻ</em></span></li></ol><div class="tg-tip">Không có nút chữ nào cả, cứ chạm vào <b>logo ✕</b> là xem được. Bình thường nó ẩn đi, đến 25/12 mới tự hiện 🎉</div>
+<div class="tg-phone"><div class="tg-row" style="height:50px"><span class="tg-n">2</span><div class="tg-b go" style="flex:.45;font-size:28px;font-weight:900">✕</div><div class="tg-b" style="flex:2.2;flex-direction:column;align-items:flex-start;padding-left:10px;background:none;border:0;color:#fff;font-size:13px">GALAXY CINEMA<small style="font-size:10px;color:#fdb515"><span class="br-up">GO! AN LẠC</span></small></div></div><div class="tg-row"><span class="tg-n">3</span><div class="tg-b" style="flex:.4">‹</div><div class="tg-b ">Năm 2026</div><div class="tg-b" style="flex:.4">›</div></div><div class="tg-tap" style="left:15%;top:36px"><i class="tg-rip"></i><span class="tg-fing">👆</span></div></div><ol class="tg-steps"><li><b>1</b><span>Đến ngày <em>25/12</em> hằng năm, Tổng kết năm <em>tự hiện ra</em>. Logo ✕ nhấp nháy sáng đến hết 31/12</span></li><li><b>2</b><span>Muốn xem lại bất cứ lúc nào: chạm vào <em>logo ✕</em> ở góc trên bên trái thanh tiêu đề</span></li><li><b>3</b><span>Xem như Wrapped: chạm nửa phải để sang trang, nửa trái để quay lại. Ở trang cuối bấm <em>‹ Năm ›</em> để đổi năm hoặc <em>Chia sẻ</em></span></li></ol><div class="tg-tip">Không có nút chữ nào cả, cứ chạm vào <b>logo ✕</b> là xem được. Bình thường nó ẩn đi, đến 25/12 mới tự hiện 🎉</div>
 </div>
 
 
@@ -2298,7 +2306,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                 <h3 class="text-base font-bold text-white flex items-center gap-2">
                     <i class="fa-solid fa-sliders text-orange-400"></i> Cài Đặt & Quản Lý Dữ Liệu
                 </h3>
-                <p class="text-xs text-slate-400">Galaxy Cinema • GO! An Lạc Personal Payroll</p>
+                <p class="text-xs text-slate-400">Galaxy Cinema • <span class="br-n">GO! An Lạc</span> Personal Payroll</p>
             </div>
 
             <div class="border border-amber-400/30 rounded-xl p-4 bg-slate-950/50 space-y-3">
@@ -2391,7 +2399,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
 
     <!-- FOOTER -->
     <footer class="max-w-6xl mx-auto px-4 mt-8 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
-        <span>Galaxy Cinema • GO! An Lạc</span> &bull; <span>Sổ Chấm Công & Tính Lương Tự Động</span>
+        <span>Galaxy Cinema • <span class="br-n">GO! An Lạc</span></span> &bull; <span>Sổ Chấm Công & Tính Lương Tự Động</span>
     </footer>
 
     <!-- ========================================== -->
@@ -4118,7 +4126,7 @@ function wrappedShare() {
     x.fillStyle = bg;
     x.beginPath(); x.roundRect ? x.roundRect(240, y + 10, 600, 96, 48) : x.rect(240, y + 10, 600, 96); x.fill();
     x.fillStyle = '#071a40'; x.font = '800 40px ' + F; x.fillText(pe[1] + ' ' + pe[0], 540, y + 72);
-    x.fillStyle = '#b4cdf2'; x.font = '600 28px ' + F; x.fillText('Galaxy Cinema GO! An Lạc · Xuyên màn ảnh, chạm thiên hà', 540, 1290);
+    x.fillStyle = '#b4cdf2'; x.font = '600 28px ' + F; x.fillText('Galaxy Cinema ' + branchDisp(branchGet()) + ' · Xuyên màn ảnh, chạm thiên hà', 540, 1290);
     c.toBlob(function (blob) {
         if (!blob) return;
         const file = new File([blob], 'wrapped-ky-luong.png', { type: 'image/png' });
@@ -4636,7 +4644,7 @@ function wrappedShareYear() {
     x.fillStyle = bg;
     x.beginPath(); x.roundRect ? x.roundRect(240, y + 10, 600, 96, 48) : x.rect(240, y + 10, 600, 96); x.fill();
     x.fillStyle = '#071a40'; x.font = '800 40px ' + F; x.fillText(pe[1] + ' ' + pe[0], 540, y + 72);
-    x.fillStyle = '#b4cdf2'; x.font = '600 28px ' + F; x.fillText('Galaxy Cinema GO! An Lạc · Xuyên màn ảnh, chạm thiên hà', 540, 1290);
+    x.fillStyle = '#b4cdf2'; x.font = '600 28px ' + F; x.fillText('Galaxy Cinema ' + branchDisp(branchGet()) + ' · Xuyên màn ảnh, chạm thiên hà', 540, 1290);
     c.toBlob(function (blob) {
         if (!blob) return;
         const file = new File([blob], 'tong-ket-nam-' + ys.year + '.png', { type: 'image/png' });
@@ -5607,7 +5615,7 @@ function rsDefaultStart() {
 }
 
 function openRoster() {
-    shClose(); ckClose();
+    shClose();
     const old = document.getElementById('rsModal');
     if (old) old.remove();
     RS = { rows: [], sel: 0, days: [], over: false };
@@ -5615,7 +5623,7 @@ function openRoster() {
     box.id = 'rsModal';
     box.className = 'rs-modal';
     box.innerHTML = '<div class="rs-top"><b>📋 Nhập lịch ca</b><button type="button" onclick="rsClose()" aria-label="Đóng">✕</button></div>' +
-        '<div class="rs-tabs"><button type="button" class="on">Nhập lịch</button><button type="button" onclick="openCheck()">Kiểm tra lịch</button><button type="button" onclick="openSheet()">Bảng công</button></div>' +
+        '<div class="rs-tabs"><button type="button" class="on">Nhập lịch</button><button type="button" onclick="openSheet()">Kiểm tra lịch</button></div>' +
         '<div class="rs-scroll" id="rsBody">' +
         '<div class="rs-card"><div class="rs-lab"><span>Lịch quản lý gửi</span><span style="display:flex;gap:6px"><button type="button" onclick="rsPaste()">📥 Dán</button><button type="button" onclick="rsClear()">Xoá</button></span></div>' +
         '<textarea id="rsText" class="rs-ta" rows="3" placeholder="Dán dòng lịch của bạn vào đây" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="rsPreview()"></textarea>' +
@@ -5737,11 +5745,7 @@ function rsApply() {
     badgeToast('📋 Đã đăng ký ' + n + ' ngày vào lịch');
 }
 
-// ==========================================================
-// ✅ KIỂM TRA LỊCH: tin nhắn quản lý nhờ kiểm tra lịch làm trước khi up HiStaff
-// ==========================================================
-let CK = { mgr: null, deadline: null, timer: null, edited: false };
-
+// ----- Hàm dùng chung cho Kiểm tra lịch -----
 function ckNearest(d, m) {
     const t = new Date(); t.setHours(0, 0, 0, 0);
     let best = null, bd = Infinity;
@@ -5752,128 +5756,6 @@ function ckNearest(d, m) {
     return best;
 }
 
-// Đọc khoảng ngày và hạn báo sai sót từ tin nhắn
-function ckParseMsg(txt) {
-    const t = String(txt).toLowerCase().replace(/[–—]/g, '-');
-    const o = { from: null, to: null, deadline: null };
-    let m = t.match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*(?:-|đến|tới)\s*(\d{1,2})\s*\/\s*(\d{1,2})/);
-    if (m) { o.from = ckNearest(+m[1], +m[2]); o.to = ckNearest(+m[3], +m[4]); }
-    else {
-        m = t.match(/(\d{1,2})\s*(?:-|đến|tới)\s*(\d{1,2})\s*\/\s*(\d{1,2})/);
-        if (m) { o.from = ckNearest(+m[1], +m[3]); o.to = ckNearest(+m[2], +m[3]); }
-    }
-    const d = t.match(/trước\s*(\d{1,2})\s*(?:h|giờ|:)\s*(\d{2})?\s*(sáng|trưa|chiều|tối)?\s*(ngày mai|hôm nay|mai|nay|\d{1,2}\s*\/\s*\d{1,2})?/);
-    if (d) {
-        let hh = +d[1];
-        const mm = d[2] ? +d[2] : 0, per = d[3] || '', w = (d[4] || '').replace(/\s/g, '');
-        if ((per === 'chiều' || per === 'tối') && hh < 12) hh += 12; else if (per === 'trưa' && hh >= 1 && hh <= 4) hh += 12;
-        const now = new Date();
-        let day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        if (w === 'mai' || w === 'ngàymai') day.setDate(day.getDate() + 1);
-        else if (/^\d{1,2}\/\d{1,2}$/.test(w)) { const p = w.split('/'); day = ckNearest(+p[0], +p[1]); }
-        let dl = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hh, mm);
-        if (!w && dl < now) dl.setDate(dl.getDate() + 1);
-        o.deadline = dl;
-    }
-    return o;
-}
-
-function ckLeft(dl) {
-    const ms = dl - new Date();
-    if (ms <= 0) return { late: true, text: 'Đã quá hạn' };
-    const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
-    return { late: false, text: 'Còn ' + (h ? h + ' giờ ' : '') + m + ' phút' };
-}
-
-function ckTick() {
-    const el = document.getElementById('ckDl');
-    if (!el || !CK.deadline) return;
-    const L = ckLeft(CK.deadline), d = CK.deadline;
-    el.className = 'ck-dl' + (L.late ? ' late' : '');
-    el.textContent = '⏰ Hạn báo sai sót: ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' ngày ' + pdFmt(d).slice(0, 5) + ' · ' + L.text;
-}
-
-function openCheck() {
-    rsClose(); shClose();
-    const old = document.getElementById('ckModal');
-    if (old) old.remove();
-    CK = { mgr: null, deadline: null, timer: null, edited: false };
-    const t = new Date(); t.setHours(0, 0, 0, 0);
-    const f = new Date(t); f.setDate(f.getDate() - 6);
-    const box = document.createElement('div');
-    box.id = 'ckModal';
-    box.className = 'rs-modal';
-    box.innerHTML = '<div class="rs-top"><b>✅ Kiểm tra lịch</b><button type="button" onclick="ckClose()" aria-label="Đóng">✕</button></div>' +
-        '<div class="rs-tabs"><button type="button" onclick="ckClose();openRoster()">Nhập lịch</button><button type="button" class="on">Kiểm tra lịch</button><button type="button" onclick="openSheet()">Bảng công</button></div>' +
-        '<div class="rs-scroll">' +
-        '<div class="rs-card"><div class="rs-lab"><span>Tin nhắn của quản lý</span><span style="display:flex;gap:6px"><button type="button" onclick="ckPaste(\'ckMsg\')">📥 Dán</button></span></div>' +
-        '<textarea id="ckMsg" class="rs-ta" rows="3" placeholder="Dán tin nhắn, ví dụ: kiểm tra giúp anh lịch làm từ 4-10/12, có sai sót nhắn anh sửa trước 12h trưa mai" oninput="ckMsgChange()"></textarea>' +
-        '<div id="ckDl" class="ck-dl" style="display:none"></div></div>' +
-        '<div class="rs-card"><div class="rs-line"><span>Từ ngày</span><input id="ckFrom" type="date" class="rs-date" value="' + formatDateISO(f) + '" onchange="ckChange()"></div>' +
-        '<div class="rs-line"><span>Đến ngày</span><input id="ckTo" type="date" class="rs-date" value="' + formatDateISO(t) + '" onchange="ckChange()"></div></div>' +
-        '<div class="rs-card"><div class="rs-lab"><span>Lịch trong app của bạn</span></div><div id="ckList"></div></div>' +
-        '<div class="rs-card"><div class="rs-lab"><span>Đối chiếu với lịch quản lý</span><span style="display:flex;gap:6px"><button type="button" onclick="ckPaste(\'ckRoster\')">📥 Dán</button></span></div>' +
-        '<textarea id="ckRoster" class="rs-ta" rows="2" placeholder="Dán dòng lịch quản lý (không bắt buộc), lịch tính từ ngày bắt đầu ở trên" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="ckRosterChange()"></textarea>' +
-        '<div id="ckFillWrap"></div></div>' +
-        '<div class="rs-card"><div class="rs-lab"><span>Tin nhắn trả lời quản lý</span></div><textarea id="ckOut" class="ck-out" oninput="CK.edited=true"></textarea></div>' +
-        '</div>' +
-        '<div class="rs-foot"><button type="button" class="rs-cancel" onclick="ckClose()">Đóng</button><button type="button" id="ckCopy" class="rs-go" onclick="ckCopy()">Sao chép tin nhắn</button></div>';
-    document.body.appendChild(box);
-    document.body.style.overflow = 'hidden';
-    CK.timer = setInterval(ckTick, 30000);
-    ckRender();
-}
-
-function ckClose() {
-    clearInterval(CK.timer);
-    const b = document.getElementById('ckModal');
-    if (b) b.remove();
-    document.body.style.overflow = '';
-}
-
-function ckPaste(id) {
-    const ta = document.getElementById(id);
-    const fail = function () { ta.focus(); };
-    try {
-        if (navigator.clipboard && navigator.clipboard.readText) {
-            navigator.clipboard.readText().then(function (t) { if (t) { ta.value = t; ta.dispatchEvent(new Event('input')); } else fail(); }, fail);
-            return;
-        }
-    } catch (e) {}
-    fail();
-}
-
-function ckMsgChange() {
-    const o = ckParseMsg(document.getElementById('ckMsg').value);
-    if (o.from && o.to) {
-        document.getElementById('ckFrom').value = formatDateISO(o.from);
-        document.getElementById('ckTo').value = formatDateISO(o.to);
-    }
-    CK.deadline = o.deadline;
-    const el = document.getElementById('ckDl');
-    el.style.display = o.deadline ? 'block' : 'none';
-    ckTick();
-    CK.edited = false;
-    ckRender();
-}
-
-function ckChange() { CK.edited = false; ckRender(); }
-
-function ckRosterChange() {
-    const txt = document.getElementById('ckRoster').value;
-    const rows = txt.split(/\r?\n/).map(rsParseLine).filter(function (r) { return r && r.days.length; });
-    let sel = 0;
-    const me = rsNorm((typeof appSettings !== 'undefined' && appSettings.userName) || '').split(' ').filter(Boolean);
-    if (me.length) {
-        const k = rows.findIndex(function (r) { const n = ' ' + rsNorm(r.name) + ' '; return me.every(function (w) { return n.indexOf(' ' + w + ' ') >= 0; }); });
-        if (k >= 0) sel = k;
-    }
-    CK.mgr = rows.length ? rows[sel].days : null;
-    CK.edited = false;
-    ckRender();
-}
-
-// Thông tin ca của app cho một ngày
 function ckApp(iso) {
     const rec = attendanceDB[iso];
     if (!rec) return { none: true };
@@ -5884,78 +5766,6 @@ function ckApp(iso) {
 }
 
 function ckHrs(h) { return (Math.round(h * 10) / 10).toString().replace('.', ',') + 'h'; }
-
-function ckRender() {
-    const f = document.getElementById('ckFrom').value, t = document.getElementById('ckTo').value;
-    const list = document.getElementById('ckList'), out = document.getElementById('ckOut'), fillWrap = document.getElementById('ckFillWrap');
-    if (!f || !t) return;
-    const from = pdParse(f), to = pdParse(t);
-    if (to < from) { list.innerHTML = '<div class="rs-msg">Ngày kết thúc phải sau ngày bắt đầu.</div>'; return; }
-    const n = Math.min(31, Math.round((to - from) / 86400000) + 1);
-    const DOW = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
-    const mgr = CK.mgr;
-    let work = 0, hours = 0, none = 0, ok = 0, diff = 0, fillable = [];
-    const diffs = [], lines = [], missing = [];
-    let html = '';
-    for (let i = 0; i < n; i++) {
-        const dt = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i), iso = formatDateISO(dt);
-        const dd = String(dt.getDate()).padStart(2, '0') + '/' + String(dt.getMonth() + 1).padStart(2, '0');
-        const a = ckApp(iso), m = mgr ? mgr[i] : null;
-        let st = '', sub = '', col = '#9db7e3', body = '';
-        if (a.work) { work++; hours += a.hours; col = MS_COL[shiftLabel((attendanceDB[iso].shift), a.start, a.end)] || '#9db7e3'; body = '<span class="t">' + a.start + '–' + a.end + '</span><span class="rs-tag" style="color:' + col + '">' + withDoor(a.code) + '</span><span class="h">' + ckHrs(a.hours) + '</span>'; lines.push('- ' + DOW[dt.getDay()] + ' ' + dd + ': ' + a.start + '–' + a.end + ' (' + a.code + ', ' + ckHrs(a.hours) + ')'); }
-        else if (a.off) { body = '<span>Nghỉ</span>'; lines.push('- ' + DOW[dt.getDay()] + ' ' + dd + ': nghỉ'); }
-        else { none++; body = '<span class="ck-na">Chưa có dữ liệu</span>'; missing.push(dd); }
-        if (m) {
-            const same = a.none ? null : ((a.off && m.off) || (a.work && !m.off && a.start === m.start && a.end === m.end));
-            const mtxt = m.off ? 'nghỉ' : m.start + '–' + m.end + (m.code ? ' (' + String(m.code).toUpperCase() + ')' : '');
-            if (same === null) { st = '<span class="ck-st ck-na">❔ chưa có</span>'; sub = 'Lịch quản lý: ' + mtxt; if (!m.off || true) fillable.push({ iso: iso, m: m }); }
-            else if (same) { st = '<span class="ck-st ck-ok">✅ khớp</span>'; ok++; }
-            else { st = '<span class="ck-st ck-df">⚠ khác</span>'; diff++; sub = 'Lịch quản lý: ' + mtxt;
-                diffs.push('- ' + dd + ': ' + (m.off ? 'lịch ghi nghỉ, em có làm ' + a.start + '–' + a.end : (a.off ? 'lịch ghi ' + m.start + '–' + m.end + ', em nghỉ' : 'lịch ghi ' + m.start + '–' + m.end + ', em làm ' + a.start + '–' + a.end))); }
-        }
-        html += '<div class="rs-row' + (a.off ? ' off' : '') + '" style="--c:' + (a.work ? col : '#4a5b85') + '"><span class="d">' + DOW[dt.getDay()] + ' ' + dd + '</span>' + body + (st ? '<span style="margin-left:auto"></span>' + st : '') + '</div>' + (sub ? '<div class="ck-sub">' + sub + '</div>' : '');
-    }
-    list.innerHTML = '<div class="rs-sum">' + n + ' ngày · ' + work + ' ngày làm · ' + ckHrs(hours) + (none ? ' · ' + none + ' ngày chưa có dữ liệu' : '') + (mgr ? ' · ' + ok + ' khớp, ' + diff + ' khác' : '') + '</div>' + html;
-    // nút ghi các ngày còn thiếu theo lịch quản lý
-    CK.fill = fillable;
-    fillWrap.innerHTML = fillable.length ? '<button type="button" class="ck-fill" onclick="ckFill()">Ghi ' + fillable.length + ' ngày chưa có theo lịch quản lý</button>' : '';
-    // tin nhắn trả lời
-    if (!CK.edited) {
-        const range = pdFmt(from).slice(0, 5) + '–' + pdFmt(to).slice(0, 5);
-        let msg;
-        if (mgr && diffs.length) msg = 'Dạ anh, em kiểm tra lịch làm ' + range + ' thì có sai sót:\n' + diffs.join('\n') + '\nAnh sửa giúp em' + (CK.deadline ? ' trước ' + String(CK.deadline.getHours()).padStart(2, '0') + ':' + String(CK.deadline.getMinutes()).padStart(2, '0') + ' ngày ' + pdFmt(CK.deadline).slice(0, 5) : '') + ' nhé. Em cảm ơn anh.';
-        else if (mgr && ok) msg = 'Dạ anh, em đã kiểm tra lịch làm ' + range + ', lịch khớp với em, không có sai sót ạ. Em cảm ơn anh.';
-        else msg = 'Dạ anh, em đã kiểm tra lịch làm ' + range + ':\n' + (lines.join('\n') || '(chưa có ca nào trong app)') + '\nTổng ' + work + ' ngày, ' + ckHrs(hours) + '.' + (missing.length ? ' Ngày ' + missing.join(', ') + ' em chưa ghi trong app, em sẽ xem lại.' : '') + ' Em xác nhận ' + (missing.length ? 'các ngày trên' : 'lịch') + ' đúng ạ. Em cảm ơn anh.';
-        out.value = msg;
-    }
-}
-
-function ckFill() {
-    let n = 0;
-    (CK.fill || []).forEach(function (x) {
-        if (attendanceDB[x.iso]) return;
-        attendanceDB[x.iso] = x.m.off ? { shift: 'OFF', startTime: '00:00', endTime: '00:00', mates: [] }
-            : { shift: rsShift(x.m.code, x.m.start).shift, startTime: x.m.start, endTime: x.m.end, mates: [] };
-        n++;
-    });
-    saveDataToStorage();
-    try { renderActiveTab(); } catch (e) {}
-    try { streakAfterChange(); } catch (e) {}
-    CK.edited = false;
-    ckRender();
-    badgeToast('✅ Đã ghi ' + n + ' ngày theo lịch quản lý');
-}
-
-function ckCopy() {
-    const text = document.getElementById('ckOut').value, btn = document.getElementById('ckCopy');
-    const done = function () { btn.textContent = 'Đã sao chép ✓'; setTimeout(function () { btn.textContent = 'Sao chép tin nhắn'; }, 1800); };
-    const fallback = function () {
-        const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
-        document.body.appendChild(t); t.select();
-        try { document.execCommand('copy'); done(); } catch (e) {} t.remove();
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-}
 
 // ==========================================================
 // 📑 ĐỐI CHIẾU BẢNG CÔNG: dán bảng công, app so từng ngày với dữ liệu bạn đã chấm
@@ -6025,15 +5835,15 @@ function shParse(text, startIso) {
 }
 
 function openSheet() {
-    rsClose(); ckClose();
+    rsClose();
     const old = document.getElementById('shModal');
     if (old) old.remove();
     const per = getPayrollPeriodRange(new Date());
     const box = document.createElement('div');
     box.id = 'shModal';
     box.className = 'rs-modal';
-    box.innerHTML = '<div class="rs-top"><b>📑 Đối chiếu bảng công</b><button type="button" onclick="shClose()" aria-label="Đóng">✕</button></div>' +
-        '<div class="rs-tabs"><button type="button" onclick="shClose();openRoster()">Nhập lịch</button><button type="button" onclick="shClose();openCheck()">Kiểm tra lịch</button><button type="button" class="on">Bảng công</button></div>' +
+    box.innerHTML = '<div class="rs-top"><b>✅ Kiểm tra lịch</b><button type="button" onclick="shClose()" aria-label="Đóng">✕</button></div>' +
+        '<div class="rs-tabs"><button type="button" onclick="shClose();openRoster()">Nhập lịch</button><button type="button" class="on">Kiểm tra lịch</button></div>' +
         '<div class="rs-scroll">' +
         '<div class="rs-card"><div class="rs-lab"><span>Dán bảng công</span><span style="display:flex;gap:6px"><button type="button" onclick="shPaste()">📥 Dán</button><button type="button" onclick="shClear()">Xoá</button></span></div>' +
         '<textarea id="shText" class="rs-ta" rows="4" placeholder="Dán bảng công đã copy (mỗi dòng một ngày, có ngày và giờ vào ra)" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="shRender()"></textarea>' +
@@ -6148,6 +5958,153 @@ function shCopy() {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
 }
 
+// ==========================================================
+// 🏢 CHỌN RẠP LÀM VIỆC + ẢNH BÌA
+// ==========================================================
+const BRANCH_KEY = 'galaxy_cinema_branch_v1';
+const BRANCH_ASKED_KEY = 'galaxy_cinema_branch_asked_v1';
+const COVER_KEY = 'galaxy_cinema_cover_v1';
+const BRANCH_DEFAULT = 'Galaxy CineO GO! An Lạc';
+const BRANCHES = [
+    { r: 'TP. Hồ Chí Minh', l: ['Galaxy CineX Thiso Mall Sala', 'Galaxy CineO GO! An Lạc', 'Galaxy CineO Coop Quang Trung', 'Galaxy Cine+ Parc Mall', 'Galaxy Cine+ Thiso Mall Phan Huy Ích', 'Galaxy Cinema Kinh Dương Vương', 'Galaxy Cinema Tân Bình', 'Galaxy Cinema Trung Chánh', 'Galaxy Cinema Nguyễn Văn Quá', 'Galaxy Cinema Nguyễn Du', 'Galaxy Cinema Coop Trường Chinh', 'Galaxy Cinema Co.opXtra Linh Trung', 'Galaxy Cinema Coop Huỳnh Tấn Phát'] },
+    { r: 'Miền Trung', l: ['Galaxy CineX AEON Mall Thanh Khê', 'Galaxy Cine+ Gold Coast Nha Trang', 'Galaxy Cine+ Vincom Vinh', 'Galaxy Cinema AEON Mall Huế', 'Galaxy Cinema Nha Trang Center', 'Galaxy Cinema Coop Buôn Ma Thuột', 'Galaxy Cinema City HUB Vinh', 'Galaxy Cinema Coop Đà Nẵng'] },
+    { r: 'Mê Kông', l: ['Galaxy CineO GO! Bến Tre', 'Galaxy Cinema Long Xuyên', 'Galaxy Cinema Sense City Cà Mau', 'Galaxy Cinema Sense City Bến Tre'] },
+    { r: 'Hà Nội', l: ['Galaxy CineX Hanoi Centre', 'Galaxy CineO Vincom Đan Phượng', 'Galaxy Cinema Mipec Long Biên'] },
+    { r: 'Miền Nam', l: ['Galaxy Cinema AEON Mall Tân An', 'Galaxy Cinema GO! Bà Rịa'] },
+    { r: 'Hải Phòng', l: ['Galaxy Cinema Hải Phòng'] },
+    { r: 'Quảng Ninh', l: ['Galaxy Cine+ AEON Mall Hạ Long'] }
+];
+
+function branchGet() { try { return localStorage.getItem(BRANCH_KEY) || BRANCH_DEFAULT; } catch (e) { return BRANCH_DEFAULT; } }
+// "Galaxy CineO GO! An Lạc" → "GO! An Lạc"
+function branchDisp(n) { return String(n).replace(/^Galaxy\s+(CineX|CineO|Cine\+|Cinema)\s+/i, '').trim() || String(n); }
+
+function branchApply() {
+    const d = branchDisp(branchGet());
+    document.querySelectorAll('.br-n').forEach(function (e) { e.textContent = d; });
+    document.querySelectorAll('.br-up').forEach(function (e) { e.textContent = d.toUpperCase(); });
+    document.title = 'Galaxy Cinema • ' + d + ' - Bảng Lương Cá Nhân';
+}
+
+function coverGet() { try { return localStorage.getItem(COVER_KEY) || ''; } catch (e) { return ''; } }
+
+function coverApply() {
+    const h = document.querySelector('header.header-photo');
+    if (!h) return;
+    const u = coverGet();
+    h.style.backgroundImage = u ? 'linear-gradient(90deg,rgba(245,128,32,.42),rgba(253,181,21,.30)),url("' + u + '")' : '';
+}
+
+function openBranchPicker() {
+    const old = document.getElementById('bpModal');
+    if (old) old.remove();
+    const box = document.createElement('div');
+    box.id = 'bpModal';
+    box.className = 'rs-modal';
+    box.innerHTML = '<div class="rs-top"><b>🏢 Rạp & ảnh bìa</b><button type="button" onclick="bpClose()" aria-label="Đóng">✕</button></div>' +
+        '<div class="rs-scroll">' +
+        '<div class="rs-card"><div class="rs-lab"><span>Ảnh bìa</span></div><div id="bpCover" class="bp-cover"></div>' +
+        '<div class="bp-acts"><label>🖼️ Chọn ảnh<input type="file" accept="image/*" style="display:none" onchange="coverPick(this)"></label><button type="button" onclick="coverReset()">Ảnh mặc định</button></div>' +
+        '<div id="bpMsg" class="rs-hint"></div></div>' +
+        '<div class="rs-card"><div class="rs-lab"><span>Rạp bạn làm việc</span></div><input id="bpSearch" class="bp-search" type="search" placeholder="Tìm rạp..." autocomplete="off" oninput="bpRender()"><div id="bpList"></div>' +
+        '<div class="rs-lab" style="margin-top:16px"><span>Không thấy rạp của bạn?</span></div><div style="display:flex;gap:8px"><input id="bpOther" class="bp-search" type="text" placeholder="Tự nhập tên rạp" autocomplete="off"><button type="button" class="rs-go" style="flex:none;padding:0 16px" onclick="bpOtherUse()">Dùng</button></div></div>' +
+        '</div>';
+    document.body.appendChild(box);
+    document.body.style.overflow = 'hidden';
+    bpCover(); bpRender();
+}
+
+function bpClose() {
+    try { localStorage.setItem(BRANCH_ASKED_KEY, '1'); } catch (e) {}
+    const b = document.getElementById('bpModal');
+    if (b) b.remove();
+    document.body.style.overflow = '';
+}
+
+function bpCover() {
+    const c = document.getElementById('bpCover');
+    if (!c) return;
+    const u = coverGet();
+    c.style.backgroundImage = u ? 'url("' + u + '")' : '';
+    if (!u) c.style.backgroundImage = getComputedStyle(document.querySelector('header.header-photo')).backgroundImage.replace(/^linear-gradient\([^)]*\([^)]*\)[^)]*\([^)]*\)\)\s*,\s*/, '');
+}
+
+function bpRender() {
+    const el = document.getElementById('bpList');
+    if (!el) return;
+    const q = rsNorm(document.getElementById('bpSearch').value), cur = branchGet();
+    let html = '';
+    BRANCHES.forEach(function (g) {
+        const items = g.l.filter(function (n) { return !q || rsNorm(n + ' ' + g.r).indexOf(q) >= 0; });
+        if (!items.length) return;
+        html += '<div class="bp-reg">' + g.r + ' · ' + items.length + ' rạp</div>' + items.map(function (n) {
+            const on = n === cur, i = BRANCHES.indexOf(g) + '_' + g.l.indexOf(n);
+            return '<button type="button" class="bp-item' + (on ? ' on' : '') + '" onclick="bpPick(\'' + i + '\')"><span class="k">' + (on ? '✓' : '') + '</span><span>' + n + '</span></button>';
+        }).join('');
+    });
+    if (cur && !BRANCHES.some(function (g) { return g.l.indexOf(cur) >= 0; }) && (!q || rsNorm(cur).indexOf(q) >= 0)) html = '<div class="bp-reg">Rạp bạn nhập</div><button type="button" class="bp-item on"><span class="k">✓</span><span>' + cur.replace(/</g, '&lt;') + '</span></button>' + html;
+    el.innerHTML = html || '<div class="rs-hint">Không tìm thấy rạp nào. Bạn có thể tự nhập tên bên dưới.</div>';
+}
+
+function bpPick(i) {
+    const p = i.split('_');
+    bpSet(BRANCHES[+p[0]].l[+p[1]]);
+}
+
+function bpOtherUse() {
+    const v = document.getElementById('bpOther').value.trim();
+    if (v) bpSet(v);
+}
+
+function bpSet(name) {
+    try { localStorage.setItem(BRANCH_KEY, name); } catch (e) {}
+    branchApply();
+    bpClose();
+    badgeToast('🏢 Đã chọn rạp ' + branchDisp(name));
+}
+
+// Đổi ảnh bìa: thu nhỏ ảnh rồi lưu trong máy
+function coverPick(inp) {
+    const f = inp.files && inp.files[0];
+    const msg = document.getElementById('bpMsg');
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = function () {
+        const img = new Image();
+        img.onload = function () {
+            const W = Math.min(1080, img.width), H = Math.round(img.height * W / img.width);
+            const c = document.createElement('canvas'); c.width = W; c.height = H;
+            c.getContext('2d').drawImage(img, 0, 0, W, H);
+            let url = c.toDataURL('image/jpeg', 0.82);
+            if (url.length > 900000) url = c.toDataURL('image/jpeg', 0.6);
+            try { localStorage.setItem(COVER_KEY, url); } catch (e) { msg.textContent = 'Ảnh quá lớn để lưu trong máy, bạn chọn ảnh nhỏ hơn nhé.'; return; }
+            coverApply(); bpCover(); msg.textContent = 'Đã đổi ảnh bìa ✓';
+        };
+        img.onerror = function () { msg.textContent = 'Không đọc được ảnh này.'; };
+        img.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+    inp.value = '';
+}
+
+function coverReset() {
+    try { localStorage.removeItem(COVER_KEY); } catch (e) {}
+    coverApply(); bpCover();
+    const m = document.getElementById('bpMsg'); if (m) m.textContent = 'Đã về ảnh mặc định.';
+}
+
+// Lần đầu mở bản này: hỏi bạn làm ở rạp nào (có thể bỏ qua, đổi lại bất cứ lúc nào ở đầu trang)
+function branchFirstAsk(tries) {
+    try { if (localStorage.getItem(BRANCH_ASKED_KEY) === '1' || localStorage.getItem(BRANCH_KEY)) return; } catch (e) { return; }
+    const busy = document.querySelector('.fixed.inset-0:not(.hidden):not(#streakPop), #streakPop, #ratePop');
+    if (busy) { if ((tries || 0) < 8) setTimeout(function () { branchFirstAsk((tries || 0) + 1); }, 3000); return; }
+    openBranchPicker();
+}
+
+branchApply();
+coverApply();
+window.addEventListener('load', function () { branchApply(); coverApply(); setTimeout(function () { branchFirstAsk(0); }, 2600); });
+
 function openPayrollMenu() {
     const old = document.getElementById('pmPop');
     if (old) old.remove();
@@ -6159,8 +6116,7 @@ function openPayrollMenu() {
     box.innerHTML = '<div class="sk-glow"></div><div class="sk-card"><div class="sk-top">CÔNG CỤ KỲ LƯƠNG</div>' +
         '<button type="button" class="pm-opt t1" onclick="' + go('openPastMonths') + '"><span class="ic">📚</span><span><b>Bổ sung lương</b><small>Nhập lương và giờ các tháng đã làm</small></span></button>' +
         '<button type="button" class="pm-opt t2" onclick="' + go('openRangeCalc') + '"><span class="ic">📅</span><span><b>Tính lương theo khoảng ngày</b><small>Chọn từ ngày nào đến ngày nào</small></span></button>' +
-        '<button type="button" class="pm-opt t2" onclick="' + go('openSheet') + '"><span class="ic">📑</span><span><b>Đối chiếu bảng công</b><small>Dán bảng công, so với ca bạn đã chấm</small></span></button>' +
-        '<button type="button" class="pm-opt t2" onclick="' + go('openCheck') + '"><span class="ic">✅</span><span><b>Kiểm tra lịch</b><small>Đối chiếu lịch khi quản lý nhờ kiểm tra</small></span></button>' +
+        '<button type="button" class="pm-opt t2" onclick="' + go('openSheet') + '"><span class="ic">✅</span><span><b>Kiểm tra lịch</b><small>Dán bảng công, so với ca bạn đã chấm</small></span></button>' +
         '<button type="button" class="pm-opt t2" onclick="' + go('openRoster') + '"><span class="ic">📋</span><span><b>Nhập lịch ca</b><small>Dán lịch quản lý gửi, đăng ký hàng loạt</small></span></button>' +
         '<button type="button" class="pm-opt t1" onclick="' + go('openPayslip') + '"><span class="ic">🧾</span><span><b>Tạo phiếu lương</b><small>Phiếu lương theo mẫu của Galaxy, từ dữ liệu của bạn</small></span></button>' +
         '<button type="button" class="pm-opt t3" onclick="' + go('openWrapped') + '"><span class="ic">🎞️</span><span><b>Wrapped kỳ lương</b><small>Xem tổng kết như một đoạn phim ngắn</small></span></button>' +
@@ -8680,14 +8636,15 @@ function submitWelcomeName() {
    Mỗi lần cập nhật app: (1) đổi APP_VERSION, (2) thêm 1 mục LÊN ĐẦU danh sách CHANGELOG.
    Lần đầu mở app sau khi cập nhật sẽ tự hiện popup liệt kê các mục mới.
    ========================================================== */
-var APP_VERSION = '3.7';
+var APP_VERSION = '3.9';
 var CHANGELOG = [
-    { v: '3.7', date: '12/12/2026', items: [
-        '📑 Đối chiếu bảng công: dán bảng công đã copy, app so từng ngày với ca bạn đã chấm (khớp, lệch giờ, khác, chưa ghi), cộng chênh lệch giờ và tiền ước tính, có nút cập nhật theo bảng công và sao chép danh sách lệch để gửi.',
-        '📋 Ba nút Nhập lịch, Kiểm tra lịch, Bảng công đặt ngay dưới ô "Hôm nay bạn có đi làm không?" ở tab Hôm Nay.'
+    { v: '3.9', date: '12/12/2026', items: [
+        '🏢 Chọn rạp bạn làm việc: bấm vào tên rạp ở đầu trang (mặc định GO! An Lạc) để chọn trong danh sách rạp Galaxy theo vùng, tìm nhanh hoặc tự nhập. Tên rạp đổi theo ở các màn và ảnh chia sẻ.',
+        '🖼️ Đổi ảnh bìa: cũng ở khung chọn rạp, chọn ảnh từ máy làm ảnh bìa đầu trang, hoặc về ảnh mặc định.'
     ] },
-    { v: '3.6', date: '11/12/2026', items: [
-        '✅ Kiểm tra lịch: khi quản lý nhờ kiểm tra lịch làm trước khi up HiStaff, bấm nút 📋 ở đầu trang rồi chọn tab Kiểm tra lịch. Dán tin nhắn, app tự đọc khoảng ngày và hạn báo sai sót (có đếm ngược), hiện lịch của bạn, đối chiếu với lịch quản lý nếu bạn dán, và soạn sẵn tin nhắn trả lời để sao chép.'
+    { v: '3.8', date: '12/12/2026', items: [
+        '✅ Kiểm tra lịch: dán bảng công đã copy, app so từng ngày với ca bạn đã chấm (khớp, lệch giờ, khác, chưa ghi), cộng chênh lệch giờ và tiền ước tính, có nút cập nhật theo bảng công và sao chép danh sách lệch để gửi.',
+        '📋 Hai nút Nhập lịch và Kiểm tra lịch đặt ngay dưới ô "Hôm nay bạn có đi làm không?" ở tab Hôm Nay.'
     ] },
     { v: '3.5', date: '10/12/2026', items: [
         '📋 Nút dán lịch ca thay chỗ nút AI ở đầu trang: bấm vào, dán lịch quản lý gửi, chọn ngày bắt đầu rồi đăng ký cả loạt ca. Khung nhập lịch gọn hơn, có công tắc ghi đè và nút đăng ký cố định ở đáy. Đã bỏ phần Hỏi AI; phụ đề Wrapped vẫn có, dùng lời dẫn có sẵn.'
