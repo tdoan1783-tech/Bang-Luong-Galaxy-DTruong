@@ -588,6 +588,32 @@ html.ios26 #psModal textarea{color:#111!important}
 .rs-cancel{flex:none;padding:14px 18px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);color:#fff;font-size:14px;font-weight:800}
 html.ios26 .rs-modal{background:linear-gradient(180deg,rgba(11,34,96,.97),rgba(5,15,44,.98))}
 html.ios26 .rs-modal textarea,html.ios26 .rs-modal input{box-sizing:border-box}
+.rs-tabs{flex:none;display:flex;gap:8px;padding:0 16px 10px}
+.rs-tabs button{flex:1;padding:9px 6px;border-radius:12px;background:rgba(255,255,255,.10);color:#cfe0ff;font-size:13px;font-weight:800}
+.rs-tabs button.on{background:linear-gradient(135deg,#f58020,#fdb515);color:#071a40}
+.ck-dl{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:12.5px;font-weight:800;background:rgba(253,181,21,.14);border:1px solid rgba(253,181,21,.45);color:#ffe7ad}
+.ck-dl.late{background:rgba(255,90,90,.14);border-color:rgba(255,120,120,.5);color:#ffb4b4}
+.ck-st{margin-left:auto;font-size:11px;font-weight:900;white-space:nowrap}
+.ck-ok{color:#6ee7a1}.ck-df{color:#ffd37a}.ck-na{color:#9db7e3}
+.ck-sub{margin:2px 0 0 6px;font-size:11.5px;color:#ffd37a}
+.ck-out{display:block;width:100%;box-sizing:border-box;min-height:150px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(3,14,40,.55);color:#fff;font-size:13.5px;line-height:1.5;resize:vertical}
+.ck-fill{display:block;width:100%;margin-top:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;font-weight:800}
+
+.sched-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sched-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 4px;border-radius:14px;background:rgba(7,26,64,.72);border:1px solid rgba(253,181,21,.5);color:#fff;font-size:12.5px;font-weight:800;line-height:1.15;text-align:center;-webkit-tap-highlight-color:transparent}
+.sched-btn span{font-size:17px;line-height:1}
+.sched-btn:active{transform:scale(.97)}
+.sh-day{padding:9px 11px;margin-top:6px;border-radius:12px;background:rgba(255,255,255,.07);border-left:3px solid var(--c,#9db7e3)}
+.sh-day.ok{padding:7px 11px}
+.sh-h{display:flex;align-items:center;gap:8px;font-size:13px;color:#fff}
+.sh-h b{min-width:66px}
+.sh-h .t{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#cfe0ff}
+.sh-l{margin-top:4px;font-size:12px;line-height:1.45;color:#cfe0ff}
+.sh-l i{font-style:normal;display:inline-block;min-width:62px;font-weight:800;color:#fdb515}
+.sh-use{margin-top:7px;padding:6px 12px;border-radius:99px;background:rgba(253,181,21,.18);border:1px solid rgba(253,181,21,.6);color:#ffe7ad;font-size:12px;font-weight:800}
+.sh-tot{padding:10px 12px;border-radius:12px;background:rgba(253,181,21,.12);border:1px solid rgba(253,181,21,.4);font-size:12.5px;line-height:1.6;color:#fff}
+.sh-tot b{color:#fdb515}
+
 .rn2-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:7px 10px;margin-top:6px;border-radius:10px;background:rgba(3,14,40,.5);color:#fff}
 .rn2-row b{font-family:ui-monospace,monospace}
 .rn2-row i{font-style:normal;color:#9db7e3;text-decoration:line-through;margin-right:6px;font-size:12px}
@@ -1303,6 +1329,13 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                         <i class="fa-solid fa-circle-xmark text-lg text-slate-400"></i> KHÔNG (OFF ⚪)
                     </button>
                 </div>
+            </div>
+
+            <!-- CÔNG CỤ LỊCH: nằm ngay dưới chỗ đăng ký ca -->
+            <div class="sched-tools">
+                <button type="button" class="sched-btn" onclick="openRoster()"><span>📋</span>Nhập lịch</button>
+                <button type="button" class="sched-btn" onclick="openCheck()"><span>✅</span>Kiểm tra lịch</button>
+                <button type="button" class="sched-btn" onclick="openSheet()"><span>📑</span>Bảng công</button>
             </div>
 
             <!-- FORM CHẤM CÔNG CHI TIẾT -->
@@ -5574,6 +5607,7 @@ function rsDefaultStart() {
 }
 
 function openRoster() {
+    shClose(); ckClose();
     const old = document.getElementById('rsModal');
     if (old) old.remove();
     RS = { rows: [], sel: 0, days: [], over: false };
@@ -5581,6 +5615,7 @@ function openRoster() {
     box.id = 'rsModal';
     box.className = 'rs-modal';
     box.innerHTML = '<div class="rs-top"><b>📋 Nhập lịch ca</b><button type="button" onclick="rsClose()" aria-label="Đóng">✕</button></div>' +
+        '<div class="rs-tabs"><button type="button" class="on">Nhập lịch</button><button type="button" onclick="openCheck()">Kiểm tra lịch</button><button type="button" onclick="openSheet()">Bảng công</button></div>' +
         '<div class="rs-scroll" id="rsBody">' +
         '<div class="rs-card"><div class="rs-lab"><span>Lịch quản lý gửi</span><span style="display:flex;gap:6px"><button type="button" onclick="rsPaste()">📥 Dán</button><button type="button" onclick="rsClear()">Xoá</button></span></div>' +
         '<textarea id="rsText" class="rs-ta" rows="3" placeholder="Dán dòng lịch của bạn vào đây" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="rsPreview()"></textarea>' +
@@ -5702,6 +5737,417 @@ function rsApply() {
     badgeToast('📋 Đã đăng ký ' + n + ' ngày vào lịch');
 }
 
+// ==========================================================
+// ✅ KIỂM TRA LỊCH: tin nhắn quản lý nhờ kiểm tra lịch làm trước khi up HiStaff
+// ==========================================================
+let CK = { mgr: null, deadline: null, timer: null, edited: false };
+
+function ckNearest(d, m) {
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    let best = null, bd = Infinity;
+    [t.getFullYear() - 1, t.getFullYear(), t.getFullYear() + 1].forEach(function (y) {
+        const x = new Date(y, m - 1, d), df = Math.abs(x - t);
+        if (df < bd) { bd = df; best = x; }
+    });
+    return best;
+}
+
+// Đọc khoảng ngày và hạn báo sai sót từ tin nhắn
+function ckParseMsg(txt) {
+    const t = String(txt).toLowerCase().replace(/[–—]/g, '-');
+    const o = { from: null, to: null, deadline: null };
+    let m = t.match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*(?:-|đến|tới)\s*(\d{1,2})\s*\/\s*(\d{1,2})/);
+    if (m) { o.from = ckNearest(+m[1], +m[2]); o.to = ckNearest(+m[3], +m[4]); }
+    else {
+        m = t.match(/(\d{1,2})\s*(?:-|đến|tới)\s*(\d{1,2})\s*\/\s*(\d{1,2})/);
+        if (m) { o.from = ckNearest(+m[1], +m[3]); o.to = ckNearest(+m[2], +m[3]); }
+    }
+    const d = t.match(/trước\s*(\d{1,2})\s*(?:h|giờ|:)\s*(\d{2})?\s*(sáng|trưa|chiều|tối)?\s*(ngày mai|hôm nay|mai|nay|\d{1,2}\s*\/\s*\d{1,2})?/);
+    if (d) {
+        let hh = +d[1];
+        const mm = d[2] ? +d[2] : 0, per = d[3] || '', w = (d[4] || '').replace(/\s/g, '');
+        if ((per === 'chiều' || per === 'tối') && hh < 12) hh += 12; else if (per === 'trưa' && hh >= 1 && hh <= 4) hh += 12;
+        const now = new Date();
+        let day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (w === 'mai' || w === 'ngàymai') day.setDate(day.getDate() + 1);
+        else if (/^\d{1,2}\/\d{1,2}$/.test(w)) { const p = w.split('/'); day = ckNearest(+p[0], +p[1]); }
+        let dl = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hh, mm);
+        if (!w && dl < now) dl.setDate(dl.getDate() + 1);
+        o.deadline = dl;
+    }
+    return o;
+}
+
+function ckLeft(dl) {
+    const ms = dl - new Date();
+    if (ms <= 0) return { late: true, text: 'Đã quá hạn' };
+    const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
+    return { late: false, text: 'Còn ' + (h ? h + ' giờ ' : '') + m + ' phút' };
+}
+
+function ckTick() {
+    const el = document.getElementById('ckDl');
+    if (!el || !CK.deadline) return;
+    const L = ckLeft(CK.deadline), d = CK.deadline;
+    el.className = 'ck-dl' + (L.late ? ' late' : '');
+    el.textContent = '⏰ Hạn báo sai sót: ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' ngày ' + pdFmt(d).slice(0, 5) + ' · ' + L.text;
+}
+
+function openCheck() {
+    rsClose(); shClose();
+    const old = document.getElementById('ckModal');
+    if (old) old.remove();
+    CK = { mgr: null, deadline: null, timer: null, edited: false };
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    const f = new Date(t); f.setDate(f.getDate() - 6);
+    const box = document.createElement('div');
+    box.id = 'ckModal';
+    box.className = 'rs-modal';
+    box.innerHTML = '<div class="rs-top"><b>✅ Kiểm tra lịch</b><button type="button" onclick="ckClose()" aria-label="Đóng">✕</button></div>' +
+        '<div class="rs-tabs"><button type="button" onclick="ckClose();openRoster()">Nhập lịch</button><button type="button" class="on">Kiểm tra lịch</button><button type="button" onclick="openSheet()">Bảng công</button></div>' +
+        '<div class="rs-scroll">' +
+        '<div class="rs-card"><div class="rs-lab"><span>Tin nhắn của quản lý</span><span style="display:flex;gap:6px"><button type="button" onclick="ckPaste(\'ckMsg\')">📥 Dán</button></span></div>' +
+        '<textarea id="ckMsg" class="rs-ta" rows="3" placeholder="Dán tin nhắn, ví dụ: kiểm tra giúp anh lịch làm từ 4-10/12, có sai sót nhắn anh sửa trước 12h trưa mai" oninput="ckMsgChange()"></textarea>' +
+        '<div id="ckDl" class="ck-dl" style="display:none"></div></div>' +
+        '<div class="rs-card"><div class="rs-line"><span>Từ ngày</span><input id="ckFrom" type="date" class="rs-date" value="' + formatDateISO(f) + '" onchange="ckChange()"></div>' +
+        '<div class="rs-line"><span>Đến ngày</span><input id="ckTo" type="date" class="rs-date" value="' + formatDateISO(t) + '" onchange="ckChange()"></div></div>' +
+        '<div class="rs-card"><div class="rs-lab"><span>Lịch trong app của bạn</span></div><div id="ckList"></div></div>' +
+        '<div class="rs-card"><div class="rs-lab"><span>Đối chiếu với lịch quản lý</span><span style="display:flex;gap:6px"><button type="button" onclick="ckPaste(\'ckRoster\')">📥 Dán</button></span></div>' +
+        '<textarea id="ckRoster" class="rs-ta" rows="2" placeholder="Dán dòng lịch quản lý (không bắt buộc), lịch tính từ ngày bắt đầu ở trên" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="ckRosterChange()"></textarea>' +
+        '<div id="ckFillWrap"></div></div>' +
+        '<div class="rs-card"><div class="rs-lab"><span>Tin nhắn trả lời quản lý</span></div><textarea id="ckOut" class="ck-out" oninput="CK.edited=true"></textarea></div>' +
+        '</div>' +
+        '<div class="rs-foot"><button type="button" class="rs-cancel" onclick="ckClose()">Đóng</button><button type="button" id="ckCopy" class="rs-go" onclick="ckCopy()">Sao chép tin nhắn</button></div>';
+    document.body.appendChild(box);
+    document.body.style.overflow = 'hidden';
+    CK.timer = setInterval(ckTick, 30000);
+    ckRender();
+}
+
+function ckClose() {
+    clearInterval(CK.timer);
+    const b = document.getElementById('ckModal');
+    if (b) b.remove();
+    document.body.style.overflow = '';
+}
+
+function ckPaste(id) {
+    const ta = document.getElementById(id);
+    const fail = function () { ta.focus(); };
+    try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+            navigator.clipboard.readText().then(function (t) { if (t) { ta.value = t; ta.dispatchEvent(new Event('input')); } else fail(); }, fail);
+            return;
+        }
+    } catch (e) {}
+    fail();
+}
+
+function ckMsgChange() {
+    const o = ckParseMsg(document.getElementById('ckMsg').value);
+    if (o.from && o.to) {
+        document.getElementById('ckFrom').value = formatDateISO(o.from);
+        document.getElementById('ckTo').value = formatDateISO(o.to);
+    }
+    CK.deadline = o.deadline;
+    const el = document.getElementById('ckDl');
+    el.style.display = o.deadline ? 'block' : 'none';
+    ckTick();
+    CK.edited = false;
+    ckRender();
+}
+
+function ckChange() { CK.edited = false; ckRender(); }
+
+function ckRosterChange() {
+    const txt = document.getElementById('ckRoster').value;
+    const rows = txt.split(/\r?\n/).map(rsParseLine).filter(function (r) { return r && r.days.length; });
+    let sel = 0;
+    const me = rsNorm((typeof appSettings !== 'undefined' && appSettings.userName) || '').split(' ').filter(Boolean);
+    if (me.length) {
+        const k = rows.findIndex(function (r) { const n = ' ' + rsNorm(r.name) + ' '; return me.every(function (w) { return n.indexOf(' ' + w + ' ') >= 0; }); });
+        if (k >= 0) sel = k;
+    }
+    CK.mgr = rows.length ? rows[sel].days : null;
+    CK.edited = false;
+    ckRender();
+}
+
+// Thông tin ca của app cho một ngày
+function ckApp(iso) {
+    const rec = attendanceDB[iso];
+    if (!rec) return { none: true };
+    if (!streakWorked(rec)) return { off: true };
+    const segs = recSegments(rec);
+    const c = calculateRecord(rec, iso);
+    return { work: true, start: segs[0].start, end: segs[segs.length - 1].end, code: recShiftCode(rec), hours: c.totalHours };
+}
+
+function ckHrs(h) { return (Math.round(h * 10) / 10).toString().replace('.', ',') + 'h'; }
+
+function ckRender() {
+    const f = document.getElementById('ckFrom').value, t = document.getElementById('ckTo').value;
+    const list = document.getElementById('ckList'), out = document.getElementById('ckOut'), fillWrap = document.getElementById('ckFillWrap');
+    if (!f || !t) return;
+    const from = pdParse(f), to = pdParse(t);
+    if (to < from) { list.innerHTML = '<div class="rs-msg">Ngày kết thúc phải sau ngày bắt đầu.</div>'; return; }
+    const n = Math.min(31, Math.round((to - from) / 86400000) + 1);
+    const DOW = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    const mgr = CK.mgr;
+    let work = 0, hours = 0, none = 0, ok = 0, diff = 0, fillable = [];
+    const diffs = [], lines = [], missing = [];
+    let html = '';
+    for (let i = 0; i < n; i++) {
+        const dt = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i), iso = formatDateISO(dt);
+        const dd = String(dt.getDate()).padStart(2, '0') + '/' + String(dt.getMonth() + 1).padStart(2, '0');
+        const a = ckApp(iso), m = mgr ? mgr[i] : null;
+        let st = '', sub = '', col = '#9db7e3', body = '';
+        if (a.work) { work++; hours += a.hours; col = MS_COL[shiftLabel((attendanceDB[iso].shift), a.start, a.end)] || '#9db7e3'; body = '<span class="t">' + a.start + '–' + a.end + '</span><span class="rs-tag" style="color:' + col + '">' + withDoor(a.code) + '</span><span class="h">' + ckHrs(a.hours) + '</span>'; lines.push('- ' + DOW[dt.getDay()] + ' ' + dd + ': ' + a.start + '–' + a.end + ' (' + a.code + ', ' + ckHrs(a.hours) + ')'); }
+        else if (a.off) { body = '<span>Nghỉ</span>'; lines.push('- ' + DOW[dt.getDay()] + ' ' + dd + ': nghỉ'); }
+        else { none++; body = '<span class="ck-na">Chưa có dữ liệu</span>'; missing.push(dd); }
+        if (m) {
+            const same = a.none ? null : ((a.off && m.off) || (a.work && !m.off && a.start === m.start && a.end === m.end));
+            const mtxt = m.off ? 'nghỉ' : m.start + '–' + m.end + (m.code ? ' (' + String(m.code).toUpperCase() + ')' : '');
+            if (same === null) { st = '<span class="ck-st ck-na">❔ chưa có</span>'; sub = 'Lịch quản lý: ' + mtxt; if (!m.off || true) fillable.push({ iso: iso, m: m }); }
+            else if (same) { st = '<span class="ck-st ck-ok">✅ khớp</span>'; ok++; }
+            else { st = '<span class="ck-st ck-df">⚠ khác</span>'; diff++; sub = 'Lịch quản lý: ' + mtxt;
+                diffs.push('- ' + dd + ': ' + (m.off ? 'lịch ghi nghỉ, em có làm ' + a.start + '–' + a.end : (a.off ? 'lịch ghi ' + m.start + '–' + m.end + ', em nghỉ' : 'lịch ghi ' + m.start + '–' + m.end + ', em làm ' + a.start + '–' + a.end))); }
+        }
+        html += '<div class="rs-row' + (a.off ? ' off' : '') + '" style="--c:' + (a.work ? col : '#4a5b85') + '"><span class="d">' + DOW[dt.getDay()] + ' ' + dd + '</span>' + body + (st ? '<span style="margin-left:auto"></span>' + st : '') + '</div>' + (sub ? '<div class="ck-sub">' + sub + '</div>' : '');
+    }
+    list.innerHTML = '<div class="rs-sum">' + n + ' ngày · ' + work + ' ngày làm · ' + ckHrs(hours) + (none ? ' · ' + none + ' ngày chưa có dữ liệu' : '') + (mgr ? ' · ' + ok + ' khớp, ' + diff + ' khác' : '') + '</div>' + html;
+    // nút ghi các ngày còn thiếu theo lịch quản lý
+    CK.fill = fillable;
+    fillWrap.innerHTML = fillable.length ? '<button type="button" class="ck-fill" onclick="ckFill()">Ghi ' + fillable.length + ' ngày chưa có theo lịch quản lý</button>' : '';
+    // tin nhắn trả lời
+    if (!CK.edited) {
+        const range = pdFmt(from).slice(0, 5) + '–' + pdFmt(to).slice(0, 5);
+        let msg;
+        if (mgr && diffs.length) msg = 'Dạ anh, em kiểm tra lịch làm ' + range + ' thì có sai sót:\n' + diffs.join('\n') + '\nAnh sửa giúp em' + (CK.deadline ? ' trước ' + String(CK.deadline.getHours()).padStart(2, '0') + ':' + String(CK.deadline.getMinutes()).padStart(2, '0') + ' ngày ' + pdFmt(CK.deadline).slice(0, 5) : '') + ' nhé. Em cảm ơn anh.';
+        else if (mgr && ok) msg = 'Dạ anh, em đã kiểm tra lịch làm ' + range + ', lịch khớp với em, không có sai sót ạ. Em cảm ơn anh.';
+        else msg = 'Dạ anh, em đã kiểm tra lịch làm ' + range + ':\n' + (lines.join('\n') || '(chưa có ca nào trong app)') + '\nTổng ' + work + ' ngày, ' + ckHrs(hours) + '.' + (missing.length ? ' Ngày ' + missing.join(', ') + ' em chưa ghi trong app, em sẽ xem lại.' : '') + ' Em xác nhận ' + (missing.length ? 'các ngày trên' : 'lịch') + ' đúng ạ. Em cảm ơn anh.';
+        out.value = msg;
+    }
+}
+
+function ckFill() {
+    let n = 0;
+    (CK.fill || []).forEach(function (x) {
+        if (attendanceDB[x.iso]) return;
+        attendanceDB[x.iso] = x.m.off ? { shift: 'OFF', startTime: '00:00', endTime: '00:00', mates: [] }
+            : { shift: rsShift(x.m.code, x.m.start).shift, startTime: x.m.start, endTime: x.m.end, mates: [] };
+        n++;
+    });
+    saveDataToStorage();
+    try { renderActiveTab(); } catch (e) {}
+    try { streakAfterChange(); } catch (e) {}
+    CK.edited = false;
+    ckRender();
+    badgeToast('✅ Đã ghi ' + n + ' ngày theo lịch quản lý');
+}
+
+function ckCopy() {
+    const text = document.getElementById('ckOut').value, btn = document.getElementById('ckCopy');
+    const done = function () { btn.textContent = 'Đã sao chép ✓'; setTimeout(function () { btn.textContent = 'Sao chép tin nhắn'; }, 1800); };
+    const fallback = function () {
+        const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) {} t.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+
+// ==========================================================
+// 📑 ĐỐI CHIẾU BẢNG CÔNG: dán bảng công, app so từng ngày với dữ liệu bạn đã chấm
+// ==========================================================
+let SH = { days: [], list: [] };
+
+function shDate(line) {
+    const t = line.replace(/\b\d{1,2}:\d{2}\b/g, ' ');
+    let m = t.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = t.match(/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4}|\d{2})\b/);
+    if (m) return new Date(m[3].length === 2 ? 2000 + (+m[3]) : +m[3], +m[2] - 1, +m[1]);
+    m = t.match(/\b(\d{1,2})\/(\d{1,2})\b/);
+    if (m && +m[1] >= 1 && +m[1] <= 31 && +m[2] >= 1 && +m[2] <= 12) return ckNearest(+m[1], +m[2]);
+    return null;
+}
+
+// Trả về { days: [{iso, dt, off, start, end, code, hours}], mode }
+function shParse(text, startIso) {
+    const lines = String(text).split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    const map = {}, order = [];
+    let dated = 0;
+    lines.forEach(function (line) {
+        const dt = shDate(line);
+        if (!dt) return;
+        const times = line.match(/\b\d{1,2}:\d{2}\b/g) || [];
+        const rest = line.replace(/\b\d{1,2}:\d{2}\b/g, ' ');
+        const isOff = /\b(nghỉ|nghi|off)\b/i.test(line) && times.length < 2;
+        if (times.length < 2 && !isOff) return;
+        dated++;
+        const iso = formatDateISO(dt);
+        let o;
+        if (isOff) o = { off: true };
+        else {
+            const s = rsPad(times[0]), e = rsPad(times[1]);
+            const calc = ((rsMin(e) - rsMin(s) + 1440) % 1440) / 60;
+            let hours = calc;
+            const hm = times.slice(2).find(function (x) { return Math.abs(rsMin(x) / 60 - calc) < 0.02; });
+            const dec = rest.match(/\b(\d{1,2}[.,]\d{1,2})\s*(?:h|giờ)?\b/);
+            if (times[2] && !hm && /^\d{1,2}:\d{2}$/.test(times[2]) && rsMin(times[2]) <= 16 * 60 && times.length === 3) hours = rsMin(times[2]) / 60;
+            else if (dec && !hm) hours = parseFloat(dec[1].replace(',', '.')) || calc;
+            const cm = rest.match(/\b(CO|US|LB|CLOSE|CL)\b/i);
+            o = { off: false, start: s, end: e, code: cm ? cm[1].toUpperCase() : '', hours: hours };
+        }
+        if (map[iso]) {
+            const p = map[iso];
+            if (!p.off && !o.off) { p.end = o.end; p.hours += o.hours; if (!p.code) p.code = o.code; }
+            else if (p.off && !o.off) map[iso] = Object.assign({ iso: iso, dt: dt }, o);
+        } else { map[iso] = Object.assign({ iso: iso, dt: dt }, o); order.push(iso); }
+    });
+    if (dated) return { days: order.map(function (k) { return map[k]; }).sort(function (a, b) { return a.dt - b.dt; }), mode: 'dated' };
+    // dạng một hàng (như lịch quản lý): ngày bắt đầu lấy từ ô chọn
+    const rows = lines.map(rsParseLine).filter(function (r) { return r && r.days.length; });
+    if (!rows.length || !startIso) return { days: [], mode: '' };
+    let sel = 0;
+    const me = rsNorm((typeof appSettings !== 'undefined' && appSettings.userName) || '').split(' ').filter(Boolean);
+    if (me.length) { const k = rows.findIndex(function (r) { const n = ' ' + rsNorm(r.name) + ' '; return me.every(function (w) { return n.indexOf(' ' + w + ' ') >= 0; }); }); if (k >= 0) sel = k; }
+    const base = pdParse(startIso);
+    return {
+        mode: 'row', days: rows[sel].days.map(function (d, i) {
+            const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+            if (d.off) return { iso: formatDateISO(dt), dt: dt, off: true };
+            const calc = ((rsMin(d.end) - rsMin(d.start) + 1440) % 1440) / 60;
+            return { iso: formatDateISO(dt), dt: dt, off: false, start: d.start, end: d.end, code: (d.code || '').toUpperCase(), hours: d.hours && rsIsTime(d.hours) ? rsMin(d.hours) / 60 : calc };
+        })
+    };
+}
+
+function openSheet() {
+    rsClose(); ckClose();
+    const old = document.getElementById('shModal');
+    if (old) old.remove();
+    const per = getPayrollPeriodRange(new Date());
+    const box = document.createElement('div');
+    box.id = 'shModal';
+    box.className = 'rs-modal';
+    box.innerHTML = '<div class="rs-top"><b>📑 Đối chiếu bảng công</b><button type="button" onclick="shClose()" aria-label="Đóng">✕</button></div>' +
+        '<div class="rs-tabs"><button type="button" onclick="shClose();openRoster()">Nhập lịch</button><button type="button" onclick="shClose();openCheck()">Kiểm tra lịch</button><button type="button" class="on">Bảng công</button></div>' +
+        '<div class="rs-scroll">' +
+        '<div class="rs-card"><div class="rs-lab"><span>Dán bảng công</span><span style="display:flex;gap:6px"><button type="button" onclick="shPaste()">📥 Dán</button><button type="button" onclick="shClear()">Xoá</button></span></div>' +
+        '<textarea id="shText" class="rs-ta" rows="4" placeholder="Dán bảng công đã copy (mỗi dòng một ngày, có ngày và giờ vào ra)" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="shRender()"></textarea>' +
+        '<div class="rs-hint">App so từng ngày với ca bạn đã chấm trong app. Bảng công không ghi ngày (dạng một hàng như lịch quản lý) thì dùng ngày bắt đầu bên dưới.</div></div>' +
+        '<div class="rs-card"><div class="rs-line"><span>Bắt đầu từ ngày (nếu không ghi ngày)</span><input id="shStart" type="date" class="rs-date" value="' + formatDateISO(per.startDate) + '" onchange="shRender()"></div></div>' +
+        '<div id="shRes"></div></div>' +
+        '<div class="rs-foot"><button type="button" class="rs-cancel" onclick="shClose()">Đóng</button><button type="button" id="shCopyBtn" class="rs-go" onclick="shCopy()" disabled>Sao chép danh sách lệch</button></div>';
+    document.body.appendChild(box);
+    document.body.style.overflow = 'hidden';
+}
+
+function shClose() {
+    const b = document.getElementById('shModal');
+    if (b) b.remove();
+    document.body.style.overflow = '';
+}
+
+function shClear() { document.getElementById('shText').value = ''; shRender(); }
+
+function shPaste() {
+    const ta = document.getElementById('shText');
+    const fail = function () { ta.focus(); };
+    try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+            navigator.clipboard.readText().then(function (t) { if (t) { ta.value = t; shRender(); } else fail(); }, fail);
+            return;
+        }
+    } catch (e) {}
+    fail();
+}
+
+function shRender() {
+    const res = document.getElementById('shRes'), btn = document.getElementById('shCopyBtn');
+    if (!res) return;
+    const txt = document.getElementById('shText').value;
+    SH.days = []; SH.list = [];
+    if (!txt.trim()) { res.innerHTML = ''; btn.disabled = true; return; }
+    const parsed = shParse(txt, document.getElementById('shStart').value);
+    if (!parsed.days.length) {
+        res.innerHTML = '<div class="rs-msg" style="margin:0 4px">Chưa đọc được bảng công này. Gửi mình một mẫu bảng công thật (có thể xoá tên và số liệu nhạy cảm) để mình chỉnh cho khớp.</div>';
+        btn.disabled = true; return;
+    }
+    const DOW = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    let ok = 0, bad = 0, miss = 0, shH = 0, apH = 0, pay = 0, html = '';
+    const lines = [];
+    parsed.days.forEach(function (d, idx) {
+        const a = ckApp(d.iso);
+        const dd = String(d.dt.getDate()).padStart(2, '0') + '/' + String(d.dt.getMonth() + 1).padStart(2, '0');
+        const lab = DOW[d.dt.getDay()] + ' ' + dd;
+        const sTxt = d.off ? 'nghỉ' : d.start + '–' + d.end + (d.code ? ' (' + d.code + ')' : '') + ' · ' + ckHrs(d.hours);
+        const aTxt = a.none ? 'chưa có dữ liệu' : (a.off ? 'nghỉ' : a.start + '–' + a.end + ' (' + a.code + ') · ' + ckHrs(a.hours));
+        const sh = d.off ? 0 : d.hours, ap = a.work ? a.hours : 0;
+        let kind, st, col = '#9db7e3';
+        if (a.none) { kind = 'miss'; st = '<span class="ck-st ck-na">❔ app chưa ghi</span>'; miss++; }
+        else if ((d.off && a.off) || (!d.off && a.work && d.start === a.start && d.end === a.end)) { kind = 'ok'; st = '<span class="ck-st ck-ok">✅ khớp</span>'; ok++; }
+        else if (!d.off && a.work && Math.abs(sh - ap) < 0.05) { kind = 'near'; st = '<span class="ck-st ck-df">≈ lệch giờ vào/ra</span>'; bad++; }
+        else { kind = 'diff'; st = '<span class="ck-st ck-df">⚠ khác</span>'; bad++; }
+        if (kind !== 'miss') { shH += sh; apH += ap; pay += (sh - ap) * baseRateFor(d.iso); } else { shH += sh; }
+        if (!d.off && a.work) col = MS_COL[shiftLabel(attendanceDB[d.iso].shift, a.start, a.end)] || col;
+        SH.list.push({ d: d, kind: kind });
+        if (kind === 'ok') html += '<div class="sh-day ok" style="--c:' + col + '"><div class="sh-h"><b>' + lab + '</b><span class="t">' + (d.off ? 'Nghỉ' : d.start + '–' + d.end) + '</span>' + st.replace('class="ck-st', 'style="margin-left:auto" class="ck-st') + '</div></div>';
+        else {
+            html += '<div class="sh-day" style="--c:' + col + '"><div class="sh-h"><b>' + lab + '</b>' + st.replace('class="ck-st', 'style="margin-left:auto" class="ck-st') + '</div>' +
+                '<div class="sh-l"><i>Bảng công</i>' + sTxt + '</div><div class="sh-l"><i>App của bạn</i>' + aTxt + '</div>' +
+                '<button type="button" class="sh-use" onclick="shUse(' + (SH.list.length - 1) + ')">Dùng theo bảng công</button></div>';
+            if (kind !== 'miss') lines.push('- ' + lab + ': bảng công ' + sTxt + '; em ghi ' + aTxt);
+        }
+    });
+    SH.lines = lines;
+    const diffH = shH - apH;
+    res.innerHTML = '<div class="rs-card"><div class="rs-lab"><span>Kết quả đối chiếu</span></div>' +
+        '<div class="sh-tot">' + parsed.days.length + ' ngày trong bảng công: <b>' + ok + ' khớp</b>, <b>' + bad + ' khác</b>' + (miss ? ', <b>' + miss + ' app chưa ghi</b>' : '') + '.<br>' +
+        'Tổng giờ: bảng công <b>' + ckHrs(shH) + '</b> · app <b>' + ckHrs(apH) + '</b>' + (Math.abs(diffH) >= 0.05 ? ' · chênh <b>' + (diffH > 0 ? '+' : '') + ckHrs(diffH) + '</b> (khoảng ' + (pay > 0 ? '+' : '') + Math.round(pay).toLocaleString('vi-VN') + ' ₫ theo lương cơ bản)' : ' · không chênh') + '.</div>' +
+        (bad + miss ? '<button type="button" class="ck-fill" onclick="shUseAll()">Cập nhật ' + (bad + miss) + ' ngày theo bảng công</button>' : '') + html + '</div>';
+    btn.disabled = !lines.length;
+}
+
+function shApplyOne(d) {
+    const ex = attendanceDB[d.iso] || {};
+    const rec = d.off ? { shift: 'OFF', startTime: '00:00', endTime: '00:00', mates: ex.mates || [] }
+        : { shift: rsShift(d.code, d.start).shift, startTime: d.start, endTime: d.end, mates: ex.mates || [] };
+    if (ex.holiday) { rec.holiday = true; if (ex.holidayName) rec.holidayName = ex.holidayName; }
+    attendanceDB[d.iso] = rec;
+}
+
+function shAfter(n) {
+    saveDataToStorage();
+    try { renderActiveTab(); } catch (e) {}
+    try { streakAfterChange(); } catch (e) {}
+    shRender();
+    badgeToast('📑 Đã cập nhật ' + n + ' ngày theo bảng công');
+}
+
+function shUse(i) { const x = SH.list[i]; if (x) { shApplyOne(x.d); shAfter(1); } }
+
+function shUseAll() {
+    let n = 0;
+    SH.list.forEach(function (x) { if (x.kind !== 'ok') { shApplyOne(x.d); n++; } });
+    shAfter(n);
+}
+
+function shCopy() {
+    if (!SH.lines || !SH.lines.length) return;
+    const text = 'Dạ anh/chị, em đối chiếu bảng công thì có chênh lệch:\n' + SH.lines.join('\n') + '\nNhờ anh/chị kiểm tra lại giúp em ạ. Em cảm ơn.';
+    const btn = document.getElementById('shCopyBtn');
+    const done = function () { btn.textContent = 'Đã sao chép ✓'; setTimeout(function () { btn.textContent = 'Sao chép danh sách lệch'; }, 1800); };
+    const fallback = function () {
+        const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) {} t.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+
 function openPayrollMenu() {
     const old = document.getElementById('pmPop');
     if (old) old.remove();
@@ -5713,6 +6159,8 @@ function openPayrollMenu() {
     box.innerHTML = '<div class="sk-glow"></div><div class="sk-card"><div class="sk-top">CÔNG CỤ KỲ LƯƠNG</div>' +
         '<button type="button" class="pm-opt t1" onclick="' + go('openPastMonths') + '"><span class="ic">📚</span><span><b>Bổ sung lương</b><small>Nhập lương và giờ các tháng đã làm</small></span></button>' +
         '<button type="button" class="pm-opt t2" onclick="' + go('openRangeCalc') + '"><span class="ic">📅</span><span><b>Tính lương theo khoảng ngày</b><small>Chọn từ ngày nào đến ngày nào</small></span></button>' +
+        '<button type="button" class="pm-opt t2" onclick="' + go('openSheet') + '"><span class="ic">📑</span><span><b>Đối chiếu bảng công</b><small>Dán bảng công, so với ca bạn đã chấm</small></span></button>' +
+        '<button type="button" class="pm-opt t2" onclick="' + go('openCheck') + '"><span class="ic">✅</span><span><b>Kiểm tra lịch</b><small>Đối chiếu lịch khi quản lý nhờ kiểm tra</small></span></button>' +
         '<button type="button" class="pm-opt t2" onclick="' + go('openRoster') + '"><span class="ic">📋</span><span><b>Nhập lịch ca</b><small>Dán lịch quản lý gửi, đăng ký hàng loạt</small></span></button>' +
         '<button type="button" class="pm-opt t1" onclick="' + go('openPayslip') + '"><span class="ic">🧾</span><span><b>Tạo phiếu lương</b><small>Phiếu lương theo mẫu của Galaxy, từ dữ liệu của bạn</small></span></button>' +
         '<button type="button" class="pm-opt t3" onclick="' + go('openWrapped') + '"><span class="ic">🎞️</span><span><b>Wrapped kỳ lương</b><small>Xem tổng kết như một đoạn phim ngắn</small></span></button>' +
@@ -8232,8 +8680,15 @@ function submitWelcomeName() {
    Mỗi lần cập nhật app: (1) đổi APP_VERSION, (2) thêm 1 mục LÊN ĐẦU danh sách CHANGELOG.
    Lần đầu mở app sau khi cập nhật sẽ tự hiện popup liệt kê các mục mới.
    ========================================================== */
-var APP_VERSION = '3.5';
+var APP_VERSION = '3.7';
 var CHANGELOG = [
+    { v: '3.7', date: '12/12/2026', items: [
+        '📑 Đối chiếu bảng công: dán bảng công đã copy, app so từng ngày với ca bạn đã chấm (khớp, lệch giờ, khác, chưa ghi), cộng chênh lệch giờ và tiền ước tính, có nút cập nhật theo bảng công và sao chép danh sách lệch để gửi.',
+        '📋 Ba nút Nhập lịch, Kiểm tra lịch, Bảng công đặt ngay dưới ô "Hôm nay bạn có đi làm không?" ở tab Hôm Nay.'
+    ] },
+    { v: '3.6', date: '11/12/2026', items: [
+        '✅ Kiểm tra lịch: khi quản lý nhờ kiểm tra lịch làm trước khi up HiStaff, bấm nút 📋 ở đầu trang rồi chọn tab Kiểm tra lịch. Dán tin nhắn, app tự đọc khoảng ngày và hạn báo sai sót (có đếm ngược), hiện lịch của bạn, đối chiếu với lịch quản lý nếu bạn dán, và soạn sẵn tin nhắn trả lời để sao chép.'
+    ] },
     { v: '3.5', date: '10/12/2026', items: [
         '📋 Nút dán lịch ca thay chỗ nút AI ở đầu trang: bấm vào, dán lịch quản lý gửi, chọn ngày bắt đầu rồi đăng ký cả loạt ca. Khung nhập lịch gọn hơn, có công tắc ghi đè và nút đăng ký cố định ở đáy. Đã bỏ phần Hỏi AI; phụ đề Wrapped vẫn có, dùng lời dẫn có sẵn.'
     ] },
