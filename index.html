@@ -729,6 +729,33 @@ details[open]>.fc-sum .ms-chev{transform:rotate(180deg)}
 .wr-ym i b{font-size:11px;font-weight:900}.wr-ym i em{font-style:normal;font-size:9.5px;font-weight:800}
 .wr-ym i.on{background:#fdb515;color:#071a40;box-shadow:0 0 12px rgba(253,181,21,.7)}
 @keyframes ywPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+/* ===== Slide "Trung bình mỗi tháng": cả năm, nửa đầu, nửa cuối ===== */
+.wrap-emoji:empty{display:none}
+.wr-ya{width:100%;max-width:332px;margin-top:2px}
+.wr-ya-plot{position:relative;height:118px;padding-top:14px}
+.wr-ya-cols{display:flex;align-items:flex-end;gap:4px;height:100%}
+.wr-ya-cols .c{flex:1;min-width:0;height:100%;position:relative}
+.wr-ya-cols .c i{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:6px 6px 2px 2px;animation:yaBar .9s cubic-bezier(.2,.8,.2,1) forwards}
+.wr-ya-cols .c.a i{background:linear-gradient(180deg,#2f7be0,#034ea2)}
+.wr-ya-cols .c.b i{background:linear-gradient(180deg,#ffffff,#c4e9f2)}
+.wr-ya-cols .c.top i{background:linear-gradient(180deg,#fdb515,#f58020);box-shadow:0 0 12px rgba(253,181,21,.85)}
+.wr-ya-cols .c em{position:absolute;left:-2px;right:-2px;text-align:center;font-style:normal;font-size:8.5px;font-weight:900;line-height:1;opacity:0;animation:yaIn .4s 1.1s forwards}
+@keyframes yaBar{to{height:var(--h)}}
+@keyframes yaIn{to{opacity:1}}
+.wr-ya-line{position:absolute;left:0;right:0;border-top:2px dashed rgba(7,26,64,.7);height:0;pointer-events:none}
+.wr-ya-line u{position:absolute;right:0;top:-15px;text-decoration:none;font-size:9px;font-weight:900;padding:1px 6px;border-radius:99px;background:#071a40;color:#fff}
+.wr-ya-lab{display:flex;gap:4px;margin-top:3px}
+.wr-ya-lab b{flex:1;text-align:center;font-size:9px;font-weight:900}
+.wr-ya-lab b:nth-child(-n+6){color:#034ea2}
+.wr-ya-half{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.wr-ya-half .hc{padding:9px 8px;border-radius:14px;text-align:left;background:rgba(7,26,64,.20);border:1.5px solid rgba(7,26,64,.25);display:flex;flex-direction:column;gap:2px;animation:ywPop .5s cubic-bezier(.2,1.4,.4,1) .5s both}
+.wr-ya-half .hc.b{background:rgba(255,255,255,.34);animation-delay:.7s}
+.wr-ya-half small{font-size:8.5px;font-weight:900;letter-spacing:.04em;opacity:.8}
+.wr-ya-half strong{font-size:13.5px;font-weight:900;font-family:ui-monospace,Menlo,monospace;line-height:1.1}
+.wr-ya-half span{font-size:10px;font-weight:800;opacity:.85}
+.wr-ya-half .dl{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:99px;font-size:9.5px;font-weight:900;background:#071a40;color:#9ff0c2;align-self:flex-start}
+.wr-ya-half .dl.dn{color:#ffb4b4}
+
 .wr-yb{display:flex;align-items:flex-end;gap:4px;height:140px;width:100%;max-width:320px;margin-top:8px;padding:0 2px}
 .wr-yb div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:9px;font-weight:800}
 .wr-yb div em{font-style:normal;font-size:8.5px;margin-bottom:2px;color:#fff}
@@ -3903,6 +3930,7 @@ function wrGifHtml(s) {
 loadGifs();
 
 function wrBigCls(s) {
+    if (s.scene === 'yavg') return ' sm';
     if (s.fmt !== 'money') return '';
     const L = wrFmt(s.num, 'money').length;
     return L >= 12 ? ' xs' : (L >= 10 ? ' sm' : '');
@@ -4525,7 +4553,7 @@ function ywBuild(ys) {
     if (rs.hours > 0) sl.push({ bg: 'linear-gradient(160deg,#034ea2,#1a2f8a)', fg: '#fff', emoji: '⏱️', scene: 'hours', kicker: 'Tổng giờ làm cả năm', num: rs.hours, fmt: 'dec1', unit: 'giờ', sub: 'bằng khoảng ' + Math.floor(rs.hours / 2) + ' bộ phim dài 2 tiếng! 🍿', deco: ['⏱️', '🎞️', '✨', '🍿', '🎬', '✨'] });
     sl.push({ bg: 'linear-gradient(160deg,#f58020,#c8102e)', fg: '#fff', emoji: '🏆', scene: 'ybest', kicker: 'Tháng bạn kiếm nhiều nhất', num: ys.best.total, fmt: 'money', unit: '', sub: 'Tháng ' + ys.best.m + ' (' + wrDM(ys.best.range.startDate) + ' – ' + wrDM(ys.best.range.endDate) + ')', deco: ['🏆', '🥇', '✨', '🎉', '🥇', '✨'] });
     sl.push({ bg: 'linear-gradient(160deg,#00b7e6,#034ea2)', fg: '#fff', emoji: '📈', scene: 'ybars', kicker: 'Hành trình 12 tháng', big: 'Từng tháng một', sub: 'Cột vàng là tháng cao nhất của bạn', deco: ['📈', '✨', '💪', '⭐', '✨', '🚀'] });
-    sl.push({ bg: 'linear-gradient(160deg,#8dc63f,#00b7e6)', fg: '#071a40', emoji: '📊', scene: 'yavg', kicker: 'Trung bình mỗi tháng', num: ys.avgM, fmt: 'money', unit: '', sub: (Math.round(ys.avgD * 10) / 10) + ' ngày/tháng · khoảng ' + formatVND(Math.round(ys.perDay)) + ' mỗi ngày làm', deco: ['📊', '✨', '💡', '⭐', '✨', '💎'] });
+    sl.push({ bg: 'linear-gradient(160deg,#8dc63f,#00b7e6)', fg: '#071a40', emoji: '', scene: 'yavg', kicker: 'Trung bình mỗi tháng · cả năm', num: ys.avgM, fmt: 'money', unit: '', sub: (Math.round(ys.avgD * 10) / 10) + ' ngày/tháng · khoảng ' + formatVND(Math.round(ys.perDay)) + ' mỗi ngày làm', deco: ['📊', '✨', '💡', '⭐', '✨', '💎'] });
     if (rs.richest) sl.push({ bg: 'linear-gradient(160deg,#fdb515,#c8102e)', fg: '#fff', emoji: '🥇', scene: 'richest', kicker: 'Ca nhiều tiền nhất cả năm', num: rs.richest.pay, fmt: 'money', unit: '', sub: DOW_FULL[rs.richest.date.getDay()] + ' ' + wrDM(rs.richest.date) + ' · ' + wrShiftTxt(rs.richest), deco: ['🏆', '🥇', '✨', '🎉', '🥇', '✨'] });
     if (rs.longest) sl.push({ bg: 'linear-gradient(160deg,#00b7e6,#034ea2)', fg: '#fff', emoji: '🕰️', scene: 'longest', kicker: 'Ca làm lâu nhất cả năm', num: rs.longest.hours, fmt: 'dec1', unit: 'giờ', sub: DOW_FULL[rs.longest.date.getDay()] + ' ' + wrDM(rs.longest.date) + ' · ' + wrShiftTxt(rs.longest), deco: ['🕰️', '💪', '✨', '😤', '💪', '✨'] });
     if (rs.bestStreak > 1) sl.push({ bg: 'linear-gradient(160deg,#f58020,#9d0c23)', fg: '#fff', emoji: '🔥', scene: 'streak', kicker: 'Chuỗi làm dài nhất cả năm', num: rs.bestStreak, fmt: 'int', unit: 'ngày liên tiếp', sub: 'từ ' + wrDM(rs.bestStart) + ' đến ' + wrDM(rs.bestEnd) + ' · quá bền bỉ!', deco: ['🔥', '💥', '✨', '🔥', '⚡', '✨'] });
@@ -4558,9 +4586,27 @@ function wrSceneYear(s, ys) {
             }).join('') + '</div><div class="wr-legend">đơn vị: triệu đồng</div>';
             break;
         }
-        case 'yavg':
+        case 'yavg': {
             bg = wrRain(['💡', '✨', '⭐'], 12, 'twinkle');
+            const tots = ys.ms.map(function (x) { return x.total; }), mx = Math.max.apply(null, tots.concat([1]));
+            const half = function (arr) { const t = arr.reduce(function (a, x) { return a + x.total; }, 0), n = arr.filter(function (x) { return x.total > 0; }).length; return { t: t, n: n, avg: n ? t / n : 0 }; };
+            const A = half(ys.ms.slice(0, 6)), B = half(ys.ms.slice(6));
+            const cols = ys.ms.map(function (x, i) {
+                const h = x.total > 0 ? Math.max(7, Math.round(x.total / mx * 100)) : 3;
+                return '<div class="c ' + (i < 6 ? 'a' : 'b') + (x.m === ys.best.m ? ' top' : '') + '"><em style="bottom:calc(' + h + '% + 3px)">' + (x.total > 0 ? (Math.round(x.total / 100000) / 10).toString().replace('.', ',') : '') + '</em><i style="--h:' + h + '%;animation-delay:' + (200 + i * 80) + 'ms"></i></div>';
+            }).join('');
+            const avgH = Math.round(ys.avgM / mx * 100);
+            const lab = ys.ms.map(function (x) { return '<b>T' + x.m + '</b>'; }).join('');
+            const delta = (A.avg > 0 && B.avg > 0) ? Math.round((B.avg - A.avg) / A.avg * 100) : null;
+            const card = function (cls, title, H, extra) {
+                return '<div class="hc ' + cls + '"><small>' + title + '</small><strong>' + (H.t > 0 ? formatVND(Math.round(H.t)) : '–') + '</strong><span>' + (H.avg > 0 ? 'TB ' + formatVND(Math.round(H.avg)) + '/tháng' + (H.n < 6 ? ' (' + H.n + ' tháng)' : '') : 'chưa có dữ liệu') + '</span>' + (extra || '') + '</div>';
+            };
+            viz = '<div class="wr-ya"><div class="wr-ya-plot"><div class="wr-ya-cols">' + cols + '</div><span class="wr-ya-line" style="bottom:' + avgH + '%"><u>TB năm</u></span></div>' +
+                '<div class="wr-ya-lab">' + lab + '</div><div class="wr-ya-half">' +
+                card('a', 'NỬA ĐẦU · T1–T6', A) +
+                card('b', 'NỬA CUỐI · T7–T12', B, delta === null ? '' : '<i class="dl' + (delta < 0 ? ' dn' : '') + '">' + (delta >= 0 ? '▲ +' : '▼ ') + delta + '% so với nửa đầu</i>') + '</div></div>';
             break;
+        }
         default:
             return wrScene(s, ys.rs);
     }
@@ -8826,8 +8872,11 @@ function submitWelcomeName() {
    Mỗi lần cập nhật app: (1) đổi APP_VERSION, (2) thêm 1 mục LÊN ĐẦU danh sách CHANGELOG.
    Lần đầu mở app sau khi cập nhật sẽ tự hiện popup liệt kê các mục mới.
    ========================================================== */
-var APP_VERSION = '3.12';
+var APP_VERSION = '3.13';
 var CHANGELOG = [
+    { v: '3.13', date: '15/12/2026', items: [
+        '📊 Slide Trung bình mỗi tháng trong Tổng kết năm giờ có hình chi tiết: 12 cột từng tháng (tháng cao nhất màu vàng) với đường trung bình cả năm, và hai thẻ nửa đầu năm (T1–T6) và nửa cuối năm (T7–T12), mỗi thẻ có tổng lương, trung bình mỗi tháng, nửa cuối có so sánh phần trăm với nửa đầu.'
+    ] },
     { v: '3.12', date: '15/12/2026', items: [
         '🖼️ Ảnh cả năm: nút Chia sẻ / lưu ảnh ở Tổng kết năm (và mục Ảnh cả năm trong nút công cụ) giờ tạo một poster gồm tổng thu nhập cả năm, 6 tháng đầu năm và 6 tháng cuối năm, mỗi nửa có tổng lương, trung bình mỗi tháng và cột từng tháng. Nửa cuối có so sánh phần trăm với nửa đầu.'
     ] },
