@@ -625,6 +625,7 @@ html.ios26 .rs-modal textarea,html.ios26 .rs-modal input{box-sizing:border-box}
 .bp-item.on .k{background:#fdb515;border-color:#fdb515}
 .bp-item small{margin-left:auto;font-size:10.5px;font-weight:800;color:#9db7e3;white-space:nowrap}
 
+#pzModal.rs-modal{z-index:100001}
 .rn2-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:7px 10px;margin-top:6px;border-radius:10px;background:rgba(3,14,40,.5);color:#fff}
 .rn2-row b{font-family:ui-monospace,monospace}
 .rn2-row i{font-style:normal;color:#9db7e3;text-decoration:line-through;margin-right:6px;font-size:12px}
@@ -4609,55 +4610,7 @@ function yearWrapGo(d) {
 
 
 function wrappedShareYear() {
-    const ys = WR.ys, pe = wrYearPersona(ys), rs = ys.rs;
-    const c = document.createElement('canvas');
-    c.width = 1080; c.height = 1350;
-    const x = c.getContext('2d');
-    const g = x.createLinearGradient(0, 0, 0, 1350);
-    g.addColorStop(0, '#034ea2'); g.addColorStop(1, '#071a40');
-    x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
-    const sg = x.createLinearGradient(0, 0, 1080, 0);
-    ['#f58020', '#fdb515', '#8dc63f', '#00b7e6', '#034ea2'].forEach(function (col, k) { sg.addColorStop(k / 4, col); });
-    x.fillStyle = sg; x.fillRect(0, 0, 1080, 14);
-    const logo = document.querySelector('img[alt="Galaxy Cinema GO!"]');
-    if (logo && logo.complete && logo.naturalWidth) { try { x.drawImage(logo, 440, 60, 200, 200); } catch (e) {} }
-    const F = '"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif';
-    x.textAlign = 'center';
-    x.fillStyle = '#fdb515'; x.font = '800 44px ' + F; x.fillText('TỔNG KẾT NĂM ' + ys.year, 540, 340);
-    x.fillStyle = '#ffffff'; x.font = '600 32px ' + F; x.fillText(wrYearRange(ys), 540, 390);
-    const rows = [['💰 Tổng thu nhập', formatVND(Math.round(ys.total))], ['📅 Tổng ngày làm', ys.days + ' ngày'], ['📈 Trung bình/tháng', formatVND(Math.round(ys.avgM))],
-        ['🏆 Tháng cao nhất', 'T' + ys.best.m + ' · ' + formatVND(Math.round(ys.best.total))]];
-    if (rs.hours > 0) rows.push(['⏱️ Tổng giờ làm', wrFmt(rs.hours, 'dec1') + ' giờ']);
-    if (rs.bestStreak > 1) rows.push(['🔥 Chuỗi dài nhất', rs.bestStreak + ' ngày']);
-    if (rs.topMate) rows.push(['🤝 Đồng đội ăn ý', rs.topMate.name]);
-    let y = 480;
-    rows.forEach(function (r) {
-        x.fillStyle = 'rgba(255,255,255,0.10)';
-        x.beginPath(); x.roundRect ? x.roundRect(90, y - 52, 900, 92, 26) : x.rect(90, y - 52, 900, 92); x.fill();
-        x.textAlign = 'left'; x.fillStyle = '#cfe0ff'; x.font = '700 34px ' + F; x.fillText(r[0], 124, y + 8);
-        x.textAlign = 'right'; x.fillStyle = '#ffffff'; x.font = '800 36px ' + F; x.fillText(r[1], 956, y + 8);
-        y += 112;
-    });
-    x.textAlign = 'center';
-    const bg = x.createLinearGradient(240, 0, 840, 0);
-    bg.addColorStop(0, '#f58020'); bg.addColorStop(1, '#fdb515');
-    x.fillStyle = bg;
-    x.beginPath(); x.roundRect ? x.roundRect(240, y + 10, 600, 96, 48) : x.rect(240, y + 10, 600, 96); x.fill();
-    x.fillStyle = '#071a40'; x.font = '800 40px ' + F; x.fillText(pe[1] + ' ' + pe[0], 540, y + 72);
-    x.fillStyle = '#b4cdf2'; x.font = '600 28px ' + F; x.fillText('Galaxy Cinema ' + branchDisp(branchGet()) + ' · Xuyên màn ảnh, chạm thiên hà', 540, 1290);
-    c.toBlob(function (blob) {
-        if (!blob) return;
-        const file = new File([blob], 'tong-ket-nam-' + ys.year + '.png', { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            navigator.share({ files: [file], title: 'Tổng kết năm ' + ys.year }).catch(function () {});
-        } else {
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'tong-ket-nam-' + ys.year + '.png';
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-        }
-    }, 'image/png');
+    exportYearPoster(WR.ys.year);
 }
 
 // ==========================================
@@ -6267,7 +6220,7 @@ function pzDraw(x, D) {
 }
 
 async function exportPoster(scope) {
-    try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+    try { if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1500); })]); } catch (e) {}
     const D = pzData(scope);
     const c = document.createElement('canvas');
     c.width = 1080; c.height = 1920;
@@ -6275,10 +6228,105 @@ async function exportPoster(scope) {
     c.toBlob(function (blob) { if (blob) pzShow(blob, D); }, 'image/png');
 }
 
+// ----- Ảnh cả năm: tổng, trung bình, 6 tháng đầu và 6 tháng cuối -----
+function pzShort(v) {
+    if (v <= 0) return '–';
+    if (v >= 1000000) return (Math.round(v / 100000) / 10).toString().replace('.', ',') + 'tr';
+    return Math.round(v / 1000) + 'k';
+}
+
+function pzYearData(Y) {
+    const ms = yearData(Y);
+    const half = function (arr) {
+        const t = arr.reduce(function (a, x) { return a + x.total; }, 0), n = arr.filter(function (x) { return x.total > 0; }).length;
+        return { months: arr.map(function (x) { return x.total; }), total: t, n: n, avg: n ? t / n : 0 };
+    };
+    const all = ms.map(function (x) { return x.total; });
+    return {
+        year: Y, h1: half(ms.slice(0, 6)), h2: half(ms.slice(6)),
+        total: all.reduce(function (a, b) { return a + b; }, 0),
+        days: ms.reduce(function (a, x) { return a + (x.days || 0); }, 0),
+        hours: ms.reduce(function (a, x) { return a + (x.hours || 0); }, 0),
+        max: Math.max.apply(null, all.concat([1]))
+    };
+}
+
+function pzYearDraw(x, D) {
+    const W = 1080, H = 1920, F = '"Plus Jakarta Sans",-apple-system,system-ui,sans-serif';
+    const sp = function (v) { try { x.letterSpacing = v; } catch (e) {} };
+    const bg = x.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0e2d78'); bg.addColorStop(.55, '#08183f'); bg.addColorStop(1, '#050e28');
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    let gl = x.createRadialGradient(900, 170, 0, 900, 170, 560); gl.addColorStop(0, 'rgba(253,181,21,.20)'); gl.addColorStop(1, 'rgba(253,181,21,0)');
+    x.fillStyle = gl; x.fillRect(0, 0, W, H);
+    gl = x.createRadialGradient(120, 1560, 0, 120, 1560, 680); gl.addColorStop(0, 'rgba(70,130,255,.30)'); gl.addColorStop(1, 'rgba(70,130,255,0)');
+    x.fillStyle = gl; x.fillRect(0, 0, W, H);
+    const lg = document.querySelector('img[data-lcream]');
+    if (lg && lg.complete && lg.naturalWidth) x.drawImage(lg, 64, 58, 214, Math.round(214 * lg.naturalHeight / lg.naturalWidth));
+    x.textAlign = 'right'; x.fillStyle = '#fdb515'; x.font = '800 28px ' + F; sp('3px');
+    x.fillText(branchDisp(branchGet()).toUpperCase(), 1016, 96);
+    sp('0px'); x.fillStyle = '#ffffff'; x.font = '800 46px ' + F; x.fillText('NĂM ' + D.year, 1016, 152);
+    // tổng cả năm
+    x.textAlign = 'left'; x.fillStyle = '#b4cdf2'; x.font = '800 28px ' + F; sp('4px'); x.fillText('TỔNG THU NHẬP CẢ NĂM', 64, 262); sp('0px');
+    let fs = 140; const num = pzVnd(D.total);
+    x.font = '800 ' + fs + 'px ' + F;
+    while (x.measureText(num).width > 800 && fs > 70) { fs -= 6; x.font = '800 ' + fs + 'px ' + F; }
+    x.fillStyle = '#ffffff'; x.fillText(num, 64, 262 + fs * 0.92);
+    const nw = x.measureText(num).width;
+    x.fillStyle = '#fdb515'; x.font = '800 ' + Math.round(fs * 0.4) + 'px ' + F; x.fillText('₫', 64 + nw + 14, 262 + fs * 0.92);
+    x.fillStyle = '#cfe0ff'; x.font = '700 36px ' + F;
+    x.fillText(D.days + ' ngày làm · ' + pzVnd(D.hours) + ' giờ', 64, 262 + fs * 0.92 + 56);
+    // hai nửa năm
+    const delta = (D.h1.avg > 0 && D.h2.avg > 0) ? Math.round((D.h2.avg - D.h1.avg) / D.h1.avg * 100) : null;
+    const half = function (y0, title, labels, H) {
+        x.fillStyle = 'rgba(255,255,255,.08)'; pzRR(x, 64, y0, 952, 600, 34); x.fill();
+        x.strokeStyle = 'rgba(255,255,255,.16)'; x.lineWidth = 2; pzRR(x, 64, y0, 952, 600, 34); x.stroke();
+        x.textAlign = 'left'; x.fillStyle = '#fdb515'; x.font = '800 30px ' + F; sp('3px'); x.fillText(title, 100, y0 + 66); sp('0px');
+        if (labels === 2 && delta !== null) {
+            const up = delta >= 0, t = (up ? '▲ +' : '▼ ') + delta + '% so với nửa đầu';
+            x.font = '800 22px ' + F; const w = x.measureText(t).width + 36;
+            x.fillStyle = up ? 'rgba(80,220,140,.22)' : 'rgba(255,100,100,.22)'; pzRR(x, 980 - w, y0 + 34, w, 46, 23); x.fill();
+            x.fillStyle = up ? '#7ff0b0' : '#ff9a9a'; x.textAlign = 'center'; x.fillText(t, 980 - w / 2, y0 + 65); x.textAlign = 'left';
+        }
+        x.fillStyle = '#9db7e3'; x.font = '800 22px ' + F; sp('2px');
+        x.fillText('TỔNG LƯƠNG', 100, y0 + 128);
+        x.fillText('TRUNG BÌNH / THÁNG' + (H.n && H.n < 6 ? ' (' + H.n + ' tháng)' : ''), 560, y0 + 128); sp('0px');
+        let f2 = 58; const t1 = H.total > 0 ? pzVnd(H.total) : '–', t2 = H.avg > 0 ? pzVnd(H.avg) : '–';
+        x.font = '800 ' + f2 + 'px ' + F;
+        while (Math.max(x.measureText(t1 + ' ₫').width, x.measureText(t2 + ' ₫').width) > 420 && f2 > 34) { f2 -= 3; x.font = '800 ' + f2 + 'px ' + F; }
+        x.fillStyle = '#ffffff'; x.fillText(t1 + (H.total > 0 ? ' ₫' : ''), 100, y0 + 128 + f2 + 10);
+        x.fillStyle = '#fdb515'; x.fillText(t2 + (H.avg > 0 ? ' ₫' : ''), 560, y0 + 128 + f2 + 10);
+        // cột 6 tháng
+        const base = y0 + 508, mh = 190, bw = 126, gp = 26;
+        const best = H.months.indexOf(Math.max.apply(null, H.months));
+        H.months.forEach(function (v, i) {
+            const px = 100 + i * (bw + gp), h = v > 0 ? Math.max(14, mh * v / D.max) : 6, isBest = v > 0 && i === best;
+            x.fillStyle = isBest ? '#fdb515' : (v > 0 ? 'rgba(120,170,255,.60)' : 'rgba(255,255,255,.10)');
+            pzRR(x, px, base - h, bw, h, 16); x.fill();
+            x.textAlign = 'center';
+            if (v > 0) { x.fillStyle = isBest ? '#fdb515' : '#cfe0ff'; x.font = '800 24px ' + F; x.fillText(pzShort(v), px + bw / 2, base - h - 12); }
+            x.fillStyle = isBest ? '#fdb515' : '#7f98c9'; x.font = '800 24px ' + F; x.fillText('T' + (labels === 1 ? i + 1 : i + 7), px + bw / 2, base + 40);
+        });
+    };
+    half(500, '6 THÁNG ĐẦU NĂM', 1, D.h1);
+    half(1128, '6 THÁNG CUỐI NĂM', 2, D.h2);
+    x.textAlign = 'center'; x.fillStyle = '#8fa8d4'; x.font = '600 26px ' + F;
+    x.fillText('Galaxy Cinema ' + branchDisp(branchGet()) + ' · Xuyên màn ảnh, chạm thiên hà', 540, H - 52);
+}
+
+async function exportYearPoster(Y) {
+    try { if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1500); })]); } catch (e) {}
+    const D = pzYearData(Y);
+    const c = document.createElement('canvas');
+    c.width = 1080; c.height = 1920;
+    pzYearDraw(c.getContext('2d'), D);
+    c.toBlob(function (blob) { if (blob) pzShow(blob, { scope: 'year', year: Y }); }, 'image/png');
+}
+
 function pzShow(blob, D) {
     pzClose();
     const url = URL.createObjectURL(blob);
-    const name = 'galaxy-' + (D.scope === 'week' ? 'tuan-' + formatDateISO(D.wk.start) : 'ky-luong-' + formatDateISO(D.per.startDate)) + '.png';
+    const name = 'galaxy-' + (D.scope === 'year' ? 'nam-' + D.year : D.scope === 'week' ? 'tuan-' + formatDateISO(D.wk.start) : 'ky-luong-' + formatDateISO(D.per.startDate)) + '.png';
     window.__pz = { blob: blob, name: name, url: url };
     const box = document.createElement('div');
     box.id = 'pzModal';
@@ -6295,6 +6343,11 @@ function pzClose() {
     if (b) b.remove();
     if (window.__pz) { try { URL.revokeObjectURL(window.__pz.url); } catch (e) {} window.__pz = null; }
     document.body.style.overflow = '';
+}
+
+function pzYearNow() {
+    const per = getPayrollPeriodRange(selectedPayrollDate || new Date()), id = pdIdentify(per.startDate, per.endDate);
+    exportYearPoster(id ? id.y : new Date().getFullYear());
 }
 
 function pzShare() {
@@ -6324,6 +6377,7 @@ function openPayrollMenu() {
         '<button type="button" class="pm-opt t2" onclick="' + go('openSheet') + '"><span class="ic">✅</span><span><b>Kiểm tra lịch</b><small>Dán bảng công, so với ca bạn đã chấm</small></span></button>' +
         '<button type="button" class="pm-opt t2" onclick="' + go('openRoster') + '"><span class="ic">📋</span><span><b>Nhập lịch ca</b><small>Dán lịch quản lý gửi, đăng ký hàng loạt</small></span></button>' +
         '<button type="button" class="pm-opt t1" onclick="' + go('openPayslip') + '"><span class="ic">🧾</span><span><b>Tạo phiếu lương</b><small>Phiếu lương theo mẫu của Galaxy, từ dữ liệu của bạn</small></span></button>' +
+        '<button type="button" class="pm-opt t3" onclick="' + go('pzYearNow') + '"><span class="ic">🖼️</span><span><b>Ảnh cả năm</b><small>6 tháng đầu, 6 tháng cuối, tổng và trung bình</small></span></button>' +
         '<button type="button" class="pm-opt t3" onclick="' + go('openWrapped') + '"><span class="ic">🎞️</span><span><b>Wrapped kỳ lương</b><small>Xem tổng kết như một đoạn phim ngắn</small></span></button>' +
         '<button type="button" class="sk-btn" onclick="document.getElementById(\'pmPop\').remove()">Đóng</button></div>';
     box.addEventListener('click', function (e) { if (e.target === box) box.remove(); });
@@ -8772,8 +8826,11 @@ function submitWelcomeName() {
    Mỗi lần cập nhật app: (1) đổi APP_VERSION, (2) thêm 1 mục LÊN ĐẦU danh sách CHANGELOG.
    Lần đầu mở app sau khi cập nhật sẽ tự hiện popup liệt kê các mục mới.
    ========================================================== */
-var APP_VERSION = '3.11';
+var APP_VERSION = '3.12';
 var CHANGELOG = [
+    { v: '3.12', date: '15/12/2026', items: [
+        '🖼️ Ảnh cả năm: nút Chia sẻ / lưu ảnh ở Tổng kết năm (và mục Ảnh cả năm trong nút công cụ) giờ tạo một poster gồm tổng thu nhập cả năm, 6 tháng đầu năm và 6 tháng cuối năm, mỗi nửa có tổng lương, trung bình mỗi tháng và cột từng tháng. Nửa cuối có so sánh phần trăm với nửa đầu.'
+    ] },
     { v: '3.11', date: '14/12/2026', items: [
         '🖼️ Xuất ảnh thay cho xuất file Excel: các nút XUẤT ẢNH ở Theo Tuần, Lịch Tháng và Kỳ Lương tạo một tấm poster gom cả kỳ lương (lịch màu từng ngày, giờ từng tuần, tỉ lệ ca), tổng tiền, số ngày, giờ, và cả năm 12 tháng. Xuất từ tab tuần thì tuần đó được viền sáng. Chia sẻ hoặc lưu thẳng từ khung xem ảnh.',
         '🔇 Đã bỏ nhạc nền.'
