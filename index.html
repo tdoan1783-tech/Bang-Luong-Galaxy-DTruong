@@ -3123,7 +3123,7 @@ function renderForecast(total) {
     const el = document.getElementById('forecastBox');
     if (!el) return;
     const F = payrollForecastData;
-    if (!F || !F.inPeriod || F.elapsed < 1 || (F.unreg + F.regDays) === 0) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+    if (!F || !F.inPeriod || F.elapsed < 1 || (F.unreg + F.regDays + (F.draftDays || 0) + (F.draftUnk || 0)) === 0) { el.classList.add('hidden'); el.innerHTML = ''; return; }
     const hasAvg = F.doneDays > 0;
     const avg = hasAvg ? F.donePay / F.doneDays : 0;
     const few = F.pays.length < 4;
@@ -3133,7 +3133,9 @@ function renderForecast(total) {
     const manual = fcOverrideKey === F.key && fcOverride !== null;
     const n = manual ? Math.min(fcOverride, F.unreg) : auto;
     const estMid = fcK(n * avg), estLo = fcK(n * lo), estHi = fcK(n * hi);
-    const forecast = total + estMid, fLo = total + estLo, fHi = total + estHi;
+    const dDays = F.draftDays || 0, dUnk = F.draftUnk || 0, dPay = F.draftPay || 0;
+    const unkMid = hasAvg ? fcK(dUnk * avg) : 0, unkLo = hasAvg ? fcK(dUnk * lo) : 0, unkHi = hasAvg ? fcK(dUnk * hi) : 0;
+    const forecast = total + dPay + unkMid + estMid, fLo = total + dPay + unkLo + estLo, fHi = total + dPay + unkHi + estHi;
     const g = loadGoal();
     const goal = g && g.amount ? g.amount : 0;
     const earned = Math.max(0, total - F.regPay);
@@ -3156,12 +3158,13 @@ function renderForecast(total) {
     el.className = 'fc-box';
     el.innerHTML =
         '<details' + (fcBoxOpen ? ' open' : '') + ' ontoggle="fcBoxOpen=this.open"><summary class="fc-h fc-sum"><span class="fc-t">📈 Dự đoán cuối kỳ</span><span class="fc-v">~' + formatVND(forecast) + '</span><span class="ms-chev">⌄</span></summary>' +
-        (estLo !== estHi ? '<div style="text-align:right;font-size:10.5px;color:#9db7e3">khoảng ' + formatVND(fLo) + ' đến ' + formatVND(fHi) + '</div>' : '') +
-        '<div class="fc-bar"><i style="width:' + w(earned) + ';background:#4fd18b"></i><i style="width:' + w(F.regPay) + ';background:#5db8ff"></i><i style="width:' + w(estMid) + ';background:#fdb515;opacity:.75"></i>' + marker + '</div>' +
+        ((estLo !== estHi || unkLo !== unkHi) ? '<div style="text-align:right;font-size:10.5px;color:#9db7e3">khoảng ' + formatVND(fLo) + ' đến ' + formatVND(fHi) + '</div>' : '') +
+        '<div class="fc-bar"><i style="width:' + w(earned) + ';background:#4fd18b"></i><i style="width:' + w(F.regPay + dPay) + ';background:#5db8ff"></i><i style="width:' + w(estMid + unkMid) + ';background:#fdb515;opacity:.75"></i>' + marker + '</div>' +
         '<div class="fc-leg"><span style="--c:#4fd18b">Đã làm <b>' + formatVND(earned) + '</b></span>' +
-        (F.regDays ? '<span style="--c:#5db8ff">Đã đăng ký ' + F.regDays + ' ca <b>+' + formatVND(F.regPay) + '</b></span>' : '') +
+        (F.regDays + dDays ? '<span style="--c:#5db8ff">Đã đăng ký ' + (F.regDays + dDays) + ' ca <b>+' + formatVND(F.regPay + dPay) + '</b></span>' : '') +
+        (dUnk ? '<span style="--c:#fdb515">Chưa có giờ ra ' + dUnk + ' ca <b>' + (hasAvg ? '+' + formatVND(unkMid) : '') + '</b></span>' : '') +
         (estMid ? '<span style="--c:#fdb515">Ước tính ' + n + ' ca <b>+' + formatVND(estMid) + '</b></span>' : '') + '</div>' + res + stepper +
-        (hasAvg ? '<details style="margin-top:6px"><summary style="font-size:10.5px;color:#8fa8d4;cursor:pointer">ⓘ Cách tính</summary><div style="font-size:10.5px;color:#8fa8d4;margin-top:3px">Ngày đăng ký nghỉ không tính. Giờ mỗi ca khác nhau nên ca chưa đăng ký tính theo trung bình các ca đã làm (' + String(avgH).replace('.', ',') + 'h, khoảng ' + formatVND(fcK(avg)) + ' một ca).</div></details>' : '') + '</details>';
+        (hasAvg ? '<details style="margin-top:6px"><summary style="font-size:10.5px;color:#8fa8d4;cursor:pointer">ⓘ Cách tính</summary><div style="font-size:10.5px;color:#8fa8d4;margin-top:3px">Ca bạn đăng ký ở tab Đăng Ký tính theo giờ đã chọn, ca chỉ có giờ vào tính theo trung bình các ca đã làm. Ngày đăng ký nghỉ không tính. Giờ mỗi ca khác nhau nên ca chưa đăng ký tính theo trung bình các ca đã làm (' + String(avgH).replace('.', ',') + 'h, khoảng ' + formatVND(fcK(avg)) + ' một ca).</div></details>' : '') + '</details>';
 }
 
 function updatePayrollGoal(total) {
@@ -6480,6 +6483,12 @@ function dfNextFriday() { const t = new Date(); t.setHours(0, 0, 0, 0); t.setDat
 function dfDate(w, i) { const b = pdParse(DF.start); return new Date(b.getFullYear(), b.getMonth(), b.getDate() + w * 7 + i); }
 function dfSave() { try { localStorage.setItem(DF_KEY, JSON.stringify({ start: DF.start, weeks: DF.weeks, name: DF.name, days: DF.days, per: DF.per || '' })); } catch (e) {} }
 
+// Ca đã đăng ký trong tab Đăng Ký (bản nháp), dùng cho Dự đoán cuối kỳ
+function dfSavedDays() {
+    try { if (DF_READY) return DF.days || {}; } catch (e) {}
+    try { const o = JSON.parse(localStorage.getItem(DF_KEY) || 'null'); return (o && o.days) || {}; } catch (e) { return {}; }
+}
+
 function dfPresets() {
     // Chọn nhanh: các ca này để trống giờ check out (chỉ có giờ vào), trừ 08:00–14:00
     return [['08:00', ''], ['08:00', '14:00'], ['14:00', ''], ['16:00', ''], ['18:00', '']];
@@ -6494,6 +6503,7 @@ function dfInit() {
     if (!(saved && saved.start)) dfApplyPeriod(dfPeriodOpts(true));
     if (!DF.name) DF.name = (typeof appSettings !== 'undefined' && appSettings.userName) || '';
     DF_READY = true;
+    dfSave();
 }
 
 // Tab "Đăng Ký" (thanh tab phía dưới): đăng ký ca nháp theo kỳ lương
@@ -8523,7 +8533,8 @@ function renderMonthView() {
             let totalOtHours = 0;
             let workDays = 0;
             const _fcToday = new Date(); _fcToday.setHours(0, 0, 0, 0);
-            const FC = { elapsed: 0, donePay: 0, doneDays: 0, doneHours: 0, pays: [], regPay: 0, regDays: 0, offFuture: 0, unreg: 0, key: getPayrollPeriodKey(startDate, endDate), inPeriod: _fcToday >= startDate && _fcToday <= endDate };
+            const _fcDraft = dfSavedDays();
+            const FC = { elapsed: 0, donePay: 0, doneDays: 0, doneHours: 0, pays: [], regPay: 0, regDays: 0, draftPay: 0, draftDays: 0, draftUnk: 0, offFuture: 0, unreg: 0, key: getPayrollPeriodKey(startDate, endDate), inPeriod: _fcToday >= startDate && _fcToday <= endDate };
 
             const listContainer = document.getElementById('payrollDaysListContainer') || document.createElement('div'); // danh sách chi tiết đã bỏ khỏi giao diện
             listContainer.innerHTML = '';
@@ -8549,7 +8560,15 @@ function renderMonthView() {
                         if (record.shift !== 'OFF') { FC.donePay += calc.totalPay; FC.doneDays++; FC.doneHours += calc.totalHours; FC.pays.push(calc.totalPay); }
                     } else if (has && record.shift !== 'OFF') { FC.regPay += calc.totalPay; FC.regDays++; }
                     else if (has) FC.offFuture++;
-                    else FC.unreg++;
+                    else {
+                        const dd = _fcDraft[dateStr];
+                        if (dd && dd.off) FC.offFuture++;
+                        else if (dd && dd.s && dd.e) {
+                            const dc = calculateRecord({ shift: rsShift('', dd.s).shift, startTime: dd.s, endTime: dd.e, mates: [] }, dateStr);
+                            FC.draftPay += dc.totalPay; FC.draftDays++;
+                        } else if (dd && (dd.s || dd.e)) FC.draftUnk++;
+                        else FC.unreg++;
+                    }
                 })();
 
                 totalPay += calc.totalPay;
@@ -8739,6 +8758,7 @@ renderPayrollOtherIncome();
                 pastMonths: pastMap,
                 otherIncome: (function () { try { return JSON.parse(localStorage.getItem(OTHER_INCOME_STORAGE_KEY) || '{}'); } catch (e) { return {}; } })(),
                 goal: (function () { try { return JSON.parse(localStorage.getItem(GOAL_KEY) || 'null'); } catch (e) { return null; } })(),
+                draft: (function () { try { return JSON.parse(localStorage.getItem(DF_KEY) || 'null'); } catch (e) { return null; } })(),
                 exportDate: new Date().toISOString()
             };
             downloadFile(JSON.stringify(data, null, 2), `GalaxyCinema_Backup_${formatDateISO(new Date())}.json`, 'application/json');
@@ -8765,6 +8785,7 @@ renderPayrollOtherIncome();
                         try {
                             if (parsed.otherIncome && typeof parsed.otherIncome === 'object') localStorage.setItem(OTHER_INCOME_STORAGE_KEY, JSON.stringify(parsed.otherIncome));
                             if (parsed.goal) localStorage.setItem(GOAL_KEY, JSON.stringify(parsed.goal));
+                            if (parsed.draft && parsed.draft.start) { localStorage.setItem(DF_KEY, JSON.stringify(parsed.draft)); DF_READY = false; }
                         } catch (e2) {}
                         saveDataToStorage();
                         updateGreetingHeader();
@@ -8813,6 +8834,7 @@ renderPayrollOtherIncome();
 
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(SETTINGS_KEY);
+    try { localStorage.removeItem(DF_KEY); DF_READY = false; } catch (e) {}
 
     attendanceDB = {};
     appSettings = {
