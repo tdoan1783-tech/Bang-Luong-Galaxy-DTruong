@@ -591,6 +591,8 @@ html.ios26 .rs-modal textarea,html.ios26 .rs-modal input{box-sizing:border-box}
 .rs-tabs{flex:none;display:flex;gap:8px;padding:0 16px 10px}
 .rs-tabs button{flex:1;padding:9px 6px;border-radius:12px;background:rgba(255,255,255,.10);color:#cfe0ff;font-size:13px;font-weight:800}
 .rs-tabs button.on{background:linear-gradient(135deg,#f58020,#fdb515);color:#071a40}
+#viewDraft .rs-tabs{padding:0 0 4px}
+#viewDraft .rs-scroll{overflow:visible;flex:none;padding:0}
 .ck-st{margin-left:auto;font-size:11px;font-weight:900;white-space:nowrap}
 .ck-ok{color:#6ee7a1}.ck-df{color:#ffd37a}.ck-na{color:#9db7e3}
 .ck-fill{display:block;width:100%;margin-top:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;font-weight:800}
@@ -1348,6 +1350,9 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                 <button id="tabBtnPayroll" onclick="switchTab('PAYROLL')" class="flex-1 py-2.5 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-receipt"></i> Kỳ Lương
                 </button>
+                <button id="tabBtnDraft" onclick="switchTab('DRAFT')" class="flex-1 py-2.5 px-2 sm:px-3 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-pen-to-square"></i> Đăng Ký
+                </button>
             </div>
         </div>
     </header>
@@ -1785,6 +1790,12 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
         <!-- ========================================== -->
         <!-- 4. TAB: KỲ LƯƠNG (26th -> 25th Payroll Period) -->
         <!-- ========================================== -->
+        <section id="viewDraft" class="space-y-3 hidden">
+            <div class="text-lg font-black text-white">📝 Đăng ký ca nháp</div>
+            <div id="dfTabsHost"></div>
+            <div class="rs-scroll" id="dfBody" data-inline="1"></div>
+        </section>
+
         <section id="viewPayroll" class="space-y-6 hidden">
             <!-- Payroll Period Navigator -->
             <div class="bg-galaxy-card border border-galaxy-border rounded-2xl p-4 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -2490,7 +2501,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
         const SETTINGS_KEY = 'galaxy_cinema_settings_v2';
 const OTHER_INCOME_STORAGE_KEY = 'galaxy_cinema_other_income_v1';
         // APPLICATION STATE
-        let activeTab = 'TODAY'; // 'TODAY' | 'WEEK' | 'MONTH' | 'PAYROLL'
+        let activeTab = 'TODAY'; // 'TODAY' | 'WEEK' | 'MONTH' | 'PAYROLL' | 'DRAFT'
         let selectedDate = new Date(); // Date object currently in focus
         let selectedPayrollDate = new Date(); // Anchor date for Payroll period logic
         let selectedShift = 'CO';
@@ -6462,44 +6473,41 @@ function pzShare() {
 const DF_KEY = 'galaxy_cinema_draft_v1';
 const DF_EN = ['Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
 const DF_VN = ['T6', 'T7', 'CN', 'T2', 'T3', 'T4', 'T5'];
-let DF = { start: '', weeks: 4, wk: 0, name: '', days: {} };
+let DF = { start: '', weeks: 4, wk: 0, name: '', days: {}, per: '' };
 
 function dfFriday(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() - 5 + 7) % 7)); return x; }
 function dfNextFriday() { const t = new Date(); t.setHours(0, 0, 0, 0); t.setDate(t.getDate() + ((5 - t.getDay() + 7) % 7)); return t; }
 function dfDate(w, i) { const b = pdParse(DF.start); return new Date(b.getFullYear(), b.getMonth(), b.getDate() + w * 7 + i); }
-function dfSave() { try { localStorage.setItem(DF_KEY, JSON.stringify({ start: DF.start, weeks: DF.weeks, name: DF.name, days: DF.days })); } catch (e) {} }
+function dfSave() { try { localStorage.setItem(DF_KEY, JSON.stringify({ start: DF.start, weeks: DF.weeks, name: DF.name, days: DF.days, per: DF.per || '' })); } catch (e) {} }
 
 function dfPresets() {
-    const cnt = {};
-    Object.keys(attendanceDB).forEach(function (k) {
-        const r = attendanceDB[k];
-        if (!streakWorked(r)) return;
-        const sg = recSegments(r), key = sg[0].start + '|' + sg[sg.length - 1].end;
-        cnt[key] = (cnt[key] || 0) + 1;
-    });
-    const arr = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 6);
-    ['08:00|14:00', '14:00|18:00', '18:00|23:00'].forEach(function (k) { if (arr.length < 6 && arr.indexOf(k) < 0) arr.push(k); });
-    return arr.map(function (k) { return k.split('|'); });
+    // Chọn nhanh: các ca này để trống giờ check out (chỉ có giờ vào), trừ 08:00–14:00
+    return [['08:00', ''], ['08:00', '14:00'], ['14:00', ''], ['16:00', ''], ['18:00', '']];
+}
+
+let DF_READY = false;
+function dfInit() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(DF_KEY) || 'null'); } catch (e) {}
+    DF = saved && saved.start ? { start: saved.start, weeks: saved.weeks || 4, wk: 0, name: saved.name || '', days: saved.days || {}, per: saved.per || '' }
+        : { start: formatDateISO(dfNextFriday()), weeks: 4, wk: 0, name: '', days: {}, per: '' };
+    if (!(saved && saved.start)) dfApplyPeriod(dfPeriodOpts(true));
+    if (!DF.name) DF.name = (typeof appSettings !== 'undefined' && appSettings.userName) || '';
+    DF_READY = true;
+}
+
+// Tab "Đăng Ký" (thanh tab phía dưới): đăng ký ca nháp theo kỳ lương
+function renderDraftView() {
+    if (!DF_READY) dfInit();
+    const host = document.getElementById('dfTabsHost');
+    if (host && !host.firstChild) host.innerHTML = dfTabs();
+    dfRender();
 }
 
 function openDraft() {
     rsClose(); shClose();
-    const old = document.getElementById('dfModal');
-    if (old) old.remove();
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(DF_KEY) || 'null'); } catch (e) {}
-    DF = saved && saved.start ? { start: saved.start, weeks: saved.weeks || 4, wk: 0, name: saved.name || '', days: saved.days || {} }
-        : { start: formatDateISO(dfNextFriday()), weeks: 4, wk: 0, name: '', days: {} };
-    if (!DF.name) DF.name = (typeof appSettings !== 'undefined' && appSettings.userName) || '';
-    const box = document.createElement('div');
-    box.id = 'dfModal';
-    box.className = 'rs-modal';
-    box.innerHTML = '<div class="rs-top"><b>📝 Đăng ký ca nháp</b><button type="button" onclick="dfClose()" aria-label="Đóng">✕</button></div>' + dfTabs() +
-        '<div class="rs-scroll" id="dfBody"></div>' +
-        '<div class="rs-foot"><button type="button" class="rs-cancel" onclick="dfClose()">Đóng</button><button type="button" id="dfCopyBtn" class="rs-go" onclick="dfCopy(\'week\')">Sao chép</button></div>';
-    document.body.appendChild(box);
-    document.body.style.overflow = 'hidden';
-    dfRender();
+    switchTab('DRAFT');
+    try { window.scrollTo(0, 0); } catch (e) {}
 }
 
 function dfTabs() {
@@ -6522,17 +6530,18 @@ function dfFilled(w) {
 function dfRender() {
     const body = document.getElementById('dfBody');
     if (!body) return;
-    const keep = body.scrollTop;
+    const sc = body.getAttribute('data-inline') ? (document.scrollingElement || document.documentElement) : body;
+    const keep = sc.scrollTop;
     const weeks = DF.weeks, w = Math.min(DF.wk, weeks - 1);
     DF.wk = w;
-    const seg = [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="' + (n === weeks ? 'on' : '') + '" onclick="dfWeeks(' + n + ')">' + n + '</button>'; }).join('');
+    const seg = [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" class="' + (n === weeks ? 'on' : '') + '" onclick="dfWeeks(' + n + ')">' + n + '</button>'; }).join('');
     const pills = [];
     for (let k = 0; k < weeks; k++) {
         const a = dfDate(k, 0), b = dfDate(k, 6);
         pills.push('<button type="button" class="df-pill' + (k === w ? ' on' : '') + '" onclick="dfWeek(' + k + ')">Tuần ' + (k + 1) + ' · ' + pzDM(a) + '<small>' + dfFilled(k) + '/7</small></button>');
     }
     const pre = dfPresets();
-    const opts = '<option value="">Chọn nhanh</option><option value="off">OFF (nghỉ)</option>' + pre.map(function (p) { return '<option value="' + p[0] + '|' + p[1] + '">' + p[0] + '–' + p[1] + '</option>'; }).join('') + '<option value="clear">Xoá ô này</option>';
+    const opts = '<option value="">Chọn nhanh</option><option value="off">OFF (nghỉ)</option>' + pre.map(function (p) { return '<option value="' + p[0] + '|' + p[1] + '">' + (p[1] ? p[0] + '–' + p[1] : p[0]) + '</option>'; }).join('') + '<option value="clear">Xoá ô này</option>';
     let days = '';
     for (let i = 0; i < 7; i++) {
         const dt = dfDate(w, i), iso = formatDateISO(dt), d = DF.days[iso] || {};
@@ -6543,18 +6552,19 @@ function dfRender() {
             '<button type="button" class="df-off' + (d.off ? ' on' : '') + '" onclick="dfOff(\'' + iso + '\')">OFF</button></div></div>';
     }
     body.innerHTML =
-        '<div class="rs-card"><div class="rs-line"><span>Tên của bạn trong bảng</span><input id="dfName" type="text" class="rs-date" style="max-width:56%;text-align:right" value="' + psEsc(DF.name) + '" onchange="DF.name=this.value;dfSave();dfPreview()"></div>' +
+        '<div class="rs-card"><div class="rs-lab"><span>Tuần ' + (w + 1) + ' · ' + pzDM(dfDate(w, 0)) + ' – ' + pzDM(dfDate(w, 6)) + ' · đăng ký như sau</span></div><div id="dfPrev"></div>' +
+        '<div class="df-note">Dán vào ô <b>cột Start đầu tiên</b> (ngày Thứ 6) của dòng tên bạn. Mỗi tuần là một tab riêng nên sao chép từng tuần.</div>' +
+        '<button type="button" id="dfCopyBtn" class="rs-go" style="width:100%;margin-top:10px" onclick="dfCopy(\'week\')">Sao chép tuần ' + (w + 1) + '</button></div>' +
+        '<div class="rs-card"><div class="rs-line"><span>Kỳ lương</span><select class="rs-date" style="max-width:68%;font-size:13px" onchange="dfPickPeriod(this.value)">' + (DF.per ? '' : '<option value="" selected>Tuỳ chọn</option>') + dfPeriodList().map(function (o) { return '<option value="' + o.val + '"' + (o.val === DF.per ? ' selected' : '') + '>' + o.label + '</option>'; }).join('') + '</select></div>' +
+        '<div class="rs-line"><span>Tên của bạn trong bảng</span><input id="dfName" type="text" class="rs-date" style="max-width:56%;text-align:right" value="' + psEsc(DF.name) + '" onchange="DF.name=this.value;dfSave();dfPreview()"></div>' +
         '<div class="rs-line"><span>Tuần đầu bắt đầu (Thứ 6)</span><input id="dfStart" type="date" class="rs-date" value="' + DF.start + '" onchange="dfStartChange(this.value)"></div>' +
-        '<div class="rs-line"><span>Số tuần</span><div class="theme-seg" style="flex:none;width:210px">' + seg + '</div></div></div>' +
+        '<div class="rs-line"><span>Số tuần</span><div class="theme-seg" style="flex:none;width:252px">' + seg + '</div></div></div>' +
         '<div class="df-pills">' + pills.join('') + '</div>' + days +
-        '<div class="rs-card" style="margin-top:14px"><div class="rs-lab"><span>Dòng sẽ dán vào bảng của quản lý</span></div><div id="dfPrev"></div>' +
-        '<div class="df-note">Dán vào ô <b>cột Start đầu tiên</b> (ngày Thứ 6) của dòng tên bạn. Mỗi tuần là một tab riêng nên sao chép từng tuần.</div></div>' +
         '<div class="rs-card"><div class="rs-lab"><span>Công cụ</span></div><div class="df-tools">' +
-        '<button type="button" onclick="dfCopy(\'weekName\')">Sao chép kèm tên</button><button type="button" onclick="dfCopy(\'all\')">Sao chép tất cả tuần</button>' +
-        '<button type="button" onclick="dfFromApp()">Lấy ca từ app</button><button type="button" onclick="dfToApp()">Ghi vào lịch app</button>' +
+                '<button type="button" onclick="dfFromApp()">Lấy ca từ app</button><button type="button" onclick="dfToApp()">Ghi vào lịch app</button>' +
         '<button type="button" class="warn" style="grid-column:1/-1" onclick="dfClear()">Xoá toàn bộ bản nháp</button></div></div>';
     dfPreview();
-    body.scrollTop = keep;
+    sc.scrollTop = keep;
 }
 
 function dfPreview() {
@@ -6573,8 +6583,36 @@ function dfPreview() {
 }
 
 function dfWeek(k) { DF.wk = k; dfRender(); }
+// Kỳ lương (26 tháng trước → 25 tháng này, theo cài đặt của app): danh sách chọn
+function dfPeriodList() {
+    const cur = getPayrollPeriodRange(new Date()), e = cur.endDate, out = [];
+    for (let off = -1; off <= 3; off++) {
+        const b = new Date(e.getFullYear(), e.getMonth() + off, 1), p = payrollPeriodForMonth(b.getFullYear(), b.getMonth());
+        out.push({ val: b.getFullYear() + '-' + b.getMonth(), label: 'Tháng ' + (b.getMonth() + 1) + '/' + b.getFullYear() + ' · ' + pzDM(p.startDate) + ' – ' + pzDM(p.endDate), p: p });
+    }
+    return out;
+}
+// kỳ sắp tới (mặc định khi mở lần đầu): kỳ chứa ngày Thứ 7 sau Thứ 6 gần nhất
+function dfPeriodOpts(def) {
+    const t = dfNextFriday(); t.setDate(t.getDate() + 1);
+    const r = getPayrollPeriodRange(t), e = r.endDate;
+    return e.getFullYear() + '-' + e.getMonth();
+}
+// Đặt tuần đầu = Thứ 6 trước/đúng ngày đầu kỳ, số tuần = đủ đến hết kỳ (tối đa 6). Ngày nào vướng sang kỳ khác cứ để nguyên.
+function dfApplyPeriod(val) {
+    const a = String(val).split('-'), y = +a[0], m = +a[1];
+    if (isNaN(y) || isNaN(m)) return;
+    const p = payrollPeriodForMonth(y, m), f0 = dfFriday(p.startDate), f1 = dfFriday(p.endDate);
+    const n = Math.round((f1.getTime() - f0.getTime()) / 604800000) + 1;
+    DF.start = formatDateISO(f0); DF.weeks = Math.max(1, Math.min(6, n)); DF.wk = 0; DF.per = val;
+}
+function dfPickPeriod(val) {
+    if (val) dfApplyPeriod(val); else DF.per = '';
+    dfSave(); dfRender();
+}
+
 function dfWeeks(n) { DF.weeks = n; if (DF.wk >= n) DF.wk = n - 1; dfSave(); dfRender(); }
-function dfStartChange(v) { if (!v) return; DF.start = formatDateISO(dfFriday(pdParse(v))); dfSave(); dfRender(); }
+function dfStartChange(v) { if (!v) return; DF.per = ''; DF.start = formatDateISO(dfFriday(pdParse(v))); dfSave(); dfRender(); }
 
 function dfSet(iso, f, v) {
     const d = DF.days[iso] || (DF.days[iso] = {});
@@ -7920,7 +7958,7 @@ document.addEventListener('touchend', function(e) {
 }, { passive: true });
         function switchTab(tabName) {
             activeTab = tabName;
-            const tabs = ['TODAY', 'WEEK', 'MONTH', 'PAYROLL'];
+            const tabs = ['TODAY', 'WEEK', 'MONTH', 'PAYROLL', 'DRAFT'];
             tabs.forEach(t => {
                 const btn = document.getElementById(`tabBtn${t.charAt(0) + t.slice(1).toLowerCase()}`);
                 const view = document.getElementById(`view${t.charAt(0) + t.slice(1).toLowerCase()}`);
@@ -7943,6 +7981,7 @@ document.addEventListener('touchend', function(e) {
             else if (activeTab === 'WEEK') renderWeekView();
             else if (activeTab === 'MONTH') renderMonthView();
             else if (activeTab === 'PAYROLL') renderPayrollView();
+            else if (activeTab === 'DRAFT') renderDraftView();
         }
 
         function renderTodayView() {
