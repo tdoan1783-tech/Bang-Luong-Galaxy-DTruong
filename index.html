@@ -595,7 +595,7 @@ html.ios26 .rs-modal textarea,html.ios26 .rs-modal input{box-sizing:border-box}
 .ck-ok{color:#6ee7a1}.ck-df{color:#ffd37a}.ck-na{color:#9db7e3}
 .ck-fill{display:block;width:100%;margin-top:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;font-weight:800}
 
-.sched-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sched-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .sched-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 4px;border-radius:14px;background:rgba(7,26,64,.72);border:1px solid rgba(253,181,21,.5);color:#fff;font-size:12.5px;font-weight:800;line-height:1.15;text-align:center;-webkit-tap-highlight-color:transparent}
 .sched-btn span{font-size:17px;line-height:1}
 .sched-btn:active{transform:scale(.97)}
@@ -626,6 +626,35 @@ html.ios26 .rs-modal textarea,html.ios26 .rs-modal input{box-sizing:border-box}
 .bp-item small{margin-left:auto;font-size:10.5px;font-weight:800;color:#9db7e3;white-space:nowrap}
 
 #pzModal.rs-modal{z-index:100001}
+/* ===== 📝 Ca nháp ===== */
+.df-pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.df-pill{flex:none;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.10);color:#cfe0ff;font-size:12.5px;font-weight:800;white-space:nowrap}
+.df-pill small{margin-left:5px;font-size:10.5px;opacity:.75}
+.df-pill.on{background:linear-gradient(135deg,#f58020,#fdb515);color:#071a40}
+.df-day{padding:10px 12px;margin-top:8px;border-radius:14px;background:rgba(255,255,255,.07);border-left:3px solid #4a5b85}
+.df-day.work{border-left-color:#fdb515}
+.df-day.off{border-left-color:#9db7e3}
+.df-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;color:#fff}
+.df-h b{font-weight:900}
+.df-h b i{font-style:normal;font-weight:700;color:#9db7e3;margin-left:6px}
+.df-pre{flex:none;max-width:48%;padding:6px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(3,14,40,.55);color:#cfe0ff;font-size:12.5px;font-weight:700}
+.df-t{display:flex;align-items:center;gap:8px;margin-top:8px}
+.df-t i{font-style:normal;color:#9db7e3;font-weight:800}
+.df-t input[type=time]{flex:1;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;padding:8px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(3,14,40,.55);color:#fff;font-size:16px;font-weight:800;text-align:center}
+.df-t input[type=time]:disabled{opacity:.35}
+.df-off{flex:none;padding:9px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.10);color:#fff;font-weight:900;font-size:12.5px}
+.df-off.on{background:#fdb515;color:#071a40;border-color:#fdb515}
+.df-sheet{overflow-x:auto;border-radius:10px;background:#fff;-webkit-overflow-scrolling:touch}
+.df-sheet table{border-collapse:collapse;min-width:780px;width:100%;font:11px/1.35 -apple-system,Arial,sans-serif;color:#111}
+.df-sheet th,.df-sheet td{border:1px solid #8a8a8a;padding:4px 5px;text-align:center;white-space:nowrap}
+.df-sheet th{background:#e8e8e8;font-weight:700}
+.df-sheet th.fr{background:#ea3a2e;color:#fff}.df-sheet th.mo{background:#f5a03a;color:#111}.df-sheet th.tu{background:#2a2ae8;color:#fff}
+.df-sheet td.nm{text-align:left;font-weight:700;background:#fff7a8}
+.df-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.df-tools button{padding:11px 8px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:12.5px;font-weight:800}
+.df-tools button.warn{color:#ffb4b4;border-color:rgba(255,150,150,.5)}
+.df-note{margin-top:8px;font-size:11.5px;line-height:1.5;color:#9db7e3}
+
 .rn2-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:7px 10px;margin-top:6px;border-radius:10px;background:rgba(3,14,40,.5);color:#fff}
 .rn2-row b{font-family:ui-monospace,monospace}
 .rn2-row i{font-style:normal;color:#9db7e3;text-decoration:line-through;margin-right:6px;font-size:12px}
@@ -747,13 +776,21 @@ details[open]>.fc-sum .ms-chev{transform:rotate(180deg)}
 .wr-ya-lab{display:flex;gap:4px;margin-top:3px}
 .wr-ya-lab b{flex:1;text-align:center;font-size:9px;font-weight:900}
 .wr-ya-lab b:nth-child(-n+6){color:#034ea2}
-.wr-ya-half{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.wr-ya-half .hc{padding:9px 8px;border-radius:14px;text-align:left;background:rgba(7,26,64,.20);border:1.5px solid rgba(7,26,64,.25);display:flex;flex-direction:column;gap:2px;animation:ywPop .5s cubic-bezier(.2,1.4,.4,1) .5s both}
-.wr-ya-half .hc.b{background:rgba(255,255,255,.34);animation-delay:.7s}
-.wr-ya-half small{font-size:8.5px;font-weight:900;letter-spacing:.04em;opacity:.8}
-.wr-ya-half strong{font-size:13.5px;font-weight:900;font-family:ui-monospace,Menlo,monospace;line-height:1.1}
+.wr-ya-unit{margin-top:4px;font-size:8.5px;font-weight:800;opacity:.75;text-align:center}
+.wr-ya-half{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.wr-ya-half .hc{padding:9px 9px 8px;border-radius:14px;text-align:left;background:rgba(7,26,64,.22);border:1.5px solid rgba(7,26,64,.28);display:flex;flex-direction:column;gap:2px;animation:ywPop .5s cubic-bezier(.2,1.4,.4,1) .5s both}
+.wr-ya-half .hc.b{background:rgba(255,255,255,.38);border-color:rgba(255,255,255,.6);animation-delay:.7s}
+.wr-ya-half .hc.all{grid-column:1/-1;background:rgba(253,181,21,.9);border-color:rgba(255,255,255,.7);animation-delay:.9s}
+.wr-ya-half small{display:flex;align-items:center;gap:5px;font-size:8.5px;font-weight:900;letter-spacing:.04em}
+.wr-ya-half small em{font-style:normal;opacity:.7;font-weight:800}
+.wr-ya-half small u{display:inline-block;width:8px;height:8px;border-radius:50%;background:#034ea2;text-decoration:none;flex:none}
+.wr-ya-half .hc.b small u{background:#fff;box-shadow:0 0 0 1.5px rgba(7,26,64,.45)}
+.wr-ya-half .hc.all small u{background:#071a40}
+.wr-ya-half strong{font-size:13.5px;font-weight:900;font-family:ui-monospace,Menlo,monospace;line-height:1.15;margin-top:1px}
 .wr-ya-half span{font-size:10px;font-weight:800;opacity:.85}
-.wr-ya-half .dl{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:99px;font-size:9.5px;font-weight:900;background:#071a40;color:#9ff0c2;align-self:flex-start}
+.wr-ya-half .bm{font-size:9.5px;opacity:.7}
+.wr-ya-half .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wr-ya-half .dl{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:99px;font-style:normal;font-size:9.5px;font-weight:900;background:#071a40;color:#9ff0c2;align-self:flex-start}
 .wr-ya-half .dl.dn{color:#ffb4b4}
 
 .wr-yb{display:flex;align-items:flex-end;gap:4px;height:140px;width:100%;max-width:320px;margin-top:8px;padding:0 2px}
@@ -1372,6 +1409,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
             <div class="sched-tools">
                 <button type="button" class="sched-btn" onclick="openRoster()"><span>📋</span>Nhập lịch</button>
                 <button type="button" class="sched-btn" onclick="openSheet()"><span>✅</span>Kiểm tra lịch</button>
+                <button type="button" class="sched-btn" onclick="openDraft()"><span>📝</span>Ca nháp</button>
             </div>
 
             <!-- FORM CHẤM CÔNG CHI TIẾT -->
@@ -4553,7 +4591,7 @@ function ywBuild(ys) {
     if (rs.hours > 0) sl.push({ bg: 'linear-gradient(160deg,#034ea2,#1a2f8a)', fg: '#fff', emoji: '⏱️', scene: 'hours', kicker: 'Tổng giờ làm cả năm', num: rs.hours, fmt: 'dec1', unit: 'giờ', sub: 'bằng khoảng ' + Math.floor(rs.hours / 2) + ' bộ phim dài 2 tiếng! 🍿', deco: ['⏱️', '🎞️', '✨', '🍿', '🎬', '✨'] });
     sl.push({ bg: 'linear-gradient(160deg,#f58020,#c8102e)', fg: '#fff', emoji: '🏆', scene: 'ybest', kicker: 'Tháng bạn kiếm nhiều nhất', num: ys.best.total, fmt: 'money', unit: '', sub: 'Tháng ' + ys.best.m + ' (' + wrDM(ys.best.range.startDate) + ' – ' + wrDM(ys.best.range.endDate) + ')', deco: ['🏆', '🥇', '✨', '🎉', '🥇', '✨'] });
     sl.push({ bg: 'linear-gradient(160deg,#00b7e6,#034ea2)', fg: '#fff', emoji: '📈', scene: 'ybars', kicker: 'Hành trình 12 tháng', big: 'Từng tháng một', sub: 'Cột vàng là tháng cao nhất của bạn', deco: ['📈', '✨', '💪', '⭐', '✨', '🚀'] });
-    sl.push({ bg: 'linear-gradient(160deg,#8dc63f,#00b7e6)', fg: '#071a40', emoji: '', scene: 'yavg', kicker: 'Trung bình mỗi tháng · cả năm', num: ys.avgM, fmt: 'money', unit: '', sub: (Math.round(ys.avgD * 10) / 10) + ' ngày/tháng · khoảng ' + formatVND(Math.round(ys.perDay)) + ' mỗi ngày làm', deco: ['📊', '✨', '💡', '⭐', '✨', '💎'] });
+    sl.push({ bg: 'linear-gradient(160deg,#8dc63f,#00b7e6)', fg: '#071a40', emoji: '', scene: 'yavg', kicker: 'Trung bình mỗi tháng · cả năm', num: ys.avgM, fmt: 'money', unit: '', sub: (Math.round(ys.avgD * 10) / 10).toString().replace('.', ',') + ' ngày/tháng · khoảng ' + formatVND(Math.round(ys.perDay)) + ' mỗi ngày làm', deco: ['📊', '✨', '💡', '⭐', '✨', '💎'] });
     if (rs.richest) sl.push({ bg: 'linear-gradient(160deg,#fdb515,#c8102e)', fg: '#fff', emoji: '🥇', scene: 'richest', kicker: 'Ca nhiều tiền nhất cả năm', num: rs.richest.pay, fmt: 'money', unit: '', sub: DOW_FULL[rs.richest.date.getDay()] + ' ' + wrDM(rs.richest.date) + ' · ' + wrShiftTxt(rs.richest), deco: ['🏆', '🥇', '✨', '🎉', '🥇', '✨'] });
     if (rs.longest) sl.push({ bg: 'linear-gradient(160deg,#00b7e6,#034ea2)', fg: '#fff', emoji: '🕰️', scene: 'longest', kicker: 'Ca làm lâu nhất cả năm', num: rs.longest.hours, fmt: 'dec1', unit: 'giờ', sub: DOW_FULL[rs.longest.date.getDay()] + ' ' + wrDM(rs.longest.date) + ' · ' + wrShiftTxt(rs.longest), deco: ['🕰️', '💪', '✨', '😤', '💪', '✨'] });
     if (rs.bestStreak > 1) sl.push({ bg: 'linear-gradient(160deg,#f58020,#9d0c23)', fg: '#fff', emoji: '🔥', scene: 'streak', kicker: 'Chuỗi làm dài nhất cả năm', num: rs.bestStreak, fmt: 'int', unit: 'ngày liên tiếp', sub: 'từ ' + wrDM(rs.bestStart) + ' đến ' + wrDM(rs.bestEnd) + ' · quá bền bỉ!', deco: ['🔥', '💥', '✨', '🔥', '⚡', '✨'] });
@@ -4589,22 +4627,30 @@ function wrSceneYear(s, ys) {
         case 'yavg': {
             bg = wrRain(['💡', '✨', '⭐'], 12, 'twinkle');
             const tots = ys.ms.map(function (x) { return x.total; }), mx = Math.max.apply(null, tots.concat([1]));
-            const half = function (arr) { const t = arr.reduce(function (a, x) { return a + x.total; }, 0), n = arr.filter(function (x) { return x.total > 0; }).length; return { t: t, n: n, avg: n ? t / n : 0 }; };
-            const A = half(ys.ms.slice(0, 6)), B = half(ys.ms.slice(6));
+            const sh = function (v) { return (Math.round(v / 100000) / 10).toString().replace('.', ','); };
+            const half = function (arr, from) {
+                const t = arr.reduce(function (a, x) { return a + x.total; }, 0), n = arr.filter(function (x) { return x.total > 0; }).length;
+                let bi = -1; arr.forEach(function (x, i) { if (x.total > 0 && (bi < 0 || x.total > arr[bi].total)) bi = i; });
+                return { t: t, n: n, avg: n ? t / n : 0, best: bi < 0 ? null : { m: from + bi, v: arr[bi].total } };
+            };
+            const A = half(ys.ms.slice(0, 6), 1), B = half(ys.ms.slice(6), 7);
             const cols = ys.ms.map(function (x, i) {
                 const h = x.total > 0 ? Math.max(7, Math.round(x.total / mx * 100)) : 3;
-                return '<div class="c ' + (i < 6 ? 'a' : 'b') + (x.m === ys.best.m ? ' top' : '') + '"><em style="bottom:calc(' + h + '% + 3px)">' + (x.total > 0 ? (Math.round(x.total / 100000) / 10).toString().replace('.', ',') : '') + '</em><i style="--h:' + h + '%;animation-delay:' + (200 + i * 80) + 'ms"></i></div>';
+                return '<div class="c ' + (i < 6 ? 'a' : 'b') + (x.m === ys.best.m ? ' top' : '') + '"><em style="bottom:calc(' + h + '% + 3px)">' + (x.total > 0 ? sh(x.total) : '') + '</em><i style="--h:' + h + '%;animation-delay:' + (200 + i * 80) + 'ms"></i></div>';
             }).join('');
             const avgH = Math.round(ys.avgM / mx * 100);
             const lab = ys.ms.map(function (x) { return '<b>T' + x.m + '</b>'; }).join('');
             const delta = (A.avg > 0 && B.avg > 0) ? Math.round((B.avg - A.avg) / A.avg * 100) : null;
-            const card = function (cls, title, H, extra) {
-                return '<div class="hc ' + cls + '"><small>' + title + '</small><strong>' + (H.t > 0 ? formatVND(Math.round(H.t)) : '–') + '</strong><span>' + (H.avg > 0 ? 'TB ' + formatVND(Math.round(H.avg)) + '/tháng' + (H.n < 6 ? ' (' + H.n + ' tháng)' : '') : 'chưa có dữ liệu') + '</span>' + (extra || '') + '</div>';
+            const card = function (cls, title, rng, H, extra) {
+                return '<div class="hc ' + cls + '"><small><u></u>' + title + ' <em>' + rng + '</em></small><strong>' + (H.t > 0 ? formatVND(Math.round(H.t)) : '–') + '</strong>' +
+                    '<span>' + (H.avg > 0 ? 'TB ' + formatVND(Math.round(H.avg)) + ' / tháng' : 'chưa có dữ liệu') + '</span>' +
+                    (H.best ? '<span class="bm">Cao nhất T' + H.best.m + ' · ' + sh(H.best.v) + ' tr</span>' : '') + (extra || '') + '</div>';
             };
             viz = '<div class="wr-ya"><div class="wr-ya-plot"><div class="wr-ya-cols">' + cols + '</div><span class="wr-ya-line" style="bottom:' + avgH + '%"><u>TB năm</u></span></div>' +
-                '<div class="wr-ya-lab">' + lab + '</div><div class="wr-ya-half">' +
-                card('a', 'NỬA ĐẦU · T1–T6', A) +
-                card('b', 'NỬA CUỐI · T7–T12', B, delta === null ? '' : '<i class="dl' + (delta < 0 ? ' dn' : '') + '">' + (delta >= 0 ? '▲ +' : '▼ ') + delta + '% so với nửa đầu</i>') + '</div></div>';
+                '<div class="wr-ya-lab">' + lab + '</div><div class="wr-ya-unit">đơn vị: triệu đồng · nét đứt là trung bình cả năm</div><div class="wr-ya-half">' +
+                card('a', 'NỬA ĐẦU NĂM', 'T1–T6', A) +
+                card('b', 'NỬA CUỐI NĂM', 'T7–T12', B, delta === null ? '' : '<i class="dl' + (delta < 0 ? ' dn' : '') + '">' + (delta >= 0 ? '▲ ' : '▼ ') + Math.abs(delta) + '% so với nửa đầu</i>') +
+                '<div class="hc all"><small><u></u>CẢ NĂM <em>' + ys.act.length + ' tháng có lương</em></small><div class="row"><strong>' + formatVND(Math.round(ys.total)) + '</strong><span>TB ' + formatVND(Math.round(ys.avgM)) + ' / tháng</span></div></div></div></div>';
             break;
         }
         default:
@@ -5614,7 +5660,7 @@ function rsDefaultStart() {
 }
 
 function openRoster() {
-    shClose();
+    shClose(); dfClose();
     const old = document.getElementById('rsModal');
     if (old) old.remove();
     RS = { rows: [], sel: 0, days: [], over: false };
@@ -5622,7 +5668,7 @@ function openRoster() {
     box.id = 'rsModal';
     box.className = 'rs-modal';
     box.innerHTML = '<div class="rs-top"><b>📋 Nhập lịch ca</b><button type="button" onclick="rsClose()" aria-label="Đóng">✕</button></div>' +
-        '<div class="rs-tabs"><button type="button" class="on">Nhập lịch</button><button type="button" onclick="openSheet()">Kiểm tra lịch</button></div>' +
+        '<div class="rs-tabs"><button type="button" class="on">Nhập lịch</button><button type="button" onclick="openSheet()">Kiểm tra lịch</button><button type="button" onclick="openDraft()">Ca nháp</button></div>' +
         '<div class="rs-scroll" id="rsBody">' +
         '<div class="rs-card"><div class="rs-lab"><span>Lịch quản lý gửi</span><span style="display:flex;gap:6px"><button type="button" onclick="rsPaste()">📥 Dán</button><button type="button" onclick="rsClear()">Xoá</button></span></div>' +
         '<textarea id="rsText" class="rs-ta" rows="3" placeholder="Dán dòng lịch của bạn vào đây" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="rsPreview()"></textarea>' +
@@ -5834,7 +5880,7 @@ function shParse(text, startIso) {
 }
 
 function openSheet() {
-    rsClose();
+    rsClose(); dfClose();
     const old = document.getElementById('shModal');
     if (old) old.remove();
     const per = getPayrollPeriodRange(new Date());
@@ -5842,7 +5888,7 @@ function openSheet() {
     box.id = 'shModal';
     box.className = 'rs-modal';
     box.innerHTML = '<div class="rs-top"><b>✅ Kiểm tra lịch</b><button type="button" onclick="shClose()" aria-label="Đóng">✕</button></div>' +
-        '<div class="rs-tabs"><button type="button" onclick="shClose();openRoster()">Nhập lịch</button><button type="button" class="on">Kiểm tra lịch</button></div>' +
+        '<div class="rs-tabs"><button type="button" onclick="shClose();openRoster()">Nhập lịch</button><button type="button" class="on">Kiểm tra lịch</button><button type="button" onclick="openDraft()">Ca nháp</button></div>' +
         '<div class="rs-scroll">' +
         '<div class="rs-card"><div class="rs-lab"><span>Dán bảng công</span><span style="display:flex;gap:6px"><button type="button" onclick="shPaste()">📥 Dán</button><button type="button" onclick="shClear()">Xoá</button></span></div>' +
         '<textarea id="shText" class="rs-ta" rows="4" placeholder="Dán bảng công đã copy (mỗi dòng một ngày, có ngày và giờ vào ra)" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="shRender()"></textarea>' +
@@ -6409,6 +6455,210 @@ function pzShare() {
     }
 }
 
+// ==========================================================
+// 📝 CA NHÁP: soạn lịch nhiều tuần theo mẫu trang tính của quản lý, rồi sao chép dán vào
+// Mỗi tuần bắt đầu Thứ 6; mỗi ngày gồm cột Start và End; ngày nghỉ ghi "off" ở cột Start.
+// ==========================================================
+const DF_KEY = 'galaxy_cinema_draft_v1';
+const DF_EN = ['Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
+const DF_VN = ['T6', 'T7', 'CN', 'T2', 'T3', 'T4', 'T5'];
+let DF = { start: '', weeks: 4, wk: 0, name: '', days: {} };
+
+function dfFriday(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() - 5 + 7) % 7)); return x; }
+function dfNextFriday() { const t = new Date(); t.setHours(0, 0, 0, 0); t.setDate(t.getDate() + ((5 - t.getDay() + 7) % 7)); return t; }
+function dfDate(w, i) { const b = pdParse(DF.start); return new Date(b.getFullYear(), b.getMonth(), b.getDate() + w * 7 + i); }
+function dfSave() { try { localStorage.setItem(DF_KEY, JSON.stringify({ start: DF.start, weeks: DF.weeks, name: DF.name, days: DF.days })); } catch (e) {} }
+
+function dfPresets() {
+    const cnt = {};
+    Object.keys(attendanceDB).forEach(function (k) {
+        const r = attendanceDB[k];
+        if (!streakWorked(r)) return;
+        const sg = recSegments(r), key = sg[0].start + '|' + sg[sg.length - 1].end;
+        cnt[key] = (cnt[key] || 0) + 1;
+    });
+    const arr = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 6);
+    ['08:00|14:00', '14:00|18:00', '18:00|23:00'].forEach(function (k) { if (arr.length < 6 && arr.indexOf(k) < 0) arr.push(k); });
+    return arr.map(function (k) { return k.split('|'); });
+}
+
+function openDraft() {
+    rsClose(); shClose();
+    const old = document.getElementById('dfModal');
+    if (old) old.remove();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(DF_KEY) || 'null'); } catch (e) {}
+    DF = saved && saved.start ? { start: saved.start, weeks: saved.weeks || 4, wk: 0, name: saved.name || '', days: saved.days || {} }
+        : { start: formatDateISO(dfNextFriday()), weeks: 4, wk: 0, name: '', days: {} };
+    if (!DF.name) DF.name = (typeof appSettings !== 'undefined' && appSettings.userName) || '';
+    const box = document.createElement('div');
+    box.id = 'dfModal';
+    box.className = 'rs-modal';
+    box.innerHTML = '<div class="rs-top"><b>📝 Đăng ký ca nháp</b><button type="button" onclick="dfClose()" aria-label="Đóng">✕</button></div>' + dfTabs() +
+        '<div class="rs-scroll" id="dfBody"></div>' +
+        '<div class="rs-foot"><button type="button" class="rs-cancel" onclick="dfClose()">Đóng</button><button type="button" id="dfCopyBtn" class="rs-go" onclick="dfCopy(\'week\')">Sao chép</button></div>';
+    document.body.appendChild(box);
+    document.body.style.overflow = 'hidden';
+    dfRender();
+}
+
+function dfTabs() {
+    return '<div class="rs-tabs"><button type="button" onclick="dfClose();openRoster()">Nhập lịch</button><button type="button" onclick="openSheet()">Kiểm tra lịch</button><button type="button" class="on">Ca nháp</button></div>';
+}
+
+function dfClose() {
+    dfSave();
+    const b = document.getElementById('dfModal');
+    if (b) b.remove();
+    document.body.style.overflow = '';
+}
+
+function dfFilled(w) {
+    let n = 0;
+    for (let i = 0; i < 7; i++) { const d = DF.days[formatDateISO(dfDate(w, i))]; if (d && (d.off || d.s)) n++; }
+    return n;
+}
+
+function dfRender() {
+    const body = document.getElementById('dfBody');
+    if (!body) return;
+    const keep = body.scrollTop;
+    const weeks = DF.weeks, w = Math.min(DF.wk, weeks - 1);
+    DF.wk = w;
+    const seg = [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="' + (n === weeks ? 'on' : '') + '" onclick="dfWeeks(' + n + ')">' + n + '</button>'; }).join('');
+    const pills = [];
+    for (let k = 0; k < weeks; k++) {
+        const a = dfDate(k, 0), b = dfDate(k, 6);
+        pills.push('<button type="button" class="df-pill' + (k === w ? ' on' : '') + '" onclick="dfWeek(' + k + ')">Tuần ' + (k + 1) + ' · ' + pzDM(a) + '<small>' + dfFilled(k) + '/7</small></button>');
+    }
+    const pre = dfPresets();
+    const opts = '<option value="">Chọn nhanh</option><option value="off">OFF (nghỉ)</option>' + pre.map(function (p) { return '<option value="' + p[0] + '|' + p[1] + '">' + p[0] + '–' + p[1] + '</option>'; }).join('') + '<option value="clear">Xoá ô này</option>';
+    let days = '';
+    for (let i = 0; i < 7; i++) {
+        const dt = dfDate(w, i), iso = formatDateISO(dt), d = DF.days[iso] || {};
+        days += '<div class="df-day' + (d.off ? ' off' : (d.s ? ' work' : '')) + '"><div class="df-h"><b>' + DF_VN[i] + ' ' + pzDM(dt) + '<i>' + DF_EN[i] + '</i></b>' +
+            '<select class="df-pre" onchange="dfPreset(\'' + iso + '\',this)">' + opts + '</select></div>' +
+            '<div class="df-t"><input type="time" value="' + (d.off ? '' : (d.s || '')) + '"' + (d.off ? ' disabled' : '') + ' onchange="dfSet(\'' + iso + '\',\'s\',this.value)"><i>→</i>' +
+            '<input type="time" value="' + (d.off ? '' : (d.e || '')) + '"' + (d.off ? ' disabled' : '') + ' onchange="dfSet(\'' + iso + '\',\'e\',this.value)">' +
+            '<button type="button" class="df-off' + (d.off ? ' on' : '') + '" onclick="dfOff(\'' + iso + '\')">OFF</button></div></div>';
+    }
+    body.innerHTML =
+        '<div class="rs-card"><div class="rs-line"><span>Tên của bạn trong bảng</span><input id="dfName" type="text" class="rs-date" style="max-width:56%;text-align:right" value="' + psEsc(DF.name) + '" onchange="DF.name=this.value;dfSave();dfPreview()"></div>' +
+        '<div class="rs-line"><span>Tuần đầu bắt đầu (Thứ 6)</span><input id="dfStart" type="date" class="rs-date" value="' + DF.start + '" onchange="dfStartChange(this.value)"></div>' +
+        '<div class="rs-line"><span>Số tuần</span><div class="theme-seg" style="flex:none;width:210px">' + seg + '</div></div></div>' +
+        '<div class="df-pills">' + pills.join('') + '</div>' + days +
+        '<div class="rs-card" style="margin-top:14px"><div class="rs-lab"><span>Dòng sẽ dán vào bảng của quản lý</span></div><div id="dfPrev"></div>' +
+        '<div class="df-note">Dán vào ô <b>cột Start đầu tiên</b> (ngày Thứ 6) của dòng tên bạn. Mỗi tuần là một tab riêng nên sao chép từng tuần.</div></div>' +
+        '<div class="rs-card"><div class="rs-lab"><span>Công cụ</span></div><div class="df-tools">' +
+        '<button type="button" onclick="dfCopy(\'weekName\')">Sao chép kèm tên</button><button type="button" onclick="dfCopy(\'all\')">Sao chép tất cả tuần</button>' +
+        '<button type="button" onclick="dfFromApp()">Lấy ca từ app</button><button type="button" onclick="dfToApp()">Ghi vào lịch app</button>' +
+        '<button type="button" class="warn" style="grid-column:1/-1" onclick="dfClear()">Xoá toàn bộ bản nháp</button></div></div>';
+    dfPreview();
+    body.scrollTop = keep;
+}
+
+function dfPreview() {
+    const el = document.getElementById('dfPrev'), btn = document.getElementById('dfCopyBtn');
+    if (!el) return;
+    const w = DF.wk;
+    let h1 = '<tr><th rowspan="2" style="min-width:140px">PART - TIME</th>', h2 = '', row = '<tr><td class="nm">' + psEsc(DF.name || '—') + '</td>';
+    for (let i = 0; i < 7; i++) {
+        const dt = dfDate(w, i), d = DF.days[formatDateISO(dt)] || {}, cls = i < 3 ? 'fr' : (i === 3 ? 'mo' : (i === 4 ? 'tu' : 'mo'));
+        h1 += '<th colspan="2" class="' + cls + '">' + DF_EN[i] + '<br>' + pzDM(dt) + '</th>';
+        h2 += '<th>Start</th><th>End</th>';
+        row += d.off ? '<td>off</td><td></td>' : '<td>' + (d.s || '') + '</td><td>' + (d.e || '') + '</td>';
+    }
+    el.innerHTML = '<div class="df-sheet"><table>' + h1 + '</tr><tr>' + h2 + '</tr>' + row + '</tr></table></div>';
+    if (btn) btn.textContent = 'Sao chép tuần ' + (w + 1);
+}
+
+function dfWeek(k) { DF.wk = k; dfRender(); }
+function dfWeeks(n) { DF.weeks = n; if (DF.wk >= n) DF.wk = n - 1; dfSave(); dfRender(); }
+function dfStartChange(v) { if (!v) return; DF.start = formatDateISO(dfFriday(pdParse(v))); dfSave(); dfRender(); }
+
+function dfSet(iso, f, v) {
+    const d = DF.days[iso] || (DF.days[iso] = {});
+    d.off = false; d[f] = v;
+    if (!d.s && !d.e) delete DF.days[iso];
+    dfSave(); dfRender();
+}
+function dfOff(iso) {
+    const d = DF.days[iso];
+    if (d && d.off) delete DF.days[iso]; else DF.days[iso] = { off: true };
+    dfSave(); dfRender();
+}
+function dfPreset(iso, sel) {
+    const v = sel.value;
+    if (v === 'off') DF.days[iso] = { off: true };
+    else if (v === 'clear') delete DF.days[iso];
+    else if (v) { const p = v.split('|'); DF.days[iso] = { s: p[0], e: p[1] }; }
+    dfSave(); dfRender();
+}
+
+function dfWeekCells(w) {
+    const out = [];
+    for (let i = 0; i < 7; i++) {
+        const d = DF.days[formatDateISO(dfDate(w, i))] || {};
+        if (d.off) out.push('off', ''); else out.push(d.s || '', d.e || '');
+    }
+    return out;
+}
+
+function dfCopy(mode) {
+    let text, msg;
+    if (mode === 'all') {
+        const rows = [];
+        for (let w = 0; w < DF.weeks; w++) rows.push(dfWeekCells(w).join('\t'));
+        text = rows.join('\n'); msg = 'Đã sao chép ' + DF.weeks + ' tuần (mỗi tuần một dòng)';
+    } else {
+        const cells = dfWeekCells(DF.wk);
+        text = (mode === 'weekName' ? [DF.name].concat(cells) : cells).join('\t');
+        msg = 'Đã sao chép tuần ' + (DF.wk + 1) + (mode === 'weekName' ? ' kèm tên' : '');
+    }
+    const done = function () { badgeToast('📋 ' + msg); };
+    const fallback = function () {
+        const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) {} t.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+
+// Lấy ca đã chấm trong app vào bản nháp (chỉ điền ô còn trống)
+function dfFromApp() {
+    let n = 0;
+    for (let w = 0; w < DF.weeks; w++) for (let i = 0; i < 7; i++) {
+        const iso = formatDateISO(dfDate(w, i));
+        if (DF.days[iso]) continue;
+        const rec = attendanceDB[iso];
+        if (!rec) continue;
+        if (!streakWorked(rec)) { DF.days[iso] = { off: true }; n++; }
+        else { const sg = recSegments(rec); DF.days[iso] = { s: sg[0].start, e: sg[sg.length - 1].end }; n++; }
+    }
+    dfSave(); dfRender();
+    badgeToast(n ? '📥 Đã lấy ' + n + ' ngày từ app' : 'Không có ngày nào để lấy thêm');
+}
+
+// Ghi bản nháp vào lịch của app (không đè ngày đã có ca)
+function dfToApp() {
+    let n = 0, skip = 0, miss = 0;
+    for (let w = 0; w < DF.weeks; w++) for (let i = 0; i < 7; i++) {
+        const iso = formatDateISO(dfDate(w, i)), d = DF.days[iso];
+        if (!d) continue;
+        if (attendanceDB[iso]) { skip++; continue; }
+        if (d.off) { attendanceDB[iso] = { shift: 'OFF', startTime: '00:00', endTime: '00:00', mates: [] }; n++; }
+        else if (d.s && d.e) { attendanceDB[iso] = { shift: rsShift('', d.s).shift, startTime: d.s, endTime: d.e, mates: [] }; n++; }
+        else miss++;
+    }
+    if (n) { saveDataToStorage(); try { renderActiveTab(); } catch (e) {} try { streakAfterChange(); } catch (e) {} }
+    badgeToast('📝 Đã ghi ' + n + ' ngày vào app' + (skip ? ', bỏ qua ' + skip + ' ngày đã có ca' : '') + (miss ? ', ' + miss + ' ngày thiếu giờ kết thúc' : ''));
+}
+
+function dfClear() {
+    DF.days = {}; dfSave(); dfRender();
+    badgeToast('Đã xoá bản nháp');
+}
+
 function openPayrollMenu() {
     const old = document.getElementById('pmPop');
     if (old) old.remove();
@@ -6420,6 +6670,7 @@ function openPayrollMenu() {
     box.innerHTML = '<div class="sk-glow"></div><div class="sk-card"><div class="sk-top">CÔNG CỤ KỲ LƯƠNG</div>' +
         '<button type="button" class="pm-opt t1" onclick="' + go('openPastMonths') + '"><span class="ic">📚</span><span><b>Bổ sung lương</b><small>Nhập lương và giờ các tháng đã làm</small></span></button>' +
         '<button type="button" class="pm-opt t2" onclick="' + go('openRangeCalc') + '"><span class="ic">📅</span><span><b>Tính lương theo khoảng ngày</b><small>Chọn từ ngày nào đến ngày nào</small></span></button>' +
+        '<button type="button" class="pm-opt t2" onclick="' + go('openDraft') + '"><span class="ic">📝</span><span><b>Đăng ký ca nháp</b><small>Soạn lịch nhiều tuần rồi sao chép dán vào bảng quản lý</small></span></button>' +
         '<button type="button" class="pm-opt t2" onclick="' + go('openSheet') + '"><span class="ic">✅</span><span><b>Kiểm tra lịch</b><small>Dán bảng công, so với ca bạn đã chấm</small></span></button>' +
         '<button type="button" class="pm-opt t2" onclick="' + go('openRoster') + '"><span class="ic">📋</span><span><b>Nhập lịch ca</b><small>Dán lịch quản lý gửi, đăng ký hàng loạt</small></span></button>' +
         '<button type="button" class="pm-opt t1" onclick="' + go('openPayslip') + '"><span class="ic">🧾</span><span><b>Tạo phiếu lương</b><small>Phiếu lương theo mẫu của Galaxy, từ dữ liệu của bạn</small></span></button>' +
@@ -8872,8 +9123,12 @@ function submitWelcomeName() {
    Mỗi lần cập nhật app: (1) đổi APP_VERSION, (2) thêm 1 mục LÊN ĐẦU danh sách CHANGELOG.
    Lần đầu mở app sau khi cập nhật sẽ tự hiện popup liệt kê các mục mới.
    ========================================================== */
-var APP_VERSION = '3.13';
+var APP_VERSION = '3.14';
 var CHANGELOG = [
+    { v: '3.14', date: '20/12/2026', items: [
+        '📝 Đăng ký ca nháp: soạn lịch nhiều tuần (1 đến 5 tuần) theo đúng mẫu trang tính của quản lý (mỗi tuần từ Thứ 6, cột Start và End, nghỉ ghi off). Chọn nhanh ca hay dùng, xem trước dòng dán, rồi sao chép từng tuần hoặc tất cả để dán vào bảng quản lý. Có nút lấy ca từ app và ghi bản nháp vào lịch app.',
+        '📊 Slide Trung bình mỗi tháng trong Tổng kết năm có thêm thẻ cả năm, ngày cao nhất mỗi nửa năm và chú thích đơn vị.'
+    ] },
     { v: '3.13', date: '15/12/2026', items: [
         '📊 Slide Trung bình mỗi tháng trong Tổng kết năm giờ có hình chi tiết: 12 cột từng tháng (tháng cao nhất màu vàng) với đường trung bình cả năm, và hai thẻ nửa đầu năm (T1–T6) và nửa cuối năm (T7–T12), mỗi thẻ có tổng lương, trung bình mỗi tháng, nửa cuối có so sánh phần trăm với nửa đầu.'
     ] },
