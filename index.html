@@ -4783,6 +4783,7 @@ function recDateOf(rec) {
 }
 
 function calculateRecord(rec, dateStr) {
+    if (rec && rec.fixedPay != null && rec.shift !== 'OFF') { const fh = +rec.fixedHours || 0, fp = +rec.fixedPay || 0; return { totalHours: fh, regularHours: fh, otHours: 0, regularPay: fp, otPay: 0, totalPay: fp }; } // ca nhập lịch cũ: tiền khớp tổng lương đã ghi
     const z = { totalHours: 0, regularHours: 0, otHours: 0, regularPay: 0, otPay: 0, totalPay: 0 };
     const segs = recSegments(rec);
     if (!segs.length) return z;
@@ -6750,6 +6751,7 @@ function openPayrollMenu() {
         '<button type="button" class="pm-opt t2" onclick="' + go('openDraft') + '"><span class="ic">📝</span><span><b>Đăng ký ca nháp</b><small>Soạn lịch nhiều tuần rồi sao chép dán vào bảng quản lý</small></span></button>' +
         '<button type="button" class="pm-opt t2" onclick="' + go('openSheet') + '"><span class="ic">✅</span><span><b>Kiểm tra lịch</b><small>Dán bảng công, so với ca bạn đã chấm</small></span></button>' +
         '<button type="button" class="pm-opt t2" onclick="' + go('openRoster') + '"><span class="ic">📋</span><span><b>Nhập lịch ca</b><small>Dán lịch quản lý gửi, đăng ký hàng loạt</small></span></button>' +
+        '<button type="button" class="pm-opt t2" onclick="' + go('openOldPayImport') + '"><span class="ic">📥</span><span><b>Nhập bảng lương cũ</b><small>Dán bảng ca các tháng trước vào lịch</small></span></button>' +
         '<button type="button" class="pm-opt t1" onclick="' + go('openPayslip') + '"><span class="ic">🧾</span><span><b>Tạo phiếu lương</b><small>Phiếu lương theo mẫu của Galaxy, từ dữ liệu của bạn</small></span></button>' +
         '<button type="button" class="pm-opt t3" onclick="' + go('pzYearNow') + '"><span class="ic">🖼️</span><span><b>Ảnh cả năm</b><small>6 tháng đầu, 6 tháng cuối, tổng và trung bình</small></span></button>' +
         '<button type="button" class="pm-opt t3" onclick="' + go('openWrapped') + '"><span class="ic">🎞️</span><span><b>Wrapped kỳ lương</b><small>Xem tổng kết như một đoạn phim ngắn</small></span></button>' +
@@ -9602,5 +9604,106 @@ if(new Date()>=new Date(2027,2,1)){if(o)o.remove();if(m)m.remove();return}
 var t,cd=document.getElementById('tetCd');function hide(){m.classList.remove('on');clearInterval(t)}
 o.addEventListener('click',function(e){e.stopPropagation();var n=5;cd.textContent=n;m.classList.add('on');clearInterval(t);t=setInterval(function(){n--;if(n<=0){hide()}else{cd.textContent=n}},1000)});
 m.addEventListener('click',hide);document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});})();</script>
+<script>
+/* Nhập bảng lương cũ: Công cụ Kỳ Lương > Nhập bảng lương cũ */
+(function () {
+  function hh(x) { var h = 5381; for (var i = 0; i < x.length; i++) h = ((h << 5) + h + x.charCodeAt(i)) | 0; return String(h); }
+  function tm(n) { n = ((Math.round(n) % 1440) + 1440) % 1440; return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0'); }
+  function mins(t) { var a = t.split(':'); return +a[0] * 60 + +a[1]; }
+  function parse(t, c) {
+    var B = [], cur = null;
+    t.split(/\r?\n/).forEach(function (l) {
+      l = l.trim(); if (!l) return;
+      var m = l.match(/TH[ÁA]NG\s*(\d{1,2})\s*\/\s*(\d{4})/i);
+      if (m) { cur = { m: +m[1], y: +m[2], d: [], h: null, pay: null }; B.push(cur); return; }
+      if (!cur) return;
+      m = l.match(/T[ỔO]NG\s*GI[ỜO]\s*:?\s*([\d.,]+)/i); if (m) { cur.h = parseFloat(m[1].replace(',', '.')); return; }
+      m = l.match(/T[ỔO]NG\s*L[ƯU][ƠO]NG\s*:?\s*([\d.,]+)/i); if (m) { cur.pay = parseInt(m[1].replace(/\D/g, ''), 10); return; }
+      m = l.match(/^(\d{1,2})\s*\/\s*(\d{1,2})\s*[|\t,;]\s*([A-Za-z]+)\s*(?:[|\t,;]\s*(.*))?$/);
+      if (!m) return;
+      var mo = +m[2], y = mo > cur.m ? cur.y - 1 : cur.y, code = m[3].toUpperCase(), h = 0, st = null, en = null, hol = false;
+      String(m[4] || '').split(/[|\t;]/).forEach(function (tk) {
+        tk = tk.trim(); var q;
+        if ((q = tk.match(/^(\d{1,2})[:h.](\d{2})\s*[-–]\s*(\d{1,2})[:h.](\d{2})$/))) { st = +q[1] * 60 + +q[2]; en = +q[3] * 60 + +q[4]; }
+        else if ((q = tk.match(/^x\s*(\d+)$/i))) { if (+q[1] > 1) hol = true; }
+        else if ((q = tk.match(/^([\d.,]+)\s*h?$/i))) h = parseFloat(q[1].replace(',', '.')) || 0;
+      });
+      cur.d.push({ iso: y + '-' + String(mo).padStart(2, '0') + '-' + String(+m[1]).padStart(2, '0'), code: code, h: h, st: st, en: en, hol: hol });
+    });
+    B.forEach(function (b) {
+      b.d.forEach(function (x) {
+        if (x.code === 'OFF' || (!x.h && x.st == null)) { x.off = true; return; }
+        var st, en;
+        if (x.st != null) {
+          en = x.en; st = x.st; var dur = ((en - st + 1440) % 1440) / 60;
+          if (!x.h) x.h = dur;
+          else if (Math.abs(dur - x.h) > 0.01) { st = en - x.h * 60; (b.warn = b.warn || []).push(x.iso.slice(8) + '/' + x.iso.slice(5, 7) + ': giờ ghi lệch ' + x.h + 'h, đã lấy ' + tm(st) + '–' + tm(en) + ' theo số giờ'); }
+        }
+        else if (x.code === 'CLOSE' || x.code === 'CL') { en = mins(c.close); st = en - x.h * 60; }
+        else { st = mins(x.code === 'CO' ? c.co : c.us); en = st + x.h * 60; }
+        x.rec = { shift: (x.code === 'CO' || x.code === 'LB') ? x.code : 'US', startTime: tm(st), endTime: tm(en), mates: [], fixedHours: x.h };
+        if (x.hol) x.rec.holiday = true;
+      });
+      var w = b.d.filter(function (x) { return !x.off; }), sum = w.reduce(function (a, x) { return a + x.h; }, 0), acc = 0;
+      b.sum = Math.round(sum * 100) / 100; b.n = w.length;
+      w.forEach(function (x, i) {
+        if (b.pay && c.match && sum > 0) { var p = i === w.length - 1 ? b.pay - acc : Math.round(b.pay * x.h / sum); acc += p; x.rec.fixedPay = p; }
+      });
+      b.calc = w.reduce(function (a, x) { var r = Object.assign({}, x.rec); delete r.fixedPay; return a + calculateRecord(r, x.iso).totalPay; }, 0);
+    });
+    return B;
+  }
+  function cfg() { var g = function (i) { return document.getElementById(i); }; return { co: g('impCo').value, us: g('impUs').value, close: g('impCl').value, match: g('impMt').checked, over: g('impOv').checked, cut: g('impCut').checked }; }
+  function prev() {
+    var c = cfg(), B = parse(document.getElementById('impTx').value, c), o = document.getElementById('impOut');
+    if (!B.length) { o.textContent = 'Chưa đọc được tháng nào. Mẫu cần dòng "THÁNG 04/2026" rồi từng dòng "23/03 | CO | 7.5".'; return null; }
+    o.innerHTML = B.map(function (b) {
+      var okH = b.h == null || Math.abs(b.h - b.sum) < 0.01;
+      return 'Tháng ' + b.m + '/' + b.y + ': ' + b.n + ' ca, ' + b.sum + ' giờ ' + (b.h == null ? '' : okH ? '✅ khớp' : '⚠️ mẫu ghi ' + b.h) + '<br>Lương: ' + (b.pay ? b.pay.toLocaleString('vi-VN') + 'đ theo mẫu' : '—') + ' · app tính ' + b.calc.toLocaleString('vi-VN') + 'đ' + (b.warn ? '<br>⚠️ ' + b.warn.join('<br>⚠️ ') : '');
+    }).join('<hr style="border-color:#fff3;margin:6px 0">');
+    return B;
+  }
+  function apply() {
+    var B = prev(); if (!B) return; var c = cfg(), add = 0, skip = 0;
+    B.forEach(function (b) {
+      var iso = b.d.map(function (x) { return x.iso; }).sort();
+      b.d.forEach(function (x) {
+        if (!c.over && attendanceDB[x.iso]) { skip++; return; }
+        attendanceDB[x.iso] = x.off ? { shift: 'OFF', startTime: '', endTime: '', mates: [] } : x.rec; add++;
+      });
+      if (c.cut && iso.length) {
+        var f = new Date(iso[0] + 'T00:00:00'), l = new Date(iso[iso.length - 1] + 'T00:00:00');
+        periodOverrides[pdKey(b.y, b.m - 1)] = { end: formatDateISO(l) };
+        if (!periodOverrides[pdKey(b.y, b.m - 2)]) periodOverrides[pdKey(b.y, b.m - 2)] = { end: formatDateISO(new Date(f.getFullYear(), f.getMonth(), f.getDate() - 1)) };
+      }
+    });
+    try { localStorage.setItem(PERIOD_OVR_KEY, JSON.stringify(periodOverrides)); } catch (e) {}
+    saveDataToStorage(); renderActiveTab();
+    alert('Đã thêm ' + add + ' ngày vào lịch' + (skip ? ', bỏ qua ' + skip + ' ngày đã có' : '') + '.');
+    document.getElementById('impBox').remove();
+  }
+  window.openOldPayImport = function () { ui(); };
+  function ui() {
+    var old = document.getElementById('impBox'); if (old) old.remove();
+    var b = document.createElement('div'); b.id = 'impBox';
+    b.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(3,10,30,.92);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 40px;color:#fff;font:14px system-ui';
+    var f = 'background:#0b1a46;color:#fff;border:1px solid #fdb51566;border-radius:10px;padding:8px;font:700 14px system-ui;', l = 'display:flex;justify-content:space-between;align-items:center;margin:8px 0;gap:8px';
+    b.innerHTML = '<div style="max-width:520px;margin:0 auto"><div style="font:800 18px system-ui;color:#fdb515">📥 Nhập bảng lương cũ</div>' +
+      '<div style="font-size:12px;color:#b4cdf2;margin:4px 0 8px">Dán mẫu có dòng THÁNG, từng ngày "23/03 | CO | 7.5", TỔNG GIỜ, TỔNG LƯƠNG. Dán được nhiều tháng liền nhau.</div>' +
+      '<textarea id="impTx" rows="9" style="width:100%;box-sizing:border-box;' + f + 'font-weight:500" placeholder="THÁNG 04/2026&#10;23/03 | CO | 7.5&#10;..."></textarea>' +
+      '<div style="' + l + '">Giờ vào ca CO<input id="impCo" type="time" value="08:00" style="' + f + '"></div>' +
+      '<div style="' + l + '">Giờ vào ca US<input id="impUs" type="time" value="14:00" style="' + f + '"></div>' +
+      '<div style="' + l + '">Ca CLOSE kết thúc lúc<input id="impCl" type="time" value="00:00" style="' + f + '"></div>' +
+      '<label style="' + l + '">Tiền khớp TỔNG LƯƠNG đã ghi (chia theo giờ)<input id="impMt" type="checkbox" checked></label>' +
+      '<label style="' + l + '">Chốt kỳ lương theo ngày đầu và cuối trong mẫu<input id="impCut" type="checkbox" checked></label>' +
+      '<label style="' + l + '">Ghi đè ngày đã có trong lịch<input id="impOv" type="checkbox"></label>' +
+      '<div id="impOut" style="font-size:13px;margin:10px 0;color:#ffe9c4"></div>' +
+      '<div style="display:flex;gap:8px"><button id="impPv" style="flex:1;' + f + '">Xem trước</button><button id="impGo" style="flex:1;background:linear-gradient(135deg,#f58020,#fdb515);color:#3a0a10;border:0;border-radius:10px;padding:10px;font:800 14px system-ui">Thêm vào lịch</button><button id="impX" style="' + f + '">Đóng</button></div></div>';
+    document.body.appendChild(b);
+    document.getElementById('impPv').onclick = prev; document.getElementById('impGo').onclick = apply;
+    document.getElementById('impX').onclick = function () { b.remove(); };
+  }
+})();
+</script>
 </body>
 </html>
