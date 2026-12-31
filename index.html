@@ -1314,9 +1314,12 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
             <!-- Greeting & Settings Button -->
 <div class="flex items-center space-x-3 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 border-orange-400/50 pt-2 sm:pt-0">
     <div class="text-left sm:text-right">
-        <span id="headerGreetingText" class="text-sm font-extrabold text-slate-950 block">
-            Xin Chào 👋
-        </span>
+        <div class="flex items-center gap-1.5 sm:justify-end">
+            <button id="headerAvatarBtn" type="button" onclick="openSettingsModal()" title="Đổi ảnh đại diện" class="w-7 h-7 shrink-0 rounded-full overflow-hidden bg-slate-950 text-amber-300 border-2 border-white/80 shadow-md flex items-center justify-center text-xs font-black active:scale-95 transition"></button>
+            <span id="headerGreetingText" class="text-sm font-extrabold text-slate-950 block">
+                Xin Chào 👋
+            </span>
+        </div>
 
         <span id="realtimeDateTime"
               class="text-[11px] font-black text-slate-900 opacity-90 block mt-0.5 whitespace-nowrap">
@@ -1515,7 +1518,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                         <label class="hol-row">
                             <div>
                                 <div class="hol-t">🎉 Ngày lễ — nhân 4 lương</div>
-                                <div class="hol-s">Mọi giờ làm × 4 lương cơ bản (26k, từ 1/1/2027 là 28k). Giờ OT chỉ cộng thêm 30% lương cơ bản/giờ (7.800đ, từ 2027 là 8.400đ), không nhân.</div>
+                                <div class="hol-s">Mọi giờ làm × hệ số ngày lễ (mặc định ×4) lương cơ bản. Giờ OT chỉ cộng thêm phần % OT của lương cơ bản, không nhân. Đổi trong Cài đặt → Quy tắc tính lương.</div>
                             </div>
                             <span class="hol-sw"><input type="checkbox" id="todayHoliday" onchange="toggleHoliday('today')"><i></i></span>
                         </label>
@@ -2151,7 +2154,7 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                 <label class="hol-row">
                     <div>
                         <div class="hol-t">🎉 Ngày lễ — nhân 4 lương</div>
-                        <div class="hol-s">Mọi giờ làm × 4 lương cơ bản (26k, từ 1/1/2027 là 28k). Giờ OT chỉ cộng thêm 30% lương cơ bản/giờ (7.800đ, từ 2027 là 8.400đ), không nhân.</div>
+                        <div class="hol-s">Mọi giờ làm × hệ số ngày lễ (mặc định ×4) lương cơ bản. Giờ OT chỉ cộng thêm phần % OT của lương cơ bản, không nhân. Đổi trong Cài đặt → Quy tắc tính lương.</div>
                     </div>
                     <span class="hol-sw"><input type="checkbox" id="retroHoliday" onchange="toggleHoliday('retro')"><i></i></span>
                 </label>
@@ -2415,6 +2418,23 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                 <p class="text-xs text-slate-400">Galaxy Cinema • <span class="br-n">GO! An Lạc</span> Personal Payroll</p>
             </div>
 
+            <div class="space-y-3">
+                <div class="flex items-center gap-4">
+                    <div id="avatarPreview" class="w-20 h-20 shrink-0 rounded-full overflow-hidden bg-slate-800 border-2 border-amber-400/60 flex items-center justify-center text-3xl font-black text-amber-300"></div>
+                    <div class="flex-1 space-y-2">
+                        <label class="block text-xs font-bold text-slate-300 uppercase">Ảnh đại diện (Avatar):</label>
+                        <div class="flex gap-2">
+                            <label class="flex-1 text-center py-2 rounded-lg text-xs font-black bg-slate-800 text-amber-300 border border-amber-400/30 cursor-pointer active:scale-95 transition">📷 Chọn ảnh
+                                <input type="file" accept="image/*" class="hidden" onchange="avatarPicked(this)">
+                            </label>
+                            <button onclick="avatarRemove()" class="py-2 px-3 rounded-lg text-xs font-black bg-slate-800 text-rose-300 border border-rose-400/30 active:scale-95 transition">Xóa</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-[11px] text-slate-400 font-bold">Hoặc chọn hình vui:</div>
+                <div id="avatarEmojiRow" class="flex flex-wrap gap-2"></div>
+            </div>
+
             <div class="border border-amber-400/30 rounded-xl p-4 bg-slate-950/50 space-y-3">
                 <div class="flex items-center justify-between gap-3">
                     <div>
@@ -2457,25 +2477,8 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
                 <input type="text" id="settingsUserNameInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white font-semibold text-sm focus:outline-none focus:border-orange-500">
             </div>
 
-            <!-- Wage Rules Overview -->
-            <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl space-y-2 text-xs">
-                <div class="font-bold text-orange-400 uppercase text-[11px] flex items-center justify-between">
-                    <span>Quy Tắc Tính Lương</span>
-                    <span class="text-emerald-400 font-mono">ĐANG ÁP DỤNG</span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                    <span>Lương cơ bản:</span>
-                    <span class="font-mono text-white font-bold text-right">26.000 ₫ / giờ<br><span class="text-amber-300">28.000 ₫ / giờ từ 1/1/2027</span></span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                    <span>Mốc tính OT:</span>
-                    <span class="font-mono text-white font-bold">Từ 22:00 đêm</span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                    <span>Hệ số OT:</span>
-                    <span class="font-mono text-amber-300 font-bold text-right">+30% (33.800 ₫ / giờ)<br>36.400 ₫ / giờ từ 1/1/2027</span>
-                </div>
-            </div>
+            <!-- Wage Rules Overview (tự vẽ bằng JS, có nút Thay đổi) -->
+            <div id="payRulesCard" class="bg-slate-950 border border-slate-800 p-4 rounded-xl space-y-2 text-xs"></div>
 
             <!-- Backup JSON -->
             <div class="space-y-3 pt-2 border-t border-slate-800">
@@ -2519,10 +2522,26 @@ input[data-tp]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;u
         const OT_MULTIPLIER = 1.30;
         const OT_HOURLY_RATE = BASE_HOURLY_RATE * OT_MULTIPLIER; // 33,800 VND (trước 2027)
         // Lương cơ bản theo ngày làm (dateStr dạng YYYY-MM-DD); không rõ ngày thì lấy theo hôm nay
-        function baseRateFor(dateStr) {
-            const d = dateStr || (function () { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); })();
-            return d >= RATE_CHANGE_DATE ? BASE_HOURLY_RATE_2027 : BASE_HOURLY_RATE;
+        function todayISOStr() { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+        // Quy tắc lương theo ngày áp dụng. Mặc định = 26k đến hết 2026, 28k từ 01/01/2027. Người dùng đổi được trong Cài đặt (lưu ở appSettings.payRules).
+        const PAY_RULE_DEFAULTS = [
+            { from: '2000-01-01', base: BASE_HOURLY_RATE, otPct: 30, otStart: 22, otEnd: 6, holMult: 4 },
+            { from: RATE_CHANGE_DATE, base: BASE_HOURLY_RATE_2027, otPct: 30, otStart: 22, otEnd: 6, holMult: 4 }
+        ];
+        function normRule(r) {
+            return { from: String(r.from), base: +r.base || 0, otPct: r.otPct == null ? 30 : +r.otPct, otStart: r.otStart == null ? 22 : +r.otStart, otEnd: r.otEnd == null ? 6 : +r.otEnd, holMult: r.holMult == null ? 4 : +r.holMult };
         }
+        function getPayRules() {
+            const r = (appSettings && Array.isArray(appSettings.payRules) && appSettings.payRules.length) ? appSettings.payRules : PAY_RULE_DEFAULTS;
+            return r.map(normRule).sort(function (a, b) { return a.from < b.from ? -1 : a.from > b.from ? 1 : 0; });
+        }
+        function payRuleFor(dateStr) {
+            const d = dateStr || todayISOStr(), rules = getPayRules();
+            let cur = rules[0];
+            for (let i = 0; i < rules.length; i++) { if (rules[i].from <= d) cur = rules[i]; }
+            return Object.assign({}, cur, { otMult: 1 + cur.otPct / 100 });
+        }
+        function baseRateFor(dateStr) { return payRuleFor(dateStr).base; }
         function fmtK(n) { return (Math.round(n / 100) / 10).toString().replace('.', ',') + 'k'; }
         const HOLIDAY_MULTIPLIER = 4; // Ngày lễ: 26k gốc nhân 4 cho mọi giờ; phần cộng thêm 30% của OT không nhân
 
@@ -2572,12 +2591,13 @@ const OTHER_INCOME_STORAGE_KEY = 'galaxy_cinema_other_income_v1';
                 endMins += 24 * 60;
             }
 
+            const rule = payRuleFor(dateStr);
             let regMins = 0;
             let otMins = 0;
 
             for (let m = startMins; m < endMins; m++) {
                 let hourOfDay = Math.floor(m / 60) % 24;
-                if (hourOfDay >= 22 || hourOfDay < 6) {
+                if (rule.otStart !== rule.otEnd && (rule.otStart > rule.otEnd ? (hourOfDay >= rule.otStart || hourOfDay < rule.otEnd) : (hourOfDay >= rule.otStart && hourOfDay < rule.otEnd))) {
                     otMins++;
                 } else {
                     regMins++;
@@ -2589,10 +2609,10 @@ const OTHER_INCOME_STORAGE_KEY = 'galaxy_cinema_other_income_v1';
             const totalHours = Math.round(((regMins + otMins) / 60) * 100) / 100;
 
             // Ngày lễ: 'Lương lễ' = tất cả giờ làm x 26k x4 (kể cả giờ OT); 'Lương OT' chỉ là phần cộng thêm 7.8k mỗi giờ OT
-            const baseRate = baseRateFor(dateStr);
-            const regularPay = isHoliday ? Math.round(totalHours * baseRate * HOLIDAY_MULTIPLIER) : Math.round(regularHours * baseRate);
+            const baseRate = rule.base;
+            const regularPay = isHoliday ? Math.round(totalHours * baseRate * rule.holMult) : Math.round(regularHours * baseRate);
             // Ngày lễ: 26k gốc của giờ OT cũng nhân 4, riêng phần cộng thêm 30% (7.800đ) giữ nguyên, không nhân
-            const otRate = isHoliday ? (baseRate * (OT_MULTIPLIER - 1)) : (baseRate * OT_MULTIPLIER);
+            const otRate = isHoliday ? (baseRate * (rule.otMult - 1)) : (baseRate * rule.otMult);
             const otPay = Math.round(otHours * otRate);
             const totalPay = regularPay + otPay;
 
@@ -5537,7 +5557,7 @@ function psCalc() {
     for (let d = new Date(per.startDate); d <= per.endDate; d.setDate(d.getDate() + 1)) {
         const k = formatDateISO(d), rec = attendanceDB[k];
         if (!streakWorked(rec)) continue;
-        const c = calculateRecord(rec, k), base = baseRateFor(k), p = (c.otHours || 0) * base * 0.3;
+        const c = calculateRecord(rec, k), base = baseRateFor(k), p = (c.otHours || 0) * base * (payRuleFor(k).otPct / 100);
         hours += c.totalHours; nightH += c.otHours || 0; if (rec.holiday) holH += c.totalHours;
         admin += c.totalPay - p; prem += p; days++;
     }
@@ -5615,7 +5635,7 @@ function psRender() {
         '<div class="ps-card"><div class="ps-h">Đối chiếu với phiếu lương thật</div>' +
         '<div class="ps-r"><span>Thực lĩnh trên phiếu của Galaxy</span><input class="ps-in" id="psReal" inputmode="numeric" placeholder="0" autocomplete="off" value="' + (real ? psVnd(real) : '') + '" onfocus="this.select()" onchange="psRealEdit(this)"></div>' +
         '<div class="ps-r"><span>Chênh lệch (app trừ phiếu thật)</span><span id="psDiff" class="ps-v">' + (real ? (diff > 0 ? '+' : '') + psVnd(diff) : '—') + '</span></div>' +
-        '<div class="ps-note">Kỳ lương ' + pdFmt(c.per.startDate) + ' → ' + pdFmt(c.per.endDate) + ' · ' + c.days + ' ngày có ca. Lương hành chính = tổng giờ × lương cơ bản; lương phụ trội = giờ đêm (sau 22h) × 30% lương cơ bản; công ca đêm = giờ đêm ÷ 8. Các dòng nhập tay chỉ để ghi lại cho đủ mẫu, riêng Phúc lợi và Khấu trừ được cộng/trừ vào Thực lĩnh.</div>' +
+        '<div class="ps-note">Kỳ lương ' + pdFmt(c.per.startDate) + ' → ' + pdFmt(c.per.endDate) + ' · ' + c.days + ' ngày có ca. Lương hành chính = tổng giờ × lương cơ bản; lương phụ trội = giờ đêm (giờ OT) × % OT theo quy tắc lương cơ bản; công ca đêm = giờ đêm ÷ 8. Các dòng nhập tay chỉ để ghi lại cho đủ mẫu, riêng Phúc lợi và Khấu trừ được cộng/trừ vào Thực lĩnh.</div>' +
         '<button type="button" id="psCopyBtn" class="ps-btn" onclick="psCopy()">Sao chép phiếu lương</button></div>';
     box.scrollTop = keep;
 }
@@ -7846,6 +7866,8 @@ function submitWelcomeName() {
         function updateGreetingHeader() {
             document.getElementById('headerGreetingText').innerText = `Xin Chào ${appSettings.userName} 👋`;
             document.getElementById('settingsUserNameInput').value = appSettings.userName || '';
+            if (typeof avatarRender === 'function') avatarRender();
+            if (typeof payRulesRender === 'function') payRulesRender();
         }
 // ==========================================
 // HƯỚNG DẪN SỬ DỤNG
@@ -8149,11 +8171,11 @@ showDetailedForm(true);
             document.getElementById('todayDisplayOtHours').innerText = `${calc.otHours.toFixed(1)}h`;
 
             document.getElementById('todayDisplayRegPay').innerText = formatVND(calc.regularPay);
-            const _br = baseRateFor(dateStr);
-            document.getElementById('todayOtRateLabel').innerText = (!isOff && HOLIDAY.today) ? 'Sau 22h +' + fmtK(_br * (OT_MULTIPLIER - 1)) + '/giờ' : 'Sau 22h @' + fmtK(_br * OT_MULTIPLIER);
+            const _br = baseRateFor(dateStr), _rule = payRuleFor(dateStr);
+            document.getElementById('todayOtRateLabel').innerText = (!isOff && HOLIDAY.today) ? 'Sau ' + _rule.otStart + 'h +' + fmtK(_br * (_rule.otMult - 1)) + '/giờ' : 'Sau ' + _rule.otStart + 'h @' + fmtK(_br * _rule.otMult);
             const _rl = document.getElementById('todayRegRateLabel'); if (_rl) _rl.innerText = fmtK(_br) + '/h';
             const _bl = document.getElementById('baseRateHeadLabel'); if (_bl) _bl.innerText = _br.toLocaleString('vi-VN') + 'đ/h';
-            document.getElementById('todayOtPayLabel').innerText = (!isOff && HOLIDAY.today) ? 'Lương OT:' : 'Lương OT (130%):';
+            document.getElementById('todayOtPayLabel').innerText = (!isOff && HOLIDAY.today) ? 'Lương OT:' : 'Lương OT (' + Math.round(_rule.otMult * 100) + '%):';
             document.getElementById('todayRegPayLabel').innerText = (!isOff && HOLIDAY.today) ? 'Lương lễ:' : 'Lương thường:';
             document.getElementById('todayDisplayOtPay').innerText = formatVND(calc.otPay);
             document.getElementById('todayDisplayTotalPay').innerText = formatVND(calc.totalPay);
@@ -9215,8 +9237,14 @@ function submitWelcomeName() {
    Mỗi lần cập nhật app: (1) đổi APP_VERSION, (2) thêm 1 mục LÊN ĐẦU danh sách CHANGELOG.
    Lần đầu mở app sau khi cập nhật sẽ tự hiện popup liệt kê các mục mới.
    ========================================================== */
-var APP_VERSION = '3.14';
+var APP_VERSION = '3.16';
 var CHANGELOG = [
+    { v: '3.16', date: '31/12/2026', items: [
+        '⚙️ Thêm chế độ thay đổi quy tắc tính lương: vào Cài đặt → Quy tắc tính lương → Thay đổi. Chọn áp dụng từ ngày nào, đổi lương cơ bản, % OT, giờ bắt đầu OT và hệ số ngày lễ. Các ngày trước ngày áp dụng vẫn giữ quy tắc cũ, lương cũ không bị đổi.'
+    ] },
+    { v: '3.15', date: '31/12/2026', items: [
+        '🖼️ Thêm chế độ Avatar: chọn ảnh hoặc hình vui làm ảnh đại diện, hiện ngay cạnh lời chào ở đầu trang. Bấm vào avatar hoặc vào Cài đặt để đổi.'
+    ] },
     { v: '3.14', date: '20/12/2026', items: [
         '📝 Đăng ký ca nháp: soạn lịch nhiều tuần (1 đến 5 tuần) theo đúng mẫu trang tính của quản lý (mỗi tuần từ Thứ 6, cột Start và End, nghỉ ghi off). Chọn nhanh ca hay dùng, xem trước dòng dán, rồi sao chép từng tuần hoặc tất cả để dán vào bảng quản lý. Có nút lấy ca từ app và ghi bản nháp vào lịch app.',
         '📊 Slide Trung bình mỗi tháng trong Tổng kết năm có thêm thẻ cả năm, ngày cao nhất mỗi nửa năm và chú thích đơn vị.'
@@ -9704,6 +9732,180 @@ m.addEventListener('click',hide);document.addEventListener('keydown',function(e)
     document.getElementById('impX').onclick = function () { b.remove(); };
   }
 })();
+</script>
+<script>
+/* 🖼️ AVATAR: ảnh cắt vuông 192px lưu trong appSettings.avatar (nằm luôn trong file sao lưu) */
+var AVATAR_EMOJIS = ['🍿', '🎬', '🎞️', '🎟️', '🦊', '🐱', '🐼', '🐰', '🌟', '🔥', '😎', '🥰'];
+
+function avatarFill(el) {
+    if (!el) return;
+    var a = (appSettings && appSettings.avatar) || '';
+    el.textContent = '';
+    if (a.indexOf('data:image/') === 0) {
+        var im = document.createElement('img');
+        im.src = a; im.alt = 'Avatar'; im.className = 'w-full h-full object-cover';
+        el.appendChild(im);
+    } else if (a.indexOf('emoji:') === 0) {
+        el.textContent = a.slice(6);
+    } else {
+        var n = ((appSettings && appSettings.userName) || '').trim();
+        el.textContent = n ? n.charAt(0).toUpperCase() : '🎬';
+    }
+}
+
+function avatarRender() {
+    avatarFill(document.getElementById('headerAvatarBtn'));
+    avatarFill(document.getElementById('avatarPreview'));
+    var row = document.getElementById('avatarEmojiRow');
+    if (row && !row.childNodes.length) {
+        AVATAR_EMOJIS.forEach(function (e) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.textContent = e;
+            b.className = 'w-10 h-10 rounded-full bg-slate-800 border border-slate-700 text-xl active:scale-90 transition';
+            b.onclick = function () { appSettings.avatar = 'emoji:' + e; saveDataToStorage(); avatarRender(); };
+            row.appendChild(b);
+        });
+    }
+}
+
+function avatarPicked(inp) {
+    var f = inp.files && inp.files[0];
+    if (!f) return;
+    var url = URL.createObjectURL(f), img = new Image();
+    img.onload = function () {
+        var S = 192, c = document.createElement('canvas'); c.width = c.height = S;
+        var m = Math.min(img.naturalWidth, img.naturalHeight);
+        c.getContext('2d').drawImage(img, (img.naturalWidth - m) / 2, (img.naturalHeight - m) / 2, m, m, 0, 0, S, S);
+        appSettings.avatar = c.toDataURL('image/jpeg', 0.85);
+        saveDataToStorage(); avatarRender();
+        URL.revokeObjectURL(url); inp.value = '';
+        if (typeof remToast === 'function') remToast('✅ Đã đổi ảnh đại diện!');
+    };
+    img.onerror = function () {
+        URL.revokeObjectURL(url); inp.value = '';
+        if (typeof remToast === 'function') remToast('Không đọc được ảnh này, thử ảnh khác nha.');
+    };
+    img.src = url;
+}
+
+function avatarRemove() {
+    delete appSettings.avatar;
+    saveDataToStorage(); avatarRender();
+}
+
+avatarRender();
+</script>
+<script>
+/* ⚙️ THAY ĐỔI QUY TẮC TÍNH LƯƠNG (áp dụng từ ngày bất kỳ) */
+var payEditFrom = null;
+function prFmtD(iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+function prMoney(n) { return Math.round(n).toLocaleString('vi-VN') + ' ₫'; }
+function prLine(r) {
+    return '<div class="flex justify-between text-slate-300"><span>Lương cơ bản:</span><span class="font-mono text-white font-bold text-right">' + prMoney(r.base) + ' / giờ</span></div>' +
+        '<div class="flex justify-between text-slate-300"><span>Mốc tính OT:</span><span class="font-mono text-white font-bold">' + (r.otStart === r.otEnd ? 'Không có OT' : 'Từ ' + String(r.otStart).padStart(2, '0') + ':00 đến ' + String(r.otEnd).padStart(2, '0') + ':00') + '</span></div>' +
+        '<div class="flex justify-between text-slate-300"><span>Hệ số OT:</span><span class="font-mono text-amber-300 font-bold text-right">+' + r.otPct + '% (' + prMoney(r.base * (1 + r.otPct / 100)) + ' / giờ)</span></div>' +
+        '<div class="flex justify-between text-slate-300"><span>Ngày lễ:</span><span class="font-mono text-white font-bold">× ' + r.holMult + ' lương cơ bản</span></div>';
+}
+
+function payRulesRender() {
+    var el = document.getElementById('payRulesCard');
+    if (!el) return;
+    var today = todayISOStr(), cur = payRuleFor(today), up = getPayRules().filter(function (r) { return r.from > today; });
+    var h = '<div class="font-bold text-orange-400 uppercase text-[11px] flex items-center justify-between"><span>Quy Tắc Tính Lương</span><span class="text-emerald-400 font-mono">ĐANG ÁP DỤNG</span></div>' + prLine(cur);
+    up.forEach(function (r) {
+        h += '<div class="mt-2 pt-2 border-t border-slate-800 text-amber-300 font-bold">📅 Từ ' + prFmtD(r.from) + ': lương ' + prMoney(r.base) + '/giờ · OT +' + r.otPct + '% (' + prMoney(r.base * (1 + r.otPct / 100)) + ') · lễ ×' + r.holMult + '</div>';
+    });
+    h += '<button onclick="openPayRules()" class="w-full mt-2 py-2.5 rounded-xl text-xs font-black text-amber-300 bg-slate-800 border border-amber-400/30 active:scale-95 transition">✏️ Thay đổi quy tắc tính lương</button>';
+    el.innerHTML = h;
+}
+
+function openPayRules(editFrom) {
+    payEditFrom = editFrom || null;
+    var m = document.getElementById('payRulesModal');
+    if (!m) {
+        m = document.createElement('div'); m.id = 'payRulesModal';
+        m.className = 'fixed inset-0 z-[75] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4';
+        document.body.appendChild(m);
+    }
+    m.style.display = 'flex';
+    payRulesModalRender();
+}
+function closePayRules() { var m = document.getElementById('payRulesModal'); if (m) m.style.display = 'none'; }
+
+function payRulesModalRender() {
+    var m = document.getElementById('payRulesModal'); if (!m) return;
+    var today = todayISOStr(), rules = getPayRules(), curFrom = payRuleFor(today).from;
+    var base = payEditFrom ? (rules.filter(function (r) { return r.from === payEditFrom; })[0] || payRuleFor(today)) : payRuleFor(today);
+    var fromVal = payEditFrom || today;
+    var list = rules.map(function (r) {
+        return '<div class="bg-slate-950/70 border ' + (r.from === curFrom ? 'border-emerald-400/50' : 'border-slate-800') + ' rounded-xl p-3 text-xs space-y-1">' +
+            '<div class="flex items-center justify-between"><span class="font-black text-amber-300">Từ ' + (r.from <= '2000-01-01' ? 'ban đầu' : prFmtD(r.from)) + (r.from === curFrom ? ' <span class="text-emerald-400">• đang áp dụng</span>' : (r.from > today ? ' <span class="text-sky-300">• sắp tới</span>' : '')) + '</span>' +
+            '<span><button onclick="openPayRules(\'' + r.from + '\')" class="px-2 py-1 rounded-lg bg-slate-800 text-amber-300 font-black">✏️</button> <button onclick="payRuleDelete(\'' + r.from + '\')" class="px-2 py-1 rounded-lg bg-slate-800 text-rose-300 font-black">🗑</button></span></div>' +
+            prLine(r) + '</div>';
+    }).join('');
+    var inp = 'w-full mt-1 bg-slate-950 border border-slate-700 rounded-lg p-2 text-white text-sm font-semibold box-border min-w-0';
+    m.innerHTML = '<div class="bg-gradient-to-b from-galaxy-card to-slate-900 border-2 border-orange-500/50 rounded-3xl w-full max-w-md p-5 space-y-4 max-h-[90vh] overflow-y-auto">' +
+        '<div class="flex items-center justify-between"><h3 class="text-base font-black text-white">⚙️ Thay đổi quy tắc tính lương</h3><button onclick="closePayRules()" class="px-3 py-1 rounded-lg bg-slate-800 text-white font-black">✕</button></div>' +
+        '<div class="space-y-2">' + list + '</div>' +
+        '<div class="border-t border-slate-800 pt-3 space-y-3"><div class="text-sm font-black text-amber-300">' + (payEditFrom ? '✏️ Sửa quy tắc' : '➕ Thêm thay đổi mới') + '</div>' +
+        '<label class="block text-[11px] font-bold text-slate-300 uppercase">Thay đổi bắt đầu từ ngày:<input type="date" id="prFrom" value="' + fromVal + '" class="' + inp + '" oninput="payRulePreview()"></label>' +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<label class="block text-[11px] font-bold text-slate-300 uppercase">Lương cơ bản (đ/giờ)<input type="number" inputmode="numeric" id="prBase" value="' + base.base + '" class="' + inp + '" oninput="payRulePreview()"></label>' +
+        '<label class="block text-[11px] font-bold text-slate-300 uppercase">% cộng thêm cho OT<input type="number" inputmode="decimal" id="prOt" value="' + base.otPct + '" class="' + inp + '" oninput="payRulePreview()"></label>' +
+        '<label class="block text-[11px] font-bold text-slate-300 uppercase">OT bắt đầu từ (giờ)<input type="number" inputmode="numeric" id="prOtS" min="0" max="23" value="' + base.otStart + '" class="' + inp + '" oninput="payRulePreview()"></label>' +
+        '<label class="block text-[11px] font-bold text-slate-300 uppercase">OT kết thúc lúc (giờ)<input type="number" inputmode="numeric" id="prOtE" min="0" max="23" value="' + base.otEnd + '" class="' + inp + '" oninput="payRulePreview()"></label>' +
+        '</div>' +
+        '<label class="block text-[11px] font-bold text-slate-300 uppercase">Hệ số ngày lễ (nhân lương cơ bản)<input type="number" inputmode="decimal" step="0.5" id="prHol" value="' + base.holMult + '" class="' + inp + '" oninput="payRulePreview()"></label>' +
+        '<div id="prPreview" class="text-[11px] text-amber-200 font-bold bg-slate-950/70 rounded-lg p-2.5 leading-snug"></div>' +
+        '<div class="text-[11px] text-slate-400 leading-snug">Chỉ các ngày từ ngày áp dụng trở đi dùng quy tắc mới. Những ngày trước đó vẫn tính theo quy tắc cũ nên lương cũ không bị đổi.</div>' +
+        '<button onclick="payRuleSave()" class="w-full py-3.5 bg-gradient-to-r from-galaxy-orange via-amber-500 to-galaxy-yellow text-slate-950 font-black rounded-xl shadow-lg active:scale-95 transition">💾 LƯU THAY ĐỔI</button>' +
+        '<button onclick="payRuleReset()" class="w-full py-2 text-xs font-black text-slate-400 underline">Khôi phục quy tắc mặc định</button></div></div>';
+    payRulePreview();
+}
+
+function prRead() {
+    var g = function (id) { return document.getElementById(id); };
+    return { from: g('prFrom').value, base: Math.round(+g('prBase').value), otPct: +g('prOt').value, otStart: Math.round(+g('prOtS').value), otEnd: Math.round(+g('prOtE').value), holMult: +g('prHol').value };
+}
+function prValidate(r) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.from)) return 'Chọn ngày bắt đầu áp dụng nha.';
+    if (!(r.base >= 1000 && r.base <= 1000000)) return 'Lương cơ bản phải từ 1.000 đến 1.000.000 đ/giờ.';
+    if (!(r.otPct >= 0 && r.otPct <= 300)) return '% OT phải từ 0 đến 300.';
+    if (!(r.otStart >= 0 && r.otStart <= 23 && r.otEnd >= 0 && r.otEnd <= 23)) return 'Giờ OT phải từ 0 đến 23.';
+    if (!(r.holMult >= 1 && r.holMult <= 10)) return 'Hệ số ngày lễ phải từ 1 đến 10.';
+    return '';
+}
+function payRulePreview() {
+    var r = prRead(), e = document.getElementById('prPreview'); if (!e) return;
+    var err = prValidate(r);
+    e.textContent = err ? '⚠️ ' + err : '👀 Xem trước: 1 giờ thường = ' + prMoney(r.base) + ' • 1 giờ OT = ' + prMoney(r.base * (1 + r.otPct / 100)) + ' • 1 giờ ngày lễ = ' + prMoney(r.base * r.holMult) + ' (OT lễ cộng thêm ' + prMoney(r.base * r.otPct / 100) + ')';
+}
+function payRuleRefresh() {
+    saveDataToStorage(); payRulesRender(); payRulesModalRender();
+    try { if (typeof renderActiveTab === 'function') renderActiveTab(); } catch (e) {}
+}
+function payRuleSave() {
+    var r = prRead(), err = prValidate(r);
+    if (err) { remToast('⚠️ ' + err); return; }
+    var rules = getPayRules().filter(function (x) { return x.from !== r.from && x.from !== payEditFrom; });
+    rules.push(r); rules.sort(function (a, b) { return a.from < b.from ? -1 : 1; });
+    appSettings.payRules = rules; payEditFrom = null;
+    payRuleRefresh();
+    remToast('✅ Đã lưu! Quy tắc mới áp dụng từ ' + prFmtD(r.from) + '.');
+}
+function payRuleDelete(from) {
+    var rules = getPayRules();
+    if (rules.length <= 1) { remToast('Phải còn ít nhất 1 quy tắc nha.'); return; }
+    if (!confirm('Xóa quy tắc này? Các ngày thuộc quy tắc này sẽ tính theo quy tắc trước đó.')) return;
+    appSettings.payRules = rules.filter(function (x) { return x.from !== from; });
+    payEditFrom = null; payRuleRefresh();
+}
+function payRuleReset() {
+    if (!confirm('Khôi phục quy tắc mặc định (26.000 đ đến hết 2026, 28.000 đ từ 1/1/2027, OT +30%, lễ ×4)?')) return;
+    delete appSettings.payRules; payEditFrom = null; payRuleRefresh();
+}
+
+payRulesRender();
 </script>
 </body>
 </html>
